@@ -1,0 +1,16 @@
+function pickExam(subjectId){
+  var pool = QUESTIONS.filter(function(q){ return q.s===subjectId; });
+  if(subjectId==="math"){
+    var byDom={N:[],A:[],S:[]};
+    pool.forEach(function(q){ byDom[DOM[q.u]].push(q); });
+    var out=[];
+    ["N","A","S"].forEach(function(d){ out = out.concat(takeSpread(unseenFirst(byDom[d]), BLUEPRINT[d])); });
+    return shuffle(out).map(prep);
+  }
+  return unseenFirst(pool).slice(0,10).map(prep);
+}
+function pickUnit(unitId,n){
+  var pool=unseenFirst(QUESTIONS.filter(function(q){ return q.u===unitId; })).slice(0,n);
+  return pool.map(prep);
+}
+

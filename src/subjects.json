@@ -1,0 +1,12 @@
+{
+  "subjects": [
+    { "id": "math",    "name": "الرياضيات",             "emoji": "🔢", "color": "#3b6cf6", "bg": "#e8f0ff", "tagline": "حساب وجبر وإحصاء" },
+    { "id": "arabic",  "name": "اللغة العربية",          "emoji": "📖", "color": "#159b62", "bg": "#e8f8f2", "tagline": "قراءة ونصوص ونحو" },
+    { "id": "science", "name": "العلوم",                "emoji": "🔬", "color": "#1287a8", "bg": "#e7f6fb", "tagline": "احتراق وتنفس وهضم" },
+    { "id": "social",  "name": "الدراسات الاجتماعية",   "emoji": "🗺️", "color": "#c97b12", "bg": "#fdf1e3", "tagline": "رحلة في الوطن العربي" },
+    { "id": "english", "name": "اللغة الإنجليزية",       "emoji": "🔤", "color": "#c83d68", "bg": "#fdeef3", "tagline": "Grammar & Vocabulary" },
+    { "id": "ict",     "name": "تكنولوجيا المعلومات",     "emoji": "💻", "color": "#6b46d6", "bg": "#f1ecfe", "tagline": "شبكات وأمان رقمي" },
+    { "id": "islamic", "name": "التربية الدينية الإسلامية", "emoji": "🕌", "color": "#4b8b16", "bg": "#eef7e6", "tagline": "عقيدة وسيرة" },
+    { "id": "christian","name": "التربية الدينية المسيحية", "emoji": "⛪", "color": "#b5651d", "bg": "#fbf0e4", "tagline": "عقيدة ومحفوظات" }
+  ]
+}

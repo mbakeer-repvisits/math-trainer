@@ -172,6 +172,23 @@ button{font-family:inherit}
 .revitem .how{margin-top:10px;background:#f7f9ff;border:1px dashed #d8e2f8;border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.85}
 .revitem .how b{display:block;font-size:13px;color:#3358b8;margin-bottom:3px}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+
+/* subjects + stats */
+.stats{display:flex; gap:10px; margin-top:14px}
+.stat{flex:1; background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px 8px; box-shadow:0 6px 16px rgba(36,62,133,.06)}
+.stat b{display:block; font-size:17px}
+.stat span{font-size:11.5px; color:var(--muted); font-weight:600}
+.subjects{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.subcard{background:#fff; border:1px solid var(--line); border-top:5px solid var(--c); border-radius:20px;
+  padding:13px 12px 12px; box-shadow:0 8px 20px rgba(36,62,133,.07); cursor:pointer}
+.subcard:active{transform:scale(.985)}
+.subcard h3{margin:8px 0 2px; font-size:15.5px; line-height:1.35; min-height:42px}
+.subcard p{margin:0 0 10px; font-size:12px; color:var(--muted); min-height:16px}
+.scardtop{display:flex; align-items:center; justify-content:space-between; gap:6px}
+.semoji{width:42px;height:42px;border-radius:13px;background:var(--bg);display:grid;place-items:center;font-size:22px}
+.spill{background:var(--bg); color:var(--c); font-size:10.5px; font-weight:800; padding:4px 8px; border-radius:999px; white-space:nowrap}
+.sbtn{width:100%; border:0; border-radius:12px; padding:9px 0; background:var(--c); color:#fff; font-weight:800;
+  font-size:14px; font-family:inherit; cursor:pointer}
 .confetti i{position:absolute;width:9px;height:14px;border-radius:3px;animation:fall 2.4s linear forwards}
 
 /* whatsapp + sheet + toast */
@@ -204,7 +221,7 @@ button{font-family:inherit}
 (function(){
 "use strict";
 var DATA = window.DATA || {units:[],questions:[]};
-var UNITS = DATA.units, QUESTIONS = DATA.questions;
+var UNITS = DATA.units, SUBJECTS = DATA.subjects, QUESTIONS = DATA.questions;
 var ARD = "٠١٢٣٤٥٦٧٨٩";
 function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
 function toLatin(s){ return String(s).replace(/[٠-٩]/g, function(d){ return String(ARD.indexOf(d)); })
@@ -259,7 +276,10 @@ function mathify(txt){
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function unitName(id){ for(var i=0;i<UNITS.length;i++) if(UNITS[i].id===id) return UNITS[i].name; return ""; }
 function unitShort(id){ for(var i=0;i<UNITS.length;i++) if(UNITS[i].id===id) return UNITS[i].short; return ""; }
-function countIn(id){ return QUESTIONS.filter(function(q){ return q.u===id; }).length; }
+function countIn(subjectId){ return QUESTIONS.filter(function(q){ return q.s===subjectId; }).length; }
+function countInUnit(unitId){ return QUESTIONS.filter(function(q){ return q.u===unitId; }).length; }
+function subjectName(id){ for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i].name; return ""; }
+function subjectOf(id){ for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i]; return null; }
 function fmtTime(ms){ var s=Math.round(ms/1000), m=Math.floor(s/60); s=s%60; return (m?ar(m)+" د ":"")+ar(s)+" ث"; }
 
 /* ---------- sending the result ---------- */
@@ -275,7 +295,7 @@ function resultMessage(correct,total){
   var dateStr;
   try{ dateStr=d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}); }
   catch(e){ dateStr=d.toLocaleDateString(); }
-  var where = S.unit ? ("الوحدة: "+unitName(S.unit)) : "امتحان شامل على كل المنهج";
+  var where = S.unit ? ("الوحدة: "+unitName(S.unit)) : ("المادة: "+subjectName(S.subject));
   return "نتيجة امتحان الرياضيات\n"+
     "الصف السادس الابتدائي — الترم الأول\n"+
     "الدرجة: "+ar(correct)+" من "+ar(total)+"\n"+
@@ -367,17 +387,19 @@ function takeSpread(list,n){
   }
   return out;
 }
-function pickExam(){
-  var byDom={N:[],A:[],S:[]};
-  QUESTIONS.forEach(function(q){ byDom[DOM[q.u]].push(q); });
-  var out=[];
-  ["N","A","S"].forEach(function(d){
-    out = out.concat(takeSpread(unseenFirst(byDom[d]), BLUEPRINT[d]));
-  });
-  return shuffle(out).map(prep);
+function pickExam(subjectId){
+  var pool = QUESTIONS.filter(function(q){ return q.s===subjectId; });
+  if(subjectId==="math"){
+    var byDom={N:[],A:[],S:[]};
+    pool.forEach(function(q){ byDom[DOM[q.u]].push(q); });
+    var out=[];
+    ["N","A","S"].forEach(function(d){ out = out.concat(takeSpread(unseenFirst(byDom[d]), BLUEPRINT[d])); });
+    return shuffle(out).map(prep);
+  }
+  return unseenFirst(pool).slice(0,10).map(prep);
 }
-function pickUnit(id,n){
-  var pool=unseenFirst(QUESTIONS.filter(function(q){ return q.u===id; })).slice(0,n);
+function pickUnit(unitId,n){
+  var pool=unseenFirst(QUESTIONS.filter(function(q){ return q.u===unitId; })).slice(0,n);
   return pool.map(prep);
 }
 
@@ -395,62 +417,73 @@ function topbar(){
 }
 function home(){
   var b=best(), hist=getJSON("mt_history",[]);
-  var bestAll=b.all, count=hist.length;
-  var badgeHtml="";
-  if(bestAll) badgeHtml='<div class="badge">أحسن نتيجة: <b>'+ar(bestAll.score)+' من '+ar(bestAll.total)+'</b></div>';
-  else badgeHtml='<div class="badge">جاهز لأول امتحان؟</div>';
-
-  var recent = hist.slice(0,3).map(function(h){
-    var ds="";
-    try{ ds=new Date(h.at).toLocaleDateString("ar-EG",{day:"numeric",month:"short"}); }catch(e){}
-    return '<span class="chip">'+(h.unit?esc(unitShort(h.unit)):"كل المنهج")+' <b>'+ar(h.score)+' من '+ar(h.total)+'</b></span>';
-  }).join("");
+  var done=0, totalBest=0;
+  SUBJECTS.forEach(function(s){
+    if(b[s.id]){ done++; totalBest += b[s.id].score; }
+  });
+  var total=SUBJECTS.length;
 
   var html = topbar()+
   '<div class="screen">'+
     '<div class="hero">'+
       '<div class="mascot">٦</div>'+
-      '<h1>تحدي الرياضيات</h1>'+
-      '<p>الصف السادس الابتدائي • الترم الأول</p>'+
-      '<div style="margin-top:12px">'+badgeHtml+'</div>'+
+      '<h1>أهلاً يا بطل الصف السادس</h1>'+
+      '<p>المنهج المصري • الصف السادس الابتدائي • الترم الأول</p>'+
+      '<div class="stats">'+
+        '<div class="stat"><b>'+ar(done)+' من '+ar(total)+'</b><span>المواد اللي أتممتها</span></div>'+
+        '<div class="stat"><b>'+ar(totalBest)+' من '+ar(total*10)+'</b><span>مجموع درجاتك الأولى</span></div>'+
+      '</div>'+
     '</div>'+
 
-    '<div class="card examcard">'+
-      '<h2>امتحان متوقع — نصف العام</h2>'+
-      '<p>'+ar(10)+' أسئلة على نمط ورقة نصف العام: '+ar(3)+' أعداد وعمليات، '+ar(4)+' جبر، '+ar(3)+' إحصاء وبيانات. تقدر تعمل امتحانات قد ما تحب — كل مرة أسئلة مختلفة.</p>'+
-      '<button class="btn" id="startExam">ابدأ الامتحان ▶</button>'+
-      (count? '<p class="sendnote">عملت '+ar(count)+' امتحان لحد دلوقتي</p>' : '')+
+    '<div class="secttitle">اختر المادة <small>كل مادة '+ar(10)+' أسئلة</small></div>'+
+    '<div class="subjects">'+
+      SUBJECTS.map(function(s){
+        var sc=b[s.id];
+        return '<div class="subcard" data-s="'+s.id+'" style="--c:'+s.color+';--bg:'+s.bg+'">'+
+          '<div class="scardtop">'+
+            '<span class="semoji">'+s.emoji+'</span>'+
+            (sc? '<span class="spill">أحسن '+ar(sc.score)+'/'+ar(sc.total)+'</span>' : '<span class="spill">'+ar(countIn(s.id))+' سؤال</span>')+
+          '</div>'+
+          '<h3>'+esc(s.name)+'</h3>'+
+          '<p>'+esc(s.tagline)+'</p>'+
+          '<button class="sbtn" data-go="'+s.id+'">اختبار ✏️</button>'+
+        '</div>';
+      }).join("")+
     '</div>'+
 
-    (recent? '<div class="secttitle">آخر المحاولات</div><div class="chips" style="justify-content:flex-start">'+recent+'</div>' : '')+
-
-    '<div class="secttitle">تدرّب على وحدة <small>شرح فوري بعد كل سؤال</small></div>'+
+    '<div class="secttitle">تدرّب على وحدة <small>رياضيات — شرح فوري</small></div>'+
     '<div class="units" id="units">'+
       UNITS.map(function(u){
         return '<button class="unit" data-unit="'+u.id+'" data-c="'+u.id+'">'+
           '<span class="ico">'+(UGLYPH[u.id]||ar(u.id))+'</span>'+
-          '<span class="txt"><b>'+esc(u.name)+'</b><span>'+ar(countIn(u.id))+' سؤال</span></span>'+
+          '<span class="txt"><b>'+esc(u.name)+'</b><span>'+ar(countInUnit(u.id))+' سؤال</span></span>'+
           '<span class="go">›</span>'+
         '</button>';
       }).join("")+
     '</div>'+
 
-    '<div class="foot">الأسئلة على منهج الوزارة '+ar(2026)+'/'+ar(2027)+'<br>٧ وحدات • '+ar(QUESTIONS.length)+' سؤال</div>'+
+    (hist.length? '<div class="foot">آخر محاولة: '+ar(hist[0].score)+' من '+ar(hist[0].total)+' — '+esc(subjectName(hist[0].s||"math"))+'</div>' : '')+
+    '<div class="foot">منهج الوزارة '+ar(2026)+'/'+ar(2027)+' • '+ar(total)+' مواد • '+ar(QUESTIONS.length)+' سؤال</div>'+
   '</div>';
 
   app.innerHTML = html;
-  document.getElementById("startExam").onclick = function(){ start(null); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function(el){
+    el.onclick=function(e){ e.stopPropagation(); start(el.getAttribute("data-go")); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".subcard"), function(el){
+    el.onclick=function(){ start(el.getAttribute("data-s")); };
+  });
   Array.prototype.forEach.call(document.querySelectorAll(".unit"), function(el){
-    el.onclick = function(){ start(+el.getAttribute("data-unit")); };
+    el.onclick=function(){ start("math", +el.getAttribute("data-unit")); };
   });
   document.getElementById("soundBtn").onclick = function(){
     ls("mt_sound", soundOn()?"0":"1"); home();
   };
 }
 
-function start(unitId){
-  var qs = unitId ? pickUnit(unitId,10) : pickExam(10);
-  S = { unit:unitId, qs:qs, i:0, ans:qs.map(function(){ return null; }), practice:!!unitId, started:Date.now() };
+function start(subjectId, unitId){
+  var qs = unitId ? pickUnit(unitId,10) : pickExam(subjectId);
+  S = { subject:subjectId, unit:unitId||null, qs:qs, i:0, ans:qs.map(function(){ return null; }), practice:!!unitId, started:Date.now() };
   renderQuiz();
 }
 
@@ -496,7 +529,7 @@ function renderQuiz(){
       '<div class="track"><i style="width:'+pct+'%"></i></div>'+
     '</div>'+
     '<div class="card qcard">'+
-      '<div class="qbadge">'+(S.unit?esc(unitShort(S.unit)):"امتحان متوقع")+" • "+badge+'</div>'+
+      '<div class="qbadge">'+(S.unit?esc(unitShort(S.unit)):esc(subjectName(S.subject)))+" • "+badge+'</div>'+
       '<p class="qtext">'+mathify(q.q)+'</p>'+
       body+
       fb+
@@ -568,9 +601,8 @@ function finish(){
   S.ans.forEach(function(a){ if(a&&a.correct) correct++; });
   var total=S.qs.length;
   var secs=Math.round((Date.now()-S.started)/1000);
-  var mode = S.unit ? "u"+S.unit : "all";
-  saveBest(mode, correct, total);
-  pushHistory({score:correct,total:total,unit:S.unit,at:Date.now()});
+  saveBest(S.subject, correct, total);
+  pushHistory({score:correct,total:total,s:S.subject,unit:S.unit,at:Date.now()});
   markSeen(S.qs);
   S.res = {correct:correct, total:total, secs:secs};
   S.msg = resultMessage(correct,total);
@@ -619,7 +651,7 @@ function renderResult(){
   var chg=document.getElementById("changeWa");
   if(chg) chg.onclick=function(e){ e.preventDefault(); askNumber(function(){ renderResult(); }); };
   document.getElementById("reviewBtn").onclick=review;
-  document.getElementById("againBtn").onclick=function(){ start(S.unit); };
+  document.getElementById("againBtn").onclick=function(){ start(S.subject, S.unit); };
   document.getElementById("homeBtn").onclick=function(){ S=null; home(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); renderResult(); };
 }
@@ -648,7 +680,7 @@ function review(){
     '</div>'+
   '</div>';
   window.scrollTo(0,0);
-  document.getElementById("againBtn").onclick=function(){ start(S.unit); };
+  document.getElementById("againBtn").onclick=function(){ start(S.subject, S.unit); };
   document.getElementById("homeBtn").onclick=function(){ S=null; home(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); review(); };
 }

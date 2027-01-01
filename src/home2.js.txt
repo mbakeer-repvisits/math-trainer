@@ -1,0 +1,72 @@
+function home(){
+  var b=best(), hist=getJSON("mt_history",[]);
+  var done=0, totalBest=0;
+  SUBJECTS.forEach(function(s){
+    if(b[s.id]){ done++; totalBest += b[s.id].score; }
+  });
+  var total=SUBJECTS.length;
+
+  var html = topbar()+
+  '<div class="screen">'+
+    '<div class="hero">'+
+      '<div class="mascot">٦</div>'+
+      '<h1>أهلاً يا بطل الصف السادس</h1>'+
+      '<p>المنهج المصري • الصف السادس الابتدائي • الترم الأول</p>'+
+      '<div class="stats">'+
+        '<div class="stat"><b>'+ar(done)+' من '+ar(total)+'</b><span>المواد اللي أتممتها</span></div>'+
+        '<div class="stat"><b>'+ar(totalBest)+' من '+ar(total*10)+'</b><span>مجموع درجاتك الأولى</span></div>'+
+      '</div>'+
+    '</div>'+
+
+    '<div class="secttitle">اختر المادة <small>كل مادة '+ar(10)+' أسئلة</small></div>'+
+    '<div class="subjects">'+
+      SUBJECTS.map(function(s){
+        var sc=b[s.id];
+        return '<div class="subcard" data-s="'+s.id+'" style="--c:'+s.color+';--bg:'+s.bg+'">'+
+          '<div class="scardtop">'+
+            '<span class="semoji">'+s.emoji+'</span>'+
+            (sc? '<span class="spill">أحسن '+ar(sc.score)+'/'+ar(sc.total)+'</span>' : '<span class="spill">'+ar(countIn(s.id))+' سؤال</span>')+
+          '</div>'+
+          '<h3>'+esc(s.name)+'</h3>'+
+          '<p>'+esc(s.tagline)+'</p>'+
+          '<button class="sbtn" data-go="'+s.id+'">اختبار ✏️</button>'+
+        '</div>';
+      }).join("")+
+    '</div>'+
+
+    '<div class="secttitle">تدرّب على وحدة <small>رياضيات — شرح فوري</small></div>'+
+    '<div class="units" id="units">'+
+      UNITS.map(function(u){
+        return '<button class="unit" data-unit="'+u.id+'" data-c="'+u.id+'">'+
+          '<span class="ico">'+(UGLYPH[u.id]||ar(u.id))+'</span>'+
+          '<span class="txt"><b>'+esc(u.name)+'</b><span>'+ar(countInUnit(u.id))+' سؤال</span></span>'+
+          '<span class="go">›</span>'+
+        '</button>';
+      }).join("")+
+    '</div>'+
+
+    (hist.length? '<div class="foot">آخر محاولة: '+ar(hist[0].score)+' من '+ar(hist[0].total)+' — '+esc(subjectName(hist[0].s||"math"))+'</div>' : '')+
+    '<div class="foot">منهج الوزارة '+ar(2026)+'/'+ar(2027)+' • '+ar(total)+' مواد • '+ar(QUESTIONS.length)+' سؤال</div>'+
+  '</div>';
+
+  app.innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function(el){
+    el.onclick=function(e){ e.stopPropagation(); start(el.getAttribute("data-go")); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".subcard"), function(el){
+    el.onclick=function(){ start(el.getAttribute("data-s")); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".unit"), function(el){
+    el.onclick=function(){ start("math", +el.getAttribute("data-unit")); };
+  });
+  document.getElementById("soundBtn").onclick = function(){
+    ls("mt_sound", soundOn()?"0":"1"); home();
+  };
+}
+
+function start(subjectId, unitId){
+  var qs = unitId ? pickUnit(unitId,10) : pickExam(subjectId);
+  S = { subject:subjectId, unit:unitId||null, qs:qs, i:0, ans:qs.map(function(){ return null; }), practice:!!unitId, started:Date.now() };
+  renderQuiz();
+}
+
