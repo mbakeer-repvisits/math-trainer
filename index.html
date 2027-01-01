@@ -275,6 +275,9 @@ button{font-family:inherit}
 .gradecard.stagecard{padding:20px 16px}
 .gradecard.stagecard .gnum{font-size:22px}
 .gradecard.stagecard .gnum svg{display:block}
+.subcard.off{opacity:.55}
+.lesson.big{padding:18px 14px}
+.lesson.big .ltxt b{font-size:16.5px}
 .subjects{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .subcard{background:#fff; border:1px solid var(--line); border-top:5px solid var(--c); border-radius:20px;
   padding:13px 12px 12px; box-shadow:0 8px 20px rgba(36,62,133,.07); cursor:pointer}
@@ -321,7 +324,7 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798839593"></script>
+<script src="questions.js?v=1798839716"></script>
 <script>
 (function(){
 "use strict";
@@ -412,6 +415,13 @@ function gradeObj(id){ for(var i=0;i<GRADES.length;i++) if(GRADES[i].id===id) re
 function curGrade(){ return gradeObj(gradeId()) || gradeObj("g6"); }
 function gradeQuestions(id){ return QUESTIONS.filter(function(q){ return (q.g||"g6")===id; }); }
 function gradeCount(id){ return gradeQuestions(id).length; }
+function countInGrade(subjectId, gid){ return QUESTIONS.filter(function(q){ return q.s===subjectId && (q.g||"g6")===gid; }).length; }
+function gradeStats(gid){
+  var g=gradeObj(gid)||{subjects:[]};
+  var subs=g.subjects.filter(function(sid){ return countInGrade(sid,gid)>0; });
+  var q=0; subs.forEach(function(sid){ q+=countInGrade(sid,gid); });
+  return {subjects: subs.length, planned: g.subjects.length, questions: q};
+}
 function countIn(subjectId){ var g=gradeId()||"g6"; return QUESTIONS.filter(function(q){ return q.s===subjectId && (q.g||"g6")===g; }).length; }
 function countInUnit(unitId){ return QUESTIONS.filter(function(q){ return q.u===unitId; }).length; }
 function lessonsOf(subjectId){
@@ -542,7 +552,7 @@ function pickExam(subjectId, n){
   n = n || examCount();
   var gid = gradeId()||"g6";
   var pool = QUESTIONS.filter(function(q){ return q.s===subjectId && (q.g||"g6")===gid; });
-  if(subjectId==="math"){
+  if(subjectId==="math" && (gradeId()||"g6")==="g6"){
     var byDom={N:[],A:[],S:[]};
     pool.forEach(function(q){ byDom[DOM[q.u]].push(q); });
     var plan={N:Math.round(n*0.3), A:Math.round(n*0.4)};
@@ -758,7 +768,7 @@ function stageScreen(){
         return '<button class="gradecard stagecard'+(on?"":" off")+'" data-st="'+st.id+'">'+
           '<span class="gnum">'+(STAGEICON[st.id]||'')+'</span>'+
           '<span class="gtxt"><b>'+esc(st.name)+'</b><span>'+
-            (on? ar(s.grades)+' صفوف • '+ar(s.subjects)+' مواد • '+ar(s.questions)+' سؤال' : 'قريبًا')+
+            (on? ar(s.grades)+' صفوف • '+ar(s.questions)+' سؤال' : 'قريبًا')+
           '</span></span>'+
           '<span class="go">'+svgChev()+'</span>'+
         '</button>';
@@ -785,10 +795,10 @@ function gradeScreen(stageId){
     '</div>'+
     (list.length? '<div class="grades">'+
       list.map(function(g){
-        var n=gradeCount(g.id), on=n>0;
+        var st2=gradeStats(g.id), n=st2.questions, on=n>0;
         return '<button class="gradecard'+(on?"":" off")+'" data-g="'+g.id+'"'+(on?"":" disabled")+'>'+
           '<span class="gnum">'+ar(GRADES.indexOf(g)+1)+'</span>'+
-          '<span class="gtxt"><b>'+esc(g.name)+'</b><span>'+(on? ar(n)+' سؤال • '+ar(g.subjects.length)+' مواد' : 'قريبًا')+'</span></span>'+
+          '<span class="gtxt"><b>'+esc(g.name)+'</b><span>'+(on? ar(n)+' سؤال • '+ar(st2.subjects)+' مواد' : 'قريبًا')+'</span></span>'+
           (on? '<span class="go">'+svgChev()+'</span>' : '')+
         '</button>';
       }).join("")+'</div>' : '<div class="foot">صفوف المرحلة دي هتتضاف قريب</div>')+
@@ -804,13 +814,15 @@ function home(){
   if(!gradeId()) return stageScreen();
   var b=best(), hist=getJSON("mt_history",[]);
   var GR = curGrade();
+  var GST = gradeStats(GR.id);
   var SUBS = SUBJECTS.filter(function(s){ return GR.subjects.indexOf(s.id)>=0; });
-  var OTHERCOUNT = Math.min.apply(null, SUBS.filter(function(s){ return s.id!=="math"; }).map(function(s){ return countIn(s.id); }));
+  var others = SUBS.filter(function(s){ return s.id!=="math" && countIn(s.id)>0; }).map(function(s){ return countIn(s.id); });
+  var OTHERCOUNT = others.length? Math.min.apply(null, others) : 0;
   var done=0, totalBest=0;
   SUBS.forEach(function(s){
     if(b[s.id]){ done++; totalBest += b[s.id].score; }
   });
-  var total=SUBS.length;
+  var total=GST.subjects;
 
   var html = topbar()+
   '<div class="screen">'+
@@ -831,24 +843,24 @@ function home(){
         return '<button class="segbtn'+(examCount()===c?" on":"")+'" data-cnt="'+c+'">'+ar(c)+'</button>';
       }).join("")+'</div>'+
     '</div>'+
-    '<div class="secttitle">اختر المادة <small>'+ar(countIn("math"))+' سؤال رياضيات • '+ar(OTHERCOUNT)+' لكل مادة</small></div>'+
+    '<div class="secttitle">اختر المادة <small>'+(countIn("math")? ar(countIn("math"))+' سؤال رياضيات' : '')+(countIn("math")&&OTHERCOUNT? ' • ' : '')+(OTHERCOUNT? ar(OTHERCOUNT)+' لكل مادة' : '')+'</small></div>'+
     '<div class="subjects">'+
       SUBS.map(function(s){
-        var sc=b[s.id];
-        return '<div class="subcard" data-s="'+s.id+'" style="--c:'+s.color+';--bg:'+s.bg+'">'+
+        var sc=b[s.id], has=countIn(s.id)>0;
+        return '<div class="subcard'+(has?"":" off")+'" data-s="'+s.id+'"'+(has?"":' data-off="1"')+' style="--c:'+s.color+';--bg:'+s.bg+'">'+
           '<div class="scardtop">'+
             '<span class="semoji">'+s.emoji+'</span>'+
-            (sc? '<span class="spill">أحسن '+ar(sc.score)+'/'+ar(sc.total)+'</span>' : '<span class="spill">'+ar(countIn(s.id))+' سؤال</span>')+
+            (sc? '<span class="spill">أحسن '+ar(sc.score)+'/'+ar(sc.total)+'</span>' : '<span class="spill">'+(has? ar(countIn(s.id))+' سؤال' : 'قريبًا')+'</span>')+
           '</div>'+
           '<h3>'+esc(s.name)+'</h3>'+
           '<p>'+esc(s.tagline)+'</p>'+
-          '<button class="sbtn" data-go="'+s.id+'">الدروس 📚</button>'+
+          (has? '<button class="sbtn" data-go="'+s.id+'">الدروس 📚</button>' : '<button class="sbtn" disabled style="opacity:.6">قريبًا</button>')+
         '</div>';
       }).join("")+
     '</div>'+
 
     (hist.length? '<div class="foot">آخر محاولة: '+ar(hist[0].score)+' من '+ar(hist[0].total)+' — '+esc(subjectName(hist[0].s||"math"))+'</div>' : '')+
-    '<div class="foot">منهج الوزارة '+ar(2026)+'/'+ar(2027)+' • '+ar(total)+' مواد • '+ar(gradeCount(GR.id))+' سؤال</div>'+
+    '<div class="foot">منهج الوزارة '+ar(2026)+'/'+ar(2027)+' • '+ar(GST.subjects)+' مواد • '+ar(GST.questions)+' سؤال</div>'+
   '</div>';
 
   app.innerHTML = html;
@@ -877,34 +889,50 @@ function subjectObj(id){ for(var i=0;i<SUBJECTS.length;i++){ if(SUBJECTS[i].id==
 function lessonsScreen(subjectId){
   var sub=subjectObj(subjectId); if(!sub) return home();
   var ls_=lessonsOf(subjectId), total=countIn(subjectId);
+  var withQ = ls_.filter(function(l){ return countInLesson(l.id)>0; });
   var html = topbar("home")+
   '<div class="screen">'+
     '<div class="subhead" style="--c:'+sub.color+';--bg:'+sub.bg+'">'+
       '<span class="semoji">'+sub.emoji+'</span>'+
       '<div><h1>'+esc(sub.name)+'</h1><p>'+esc(sub.tagline)+' • '+ar(total)+' سؤال</p></div>'+
     '</div>'+
-    '<button class="lesson all" style="--c:'+sub.color+';--bg:'+sub.bg+'" data-l="">'+
+    '<div class="secttitle">اختار نوع الامتحان</div>'+
+    '<button class="lesson all big" style="--c:'+sub.color+';--bg:'+sub.bg+'" data-l="">'+
       '<span class="lnum">'+svgCheck()+'</span>'+
-      '<span class="ltxt"><b>كل المادة</b><span>'+ar(total)+' سؤال من كل الدروس</span></span>'+
+      '<span class="ltxt"><b>امتحان في المادة كلها</b><span>'+ar(total)+' سؤال من كل الدروس</span></span>'+
       '<span class="go">'+svgChev()+'</span>'+
     '</button>'+
-    '<div class="secttitle">الدروس <small>اختار درس تتدرب عليه</small></div>'+
-    ls_.map(function(l,idx){
-      var n=countInLesson(l.id);
-      return '<button class="lesson'+(n?"":" off")+'" style="--c:'+sub.color+';--bg:'+sub.bg+'" data-l="'+l.id+'">'+
-        '<span class="lnum">'+ar(idx+1)+'</span>'+
-        '<span class="ltxt"><b>'+esc(l.name)+'</b><span>'+(n? ar(n)+' سؤال' : 'لسه مفيش أسئلة — قريبًا')+'</span></span>'+
-        '<span class="go">'+svgChev()+'</span>'+
-      '</button>';
-    }).join("")+
+    '<button class="lesson'+(withQ.length?"":" off")+'" style="--c:'+sub.color+';--bg:'+sub.bg+'" id="pickLesson">'+
+      '<span class="lnum">'+ar(withQ.length)+'</span>'+
+      '<span class="ltxt"><b>امتحان في درس معين</b><span>'+(withQ.length? 'اختار درس من '+ar(withQ.length)+' دروس' : 'لسه مفيش دروس بأسئلة — قريبًا')+'</span></span>'+
+      '<span class="go">'+svgChev()+'</span>'+
+    '</button>'+
+    '<div id="lessonList" style="display:none">'+
+      '<div class="secttitle">الدروس <small>اختار درس تتدرب عليه</small></div>'+
+      withQ.map(function(l,idx){
+        var n=countInLesson(l.id);
+        return '<button class="lesson" style="--c:'+sub.color+';--bg:'+sub.bg+'" data-l="'+l.id+'">'+
+          '<span class="lnum">'+ar(idx+1)+'</span>'+
+          '<span class="ltxt"><b>'+esc(l.name)+'</b><span>'+ar(n)+' سؤال</span></span>'+
+          '<span class="go">'+svgChev()+'</span>'+
+        '</button>';
+      }).join("")+
+    '</div>'+
     '<div class="foot">منهج الوزارة '+ar(2026)+'/'+ar(2027)+' • الترم الأول</div>'+
   '</div>';
   app.innerHTML = html;
   document.getElementById("backBtn").onclick=function(){ home(); };
-  Array.prototype.forEach.call(document.querySelectorAll(".lesson"), function(el){
+  document.querySelector(".lesson.all").onclick=function(){ start(subjectId); };
+  var pl=document.getElementById("pickLesson");
+  if(pl) pl.onclick=function(){
+    var box=document.getElementById("lessonList");
+    if(!withQ.length) return;
+    box.style.display = box.style.display==="none" ? "block" : "none";
+    pl.classList.toggle("open");
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("#lessonList .lesson"), function(el){
     el.onclick=function(){
       var lid=el.getAttribute("data-l");
-      if(!lid){ start(subjectId); return; }
       if(!countInLesson(lid)) return;
       lessonScreen(subjectId, lid);
     };

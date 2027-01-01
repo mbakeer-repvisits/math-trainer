@@ -40,9 +40,10 @@ lessons = load(os.path.join(SRC, "lessons.json"))
 errors = []
 questions = []
 extra_lessons = {}
-_lp = os.path.join(SRC, "g1-lessons.json")
-if os.path.exists(_lp):
-    extra_lessons = load(_lp)
+for _n in ("g1-lessons.json", "g2-lessons.json", "g3-lessons.json"):
+    _lp = os.path.join(SRC, _n)
+    if os.path.exists(_lp):
+        extra_lessons.update(load(_lp))
 
 def check(q, tag):
     t = q.get("t")

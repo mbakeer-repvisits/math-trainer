@@ -1,32 +1,167 @@
 {
  "g1-arabic": [
-  {"id":"g1a1","name":"حرف الألف والباء والميم","summary":"أصوات الحروف وكتابتها في أول الكلمة ووسطها، وتكوين كلمات بسيطة."},
-  {"id":"g1a2","name":"حرف الحاء والجيم والدال","summary":"تمييز أصوات الحروف وربطها بالصور، وقراءة كلمات قصيرة."},
-  {"id":"g1a3","name":"حرف التاء والخاء والسين","summary":"الحروف بأشكالها المختلفة، والتمييز بين الحروف المتشابهة."},
-  {"id":"g1a4","name":"حروف المد واللام والنون","summary":"المد بالألف والواو والياء، وقراءة كلمات بالمد."},
-  {"id":"g1a5","name":"قصتي: أميرة وأسرتها السعيدة","summary":"قصة الوحدة الأولى عن الأسرة والمحبة، مع أسئلة فهم بسيطة."},
-  {"id":"g1a6","name":"أحب أسرتي — كلمات وجمل","summary":"كلمات الأسرة، وتكوين جملة من كلمتين أو ثلاث."}
+  {
+   "id": "g1a1",
+   "name": "حرف الألف والباء والميم",
+   "summary": "أصوات الحروف وكتابتها في أول الكلمة ووسطها، وتكوين كلمات بسيطة."
+  },
+  {
+   "id": "g1a2",
+   "name": "حرف الحاء والجيم والدال",
+   "summary": "تمييز أصوات الحروف وربطها بالصور، وقراءة كلمات قصيرة."
+  },
+  {
+   "id": "g1a3",
+   "name": "حرف التاء والخاء والسين",
+   "summary": "الحروف بأشكالها المختلفة، والتمييز بين الحروف المتشابهة."
+  },
+  {
+   "id": "g1a4",
+   "name": "حروف المد واللام والنون",
+   "summary": "المد بالألف والواو والياء، وقراءة كلمات بالمد."
+  },
+  {
+   "id": "g1a5",
+   "name": "قصتي: أميرة وأسرتها السعيدة",
+   "summary": "قصة الوحدة الأولى عن الأسرة والمحبة، مع أسئلة فهم بسيطة."
+  },
+  {
+   "id": "g1a6",
+   "name": "أحب أسرتي — كلمات وجمل",
+   "summary": "كلمات الأسرة، وتكوين جملة من كلمتين أو ثلاث."
+  }
  ],
  "g1-english": [
-  {"id":"g1e1","name":"Unit 1: Hello","summary":"Greetings and introducing yourself: hello, hi, my name is…"},
-  {"id":"g1e2","name":"Unit 2: This is me","summary":"Body parts and describing yourself: eyes, nose, hands."},
-  {"id":"g1e3","name":"Unit 3: My school bag","summary":"School objects: book, pen, bag, ruler."},
-  {"id":"g1e4","name":"Unit 4: It's my birthday","summary":"Numbers and colours with birthday words."},
-  {"id":"g1e5","name":"Unit 5: With my family","summary":"Family words: mother, father, sister, brother."},
-  {"id":"g1e6","name":"Unit 6: Let's play music","summary":"Simple action words and sounds."},
-  {"id":"g1e7","name":"Unit 7: At home","summary":"Rooms and things at home."},
-  {"id":"g1e8","name":"Unit 8: At the toy shop","summary":"Toys and asking for something."},
-  {"id":"g1e9","name":"Unit 9: On the farm","summary":"Farm animals and their sounds."}
+  {
+   "id": "g1e1",
+   "name": "Unit 1: Hello",
+   "summary": "Greetings and introducing yourself: hello, hi, my name is…"
+  },
+  {
+   "id": "g1e2",
+   "name": "Unit 2: This is me",
+   "summary": "Body parts and describing yourself: eyes, nose, hands."
+  },
+  {
+   "id": "g1e3",
+   "name": "Unit 3: My school bag",
+   "summary": "School objects: book, pen, bag, ruler."
+  },
+  {
+   "id": "g1e4",
+   "name": "Unit 4: It's my birthday",
+   "summary": "Numbers and colours with birthday words."
+  },
+  {
+   "id": "g1e5",
+   "name": "Unit 5: With my family",
+   "summary": "Family words: mother, father, sister, brother."
+  },
+  {
+   "id": "g1e6",
+   "name": "Unit 6: Let's play music",
+   "summary": "Simple action words and sounds."
+  },
+  {
+   "id": "g1e7",
+   "name": "Unit 7: At home",
+   "summary": "Rooms and things at home."
+  },
+  {
+   "id": "g1e8",
+   "name": "Unit 8: At the toy shop",
+   "summary": "Toys and asking for something."
+  },
+  {
+   "id": "g1e9",
+   "name": "Unit 9: On the farm",
+   "summary": "Farm animals and their sounds."
+  }
  ],
  "g1-islamic": [
-  {"id":"g1i1","name":"سورة الفاتحة","summary":"حفظ وفهم معاني سورة الفاتحة، وأنها أول سورة في القرآن."},
-  {"id":"g1i2","name":"سورة الإخلاص","summary":"التوحيد: الله واحد أحد، وحفظ السورة."},
-  {"id":"g1i3","name":"أركان الإسلام","summary":"الشهادتان والصلاة والزكاة والصوم والحج بأسلوب مبسط."},
-  {"id":"g1i4","name":"آداب وسلوك","summary":"النظافة، التعاون، بر الوالدين، والصدق."}
+  {
+   "id": "g1i1",
+   "name": "سورة الفاتحة",
+   "summary": "حفظ وفهم معاني سورة الفاتحة، وأنها أول سورة في القرآن."
+  },
+  {
+   "id": "g1i2",
+   "name": "سورة الإخلاص",
+   "summary": "التوحيد: الله واحد أحد، وحفظ السورة."
+  },
+  {
+   "id": "g1i3",
+   "name": "أركان الإسلام",
+   "summary": "الشهادتان والصلاة والزكاة والصوم والحج بأسلوب مبسط."
+  },
+  {
+   "id": "g1i4",
+   "name": "آداب وسلوك",
+   "summary": "النظافة، التعاون، بر الوالدين، والصدق."
+  }
  ],
  "g1-christian": [
-  {"id":"g1c1","name":"الله خلقني وأحبني","summary":"قصة الخلق ومحبة الله للإنسان."},
-  {"id":"g1c2","name":"العبادة","summary":"معنى العبادة والصلاة ومحبة الله."},
-  {"id":"g1c3","name":"شخصيات كتابية","summary":"قصص شخصيات الكتاب المقدس بأسلوب مبسط للأطفال."}
+  {
+   "id": "g1c1",
+   "name": "الله خلقني وأحبني",
+   "summary": "قصة الخلق ومحبة الله للإنسان."
+  },
+  {
+   "id": "g1c2",
+   "name": "العبادة",
+   "summary": "معنى العبادة والصلاة ومحبة الله."
+  },
+  {
+   "id": "g1c3",
+   "name": "شخصيات كتابية",
+   "summary": "قصص شخصيات الكتاب المقدس بأسلوب مبسط للأطفال."
+  }
+ ],
+ "g1-math": [
+  {
+   "id": "g1m1",
+   "name": "الأعداد حتى ١٠",
+   "summary": "العد والكتابة ومقارنة الأعداد حتى ١٠، والعدد اللي قبل واللي بعد."
+  },
+  {
+   "id": "g1m2",
+   "name": "ما هو الموقع؟",
+   "summary": "فوق وتحت، جوه وبره، وأعلى وأسفل — تحديد المواقع."
+  },
+  {
+   "id": "g1m3",
+   "name": "الجمع",
+   "summary": "الجمع البسيط حتى ١٠ وإطار الخمس خانات."
+  },
+  {
+   "id": "g1m4",
+   "name": "الطرح",
+   "summary": "الطرح البسيط من الأعداد حتى ١٠ ومسائل بسيطة."
+  },
+  {
+   "id": "g1m5",
+   "name": "مقارنة الأطوال",
+   "summary": "أطول وأقصر، والقياس بالمسطرة."
+  },
+  {
+   "id": "g1m6",
+   "name": "تمثيل البيانات",
+   "summary": "قراءة جدول أو رسم بياني بسيط ومقارنة الأعداد."
+  },
+  {
+   "id": "g1m7",
+   "name": "الأعداد الأكبر من ١٠",
+   "summary": "الأعداد حتى ٢٠، وعشرات ووحدات."
+  },
+  {
+   "id": "g1m8",
+   "name": "قراءة الساعة",
+   "summary": "الساعة الكاملة وأيام الأسبوع."
+  },
+  {
+   "id": "g1m9",
+   "name": "عمليات بتلات أعداد",
+   "summary": "الجمع والطرح على ثلاث خطوات."
+  }
  ]
 }
