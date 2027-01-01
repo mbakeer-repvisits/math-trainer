@@ -390,7 +390,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798841979"></script>
+<script src="questions.js?v=1798843981"></script>
 <script>
 (function(){
 "use strict";
@@ -706,8 +706,7 @@ function nameScreen(){
   document.getElementById("nameSkip").onclick=function(){ setName(""); home(); };
   inp.onkeydown=function(e){ if(e.key==="Enter") save(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); nameScreen(); };
-  var bb=document.getElementById("backBtn");
-  if(bb) bb.onclick=function(){ home(); };
+  navPush("name"); wireBack(home);
 }
 
 /* ---------- exit exam ---------- */
@@ -827,7 +826,7 @@ function certScreen(){
     }, "image/png");
   };
   document.getElementById("certBack").onclick=function(){ renderResult(); };
-  document.getElementById("backBtn").onclick=function(){ renderResult(); };
+  navPush("cert"); wireBack(renderResult);
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); certScreen(); };
 }
 
@@ -866,6 +865,23 @@ var STAGEICON = {
   prep: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 17.5 17.5 4l2.5 2.5L6.5 20z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20h9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
   secondary: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4 2.5 8.5 12 13l9.5-4.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 10.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
+/* ---------- back navigation (header arrow + phone back button) ---------- */
+var BACK_ACTION = null, CURRENT_SCREEN = "";
+function navPush(name){
+  if(name===CURRENT_SCREEN) return;
+  CURRENT_SCREEN = name;
+  try{ history.pushState({mt:name}, ""); }catch(e){}
+}
+function setBack(fn){ BACK_ACTION = (typeof fn==="function") ? fn : null; }
+window.addEventListener("popstate", function(){
+  if(typeof BACK_ACTION==="function"){ BACK_ACTION(); }
+  else { try{ history.pushState({mt:CURRENT_SCREEN}, ""); }catch(e){} }
+});
+function wireBack(fn){
+  setBack(fn);
+  var b=document.getElementById("backBtn");
+  if(b) b.onclick=function(){ fn(); };
+}
 function stageScreen(){
   var html = topbar()+ doodleLayer()+
   '<div class="screen">'+
@@ -889,6 +905,7 @@ function stageScreen(){
     '<div class="foot">منهج الوزارة ٢٠٢٦/٢٠٢٧ • الترم الأول</div>'+
   '</div>';
   app.innerHTML = html;
+  navPush("stage"); setBack(null);
   Array.prototype.forEach.call(document.querySelectorAll("[data-st]"), function(el){
     el.onclick=function(){ gradeScreen(el.getAttribute("data-st")); };
   });
@@ -898,9 +915,8 @@ function gradeScreen(stageId){
   var st = null;
   for(var i=0;i<STAGES.length;i++) if(STAGES[i].id===stageId) st = STAGES[i];
   var list = GRADES.filter(function(g){ return g.stage===stageId; });
-  var html = topbar()+ doodleLayer()+
+  var html = topbar("stage")+ doodleLayer()+
   '<div class="screen">'+
-    '<button class="btn ghost" id="backStages" style="margin-bottom:6px">رجوع للمراحل</button>'+
     '<div class="hero" style="padding-bottom:8px">'+
       '<h1 style="margin:0">'+esc(st? st.name : "اختار صفك")+'</h1>'+
       '<p>اختار الصف عشان تبدأ</p>'+
@@ -917,7 +933,7 @@ function gradeScreen(stageId){
     '<div class="foot">منهج الوزارة ٢٠٢٦/٢٠٢٧ • الترم الأول</div>'+
   '</div>';
   app.innerHTML = html;
-  document.getElementById("backStages").onclick=function(){ stageScreen(); };
+  navPush("grade:"+stageId); wireBack(stageScreen);
   Array.prototype.forEach.call(document.querySelectorAll("[data-g]"), function(el){
     el.onclick=function(){ setGradeId(el.getAttribute("data-g")); home(); };
   });
@@ -1045,7 +1061,7 @@ function home(){
   });
   var total=GST.subjects;
 
-  var html = topbar()+ doodleLayer()+
+  var html = topbar("stage")+ doodleLayer()+
   '<div class="screen">'+
     '<div class="hero2">'+
       '<div class="hero2txt">'+
@@ -1106,6 +1122,7 @@ function home(){
   };
   var en=document.getElementById("editName");
   if(en) en.onclick=function(e){ e.preventDefault(); nameScreen(); };
+  navPush("home"); wireBack(stageScreen);
 }
 
 function subjectObj(id){ for(var i=0;i<SUBJECTS.length;i++){ if(SUBJECTS[i].id===id) return SUBJECTS[i]; } return null; }
@@ -1145,7 +1162,7 @@ function lessonsScreen(subjectId){
     '<div class="foot">منهج الوزارة '+ar(2026)+'/'+ar(2027)+' • الترم الأول</div>'+
   '</div>';
   app.innerHTML = html;
-  document.getElementById("backBtn").onclick=function(){ home(); };
+  navPush("lessons:"+subjectId); wireBack(home);
   document.querySelector(".lesson.all").onclick=function(){ start(subjectId); };
   var pl=document.getElementById("pickLesson");
   if(pl) pl.onclick=function(){
@@ -1179,7 +1196,7 @@ function lessonScreen(subjectId, lid){
     '<button class="btn ghost" id="backLessons">رجوع للدروس</button>'+
   '</div>';
   app.innerHTML = html;
-  document.getElementById("backBtn").onclick=function(){ lessonsScreen(subjectId); };
+  navPush("lesson:"+subjectId+":"+lid); wireBack(function(){ lessonsScreen(subjectId); });
   var sl=document.getElementById("startLesson");
   if(sl) sl.onclick=function(){ start(subjectId, null, lid); };
   document.getElementById("backLessons").onclick=function(){ lessonsScreen(subjectId); };
@@ -1278,7 +1295,7 @@ function renderQuiz(){
     '</div>'+
   '</div>';
 
-  document.getElementById("backBtn").onclick=confirmExit;
+  navPush("quiz"); wireBack(confirmExit);
   document.getElementById("soundBtn").onclick = function(){ ls("mt_sound", soundOn()?"0":"1"); renderQuiz(); };
 
   if(fmt==="mc"){
@@ -1420,7 +1437,8 @@ function renderResult(){
   var cb=document.getElementById("certBtn");
   if(cb) cb.onclick=function(){ S.res.subject=S.subject; certScreen(); };
   document.getElementById("reviewBtn").onclick=review;
-  document.getElementById("backBtn").onclick=function(){ var sid=S.subject, lid=S.lesson; S=null; if(lid) lessonScreen(sid,lid); else home(); };
+  var backFromResult=function(){ var sid=S.subject, lid=S.lesson; S=null; if(lid) lessonScreen(sid,lid); else home(); };
+  navPush("result"); wireBack(backFromResult);
   document.getElementById("againBtn").onclick=function(){ S.wrong?startWrong():start(S.subject, S.unit, S.lesson); };
   document.getElementById("homeBtn").onclick=function(){ S=null; home(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); renderResult(); };
@@ -1459,7 +1477,7 @@ function review(){
     '</div>'+
   '</div>';
   window.scrollTo(0,0);
-  document.getElementById("backBtn").onclick=function(){ renderResult(); };
+  navPush("review"); wireBack(renderResult);
   document.getElementById("againBtn").onclick=function(){ S.wrong?startWrong():start(S.subject, S.unit, S.lesson); };
   document.getElementById("homeBtn").onclick=function(){ S=null; home(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); review(); };
@@ -1532,8 +1550,8 @@ function similarScreen(qid){
     '<div class="stack" style="margin-top:14px"><button class="btn ghost" id="simBack">رجوع للمراجعة</button></div>'+
   '</div>';
   window.scrollTo(0,0);
+  navPush("similar:"+qid); wireBack(review);
   document.getElementById("simBack").onclick=review;
-  document.getElementById("backBtn").onclick=review;
   var sb=document.getElementById("soundBtn");
   if(sb) sb.onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); similarScreen(qid); };
 }
