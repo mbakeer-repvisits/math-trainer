@@ -294,7 +294,7 @@ button{font-family:inherit}
 .scardtop{display:flex; align-items:center; justify-content:space-between; gap:6px}
 .semoji{width:42px;height:42px;border-radius:13px;background:var(--bg);display:grid;place-items:center;font-size:22px;
   font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color","Android Emoji",sans-serif;line-height:1}
-.spill{background:var(--bg); color:var(--c); font-size:12px; font-weight:800; padding:5px 10px; border-radius:999px; white-space:nowrap; letter-spacing:.2px}
+.spill{background:var(--bg); color:var(--c); font-size:13.5px; font-weight:900; padding:5px 10px; border-radius:999px; white-space:nowrap; letter-spacing:.2px}
 .sbtn{width:100%; border:0; border-radius:12px; padding:9px 0; background:var(--c); color:#fff; font-weight:800;
   font-size:14px; font-family:inherit; cursor:pointer}
 .confetti i{position:absolute;width:9px;height:14px;border-radius:3px;animation:fall 2.4s linear forwards}
@@ -331,7 +331,7 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798840261"></script>
+<script src="questions.js?v=1798840336"></script>
 <script>
 (function(){
 "use strict";
@@ -863,6 +863,27 @@ function gradeScreen(stageId){
     el.onclick=function(){ setGradeId(el.getAttribute("data-g")); home(); };
   });
 }
+
+var SUBJ_ICONS = {
+  math:     '<circle cx="12" cy="12" r="8.4"/><path d="M12 8.2v7.6M8.2 12h7.6"/>',
+  arabic:   '<path d="M12 6.6C10.4 5 8.3 4.4 4.8 4.4v12.3c3.5 0 5.6.6 7.2 2.2 1.6-1.6 3.7-2.2 7.2-2.2V4.4c-3.5 0-5.6.6-7.2 2.2Z"/><path d="M12 6.6v12.3"/>',
+  science:  '<path d="M9.2 3.2h5.6M10.4 3.2v6.1L5.9 17a2.1 2.1 0 0 0 1.9 3.1h8.4a2.1 2.1 0 0 0 1.9-3.1l-4.5-7.7V3.2"/><path d="M7.6 14.6h8.8"/>',
+  social:   '<circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c2.6 2.4 3.9 5.3 3.9 8.4S14.6 18 12 20.4C9.4 18 8.1 15.1 8.1 12S9.4 6 12 3.6Z"/>',
+  english:  '<path d="M5.4 19.4 10.6 5h2.8l5.2 14.4"/><path d="M7.8 14.4h8.4"/>',
+  ict:      '<rect x="3.4" y="4.8" width="17.2" height="11.4" rx="2.2"/><path d="M9 20.2h6M12 16.2v4"/>',
+  islamic:  '<path d="M15.4 4.4a8.1 8.1 0 1 0 0 15.2 6.6 6.6 0 0 1 0-15.2Z"/><path d="M19.6 9.4l.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3Z"/>',
+  christian:'<path d="M12 3.4v17.2M6.6 8.8h10.8"/>'
+};
+function subjIcon(s){
+  var p = SUBJ_ICONS[s.id] || SUBJ_ICONS.math;
+  return '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:'+s.color+'">'+p+'</svg>';
+}
+function capIcon(){
+  return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:6px"><path d="M2.6 8.4 12 4l9.4 4.4L12 12.8 2.6 8.4Z"/><path d="M6.4 10.6v4.6c0 1.6 2.5 2.9 5.6 2.9s5.6-1.3 5.6-2.9v-4.6"/><path d="M20.4 9.6v4.6"/></svg>';
+}
+function pencilIcon(){
+  return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:6px"><path d="M4 20l4.2-1L19 8.2a2.1 2.1 0 0 0-3-3L5.2 16 4 20Z"/><path d="M15.2 6.2 18 9"/></svg>';
+}
 function home(){
   if(!gradeId()) return stageScreen();
   var b=best(), hist=getJSON("mt_history",[]);
@@ -902,12 +923,12 @@ function home(){
         var sc=b[s.id], has=countIn(s.id)>0;
         return '<div class="subcard'+(has?"":" off")+'" data-s="'+s.id+'"'+(has?"":' data-off="1"')+' style="--c:'+s.color+';--bg:'+s.bg+'">'+
           '<div class="scardtop">'+
-            '<span class="semoji">'+s.emoji+'</span>'+
+            '<span class="semoji">'+subjIcon(s)+'</span>'+
             (sc? '<span class="spill">أحسن '+ar(sc.score)+'/'+ar(sc.total)+'</span>' : '<span class="spill">'+(has? ar(countIn(s.id))+' سؤال' : 'قريبًا')+'</span>')+
           '</div>'+
           '<h3>'+esc(s.name)+'</h3>'+
           '<p>'+esc(s.tagline)+'</p>'+
-          (has? '<button class="sbtn" data-go="'+s.id+'">امتحان ✏️</button>' : '<button class="sbtn" disabled style="opacity:.6">قريبًا</button>')+
+          (has? '<button class="sbtn" data-go="'+s.id+'">امتحان'+pencilIcon()+'</button>' : '<button class="sbtn" disabled style="opacity:.6">قريبًا</button>')+
         '</div>';
       }).join("")+
     '</div>'+
@@ -946,7 +967,7 @@ function lessonsScreen(subjectId){
   var html = topbar("home")+
   '<div class="screen">'+
     '<div class="subhead" style="--c:'+sub.color+';--bg:'+sub.bg+'">'+
-      '<span class="semoji">'+sub.emoji+'</span>'+
+      '<span class="semoji">'+subjIcon(sub)+'</span>'+
       '<div><h1>'+esc(sub.name)+'</h1><p>'+esc(sub.tagline)+' • '+ar(total)+' سؤال</p></div>'+
     '</div>'+
     '<div class="secttitle">اختار نوع الامتحان</div>'+
@@ -999,7 +1020,7 @@ function lessonScreen(subjectId, lid){
   var html = topbar("lessons")+
   '<div class="screen">'+
     '<div class="lessonhead" style="--c:'+sub.color+';--bg:'+sub.bg+'">'+
-      '<span class="semoji">'+sub.emoji+'</span>'+
+      '<span class="semoji">'+subjIcon(sub)+'</span>'+
       '<div><h1>'+esc(L.name)+'</h1><p>'+esc(sub.name)+' • '+ar(n)+' سؤال</p></div>'+
     '</div>'+
     '<div class="lsum"><b>ملخص الدرس</b><p>'+esc(L.summary)+'</p></div>'+
@@ -1085,7 +1106,7 @@ function renderQuiz(){
     '</div>';
   }
 
-  var nextLabel = S.i===S.qs.length-1 ? "خلّص الامتحان 🏁" : "التالي ›";
+  var nextLabel = S.i===S.qs.length-1 ? "خلّص الامتحان" : "التالي ›";
   var canNext = !!a && (fmt!=="why" || a.correct!==undefined);
 
   app.innerHTML = topbar("home")+
@@ -1232,7 +1253,7 @@ function renderResult(){
           ? '<p class="sendnote">هتفتح رسالة جاهزة على رقم '+esc(num)+' — <a href="#" id="changeWa">تغيير الرقم</a></p>'
           : '<p class="sendnote">هنسألك رقم بابا مرة واحدة بس، وبعدها كل نتيجة بضغطة</p>')
         : '')+
-      ((answered>0 && total>0 && pct>=80)? '<button class="btn gold" id="certBtn">🎓 شهادة تفوق باسمك</button>':'')+
+      ((answered>0 && total>0 && pct>=80)? '<button class="btn gold" id="certBtn">'+capIcon()+' شهادة تفوق باسمك</button>':'')+
       '<button class="btn" id="reviewBtn">راجع الإجابات وطريقة الحل</button>'+
       '<button class="btn green" id="againBtn">'+(S.lesson?"امتحان جديد من نفس الدرس":(S.unit?"امتحان جديد من نفس الوحدة":"امتحان جديد"))+'</button>'+
       '<button class="btn ghost" id="homeBtn">الرئيسية</button>'+
