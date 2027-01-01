@@ -331,7 +331,7 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798840179"></script>
+<script src="questions.js?v=1798840261"></script>
 <script>
 (function(){
 "use strict";
@@ -896,7 +896,7 @@ function home(){
         return '<button class="segbtn'+(examCount()===c?" on":"")+'" data-cnt="'+c+'">'+ar(c)+'</button>';
       }).join("")+'</div>'+
     '</div>'+
-    '<div class="secttitle">اختر المادة <small>'+(countIn("math")? ar(countIn("math"))+' سؤال رياضيات' : '')+(countIn("math")&&OTHERCOUNT? ' • ' : '')+(OTHERCOUNT? ar(OTHERCOUNT)+' لكل مادة' : '')+'</small></div>'+
+    '<div class="secttitle">اختر المادة <small>'+(countIn("math")? ar(countIn("math"))+' سؤال رياضيات' : '')+'</small></div>'+
     '<div class="subjects">'+
       SUBS.map(function(s){
         var sc=b[s.id], has=countIn(s.id)>0;
