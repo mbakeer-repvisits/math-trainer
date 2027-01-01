@@ -278,7 +278,7 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="app"></div>
-<script src="questions.js?v=1798836567"></script>
+<script src="questions.js?v=1798836694"></script>
 <script>
 (function(){
 "use strict";
@@ -958,9 +958,8 @@ function renderResult(){
   if(chg) chg.onclick=function(e){ e.preventDefault(); askNumber(function(){ renderResult(); }); };
   var cb=document.getElementById("certBtn");
   if(cb) cb.onclick=function(){ S.res.subject=S.subject; certScreen(); };
-  document.getElementById("backBtn").onclick=function(){ S=null; home(); };
   document.getElementById("reviewBtn").onclick=review;
-  document.getElementById("backBtn").onclick=function(){ renderResult(); };
+  document.getElementById("backBtn").onclick=function(){ var sid=S.subject, lid=S.lesson; S=null; if(lid) lessonScreen(sid,lid); else home(); };
   document.getElementById("againBtn").onclick=function(){ S.wrong?startWrong():start(S.subject, S.unit, S.lesson); };
   document.getElementById("homeBtn").onclick=function(){ S=null; home(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); renderResult(); };
