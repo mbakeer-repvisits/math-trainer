@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>المتفوق — تدريب على منهج الوزارة</title>
+<title>فائق — تدريب على منهج الوزارة</title>
 <meta name="description" content="تدريب وامتحانات قصيرة على منهج الرياضيات للصف السادس الابتدائي، الترم الأول.">
 <meta name="theme-color" content="#3b6cf6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="المتفوق">
+<meta name="apple-mobile-web-app-title" content="فائق">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -301,12 +301,12 @@ button{font-family:inherit}
 <div id="splash" class="splash">
   <div class="splash-in">
     <img class="splash-logo" src="logo.svg" alt="">
-    <div class="splash-name">المتفوق</div>
+    <div class="splash-name">فائق</div>
     <div class="splash-sub">تدريب على منهج الوزارة</div>
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798838712"></script>
+<script src="questions.js?v=1798839014"></script>
 <script>
 (function(){
 "use strict";
@@ -324,7 +324,7 @@ function numEq(a,b){
 function toLatin(s){ return String(s).replace(/[٠-٩]/g, function(d){ return String(ARD.indexOf(d)); })
   .replace(/[−–—]/g,"-").replace(/٫/g,".").replace(/\s+/g,"").replace(/^\+/,""); }
 var UGLYPH = {1:"÷",2:"±",3:"س",4:"=",5:"↗",6:"▥",7:"★"};
-var LOGO_SMALL = '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path d="M22 7 C 23.6 16.4, 27.6 20.4, 37 22 C 27.6 23.6, 23.6 27.6, 22 37 C 20.4 27.6, 16.4 23.6, 7 22 C 16.4 20.4, 20.4 16.4, 22 7 Z" fill="#ffffff"/><path d="M35 27.5 C 35.8 31.2, 37.3 32.7, 41 33.5 C 37.3 34.3, 35.8 35.8, 35 39.5 C 34.2 35.8, 32.7 34.3, 29 33.5 C 32.7 32.7, 34.2 31.2, 35 27.5 Z" fill="#f2cf7a"/></svg>';
+var LOGO_SMALL = '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><g transform="translate(11.629 36.000) scale(0.02927 -0.02927) translate(-45 0)"><path d="M647 358Q661 358 675.5 359.0Q690 360 704 363Q697 412 677.0 438.0Q657 464 626 464Q601 464 583.5 446.0Q566 428 566 404Q566 379 588.0 368.5Q610 358 647 358ZM460 155Q517 155 568.0 162.0Q619 169 653.0 178.0Q687 187 693 192Q696 209 697.5 232.0Q699 255 699 279L724 228Q702 221 678.5 219.0Q655 217 632 217Q541 217 484.0 259.5Q427 302 427 395Q427 459 456.5 506.5Q486 554 533.0 580.0Q580 606 633 606Q712 606 761.0 562.5Q810 519 833.0 445.5Q856 372 856 281Q856 181 832.5 126.0Q809 71 762 48Q698 15 612.0 -0.5Q526 -16 438 -16Q297 -16 210.5 18.0Q124 52 84.5 117.0Q45 182 45 274Q45 339 67.5 381.5Q90 424 140 424Q163 424 184.0 417.5Q205 411 216 403Q213 387 210.0 359.5Q207 332 207 311Q207 246 234.0 212.5Q261 179 317.5 167.0Q374 155 460 155ZM633 676Q596 676 574.0 698.2352941176471Q552.0 720.4705882352941 552 757Q552.0 793.5294117647059 574.2352941176471 815.7647058823529Q596.4705882352941 838.0 633 838Q670 838 691.5 815.7647058823529Q713.0 793.5294117647059 713 757Q713.0 720.4705882352941 691.5 698.2352941176471Q670 676 633 676Z" fill="#ffffff"/></g><path d="M12.6 9.8 C 13.0 11.7, 13.7 12.4, 15.6 12.8 C 13.7 13.2, 13.0 13.9, 12.6 15.8 C 12.2 13.9, 11.5 13.2, 9.6 12.8 C 11.5 12.4, 12.2 11.7, 12.6 9.8 Z" fill="#f2cf7a"/></svg>';
 var DOM = {1:"N",2:"N",3:"A",4:"A",5:"A",6:"S",7:"S"};
 var DOMNAME = {N:"أعداد وعمليات", A:"جبر", S:"إحصاء وبيانات"};
 var BLUEPRINT = {N:3, A:4, S:3};
@@ -419,7 +419,7 @@ function resultMessage(correct,total){
     "الدرجة: "+ar(correct)+" من "+ar(total)+"\n"+
     where+"\n"+
     "التاريخ: "+dateStr+"\n"+
-    "من تطبيق المتفوق: "+location.origin+location.pathname;
+    "من تطبيق فائق: "+location.origin+location.pathname;
 }
 function openWhatsApp(text,num){
   var url = num ? ("https://wa.me/"+num+"?text="+encodeURIComponent(text))
@@ -628,7 +628,7 @@ function makeCertificate(){
   x.fillText(dateStr, W/2, 1110);
   x.strokeStyle="#e6d3a1"; x.lineWidth=3; x.beginPath(); x.moveTo(W/2-180,1150); x.lineTo(W/2+180,1150); x.stroke();
   x.fillStyle="#1d2a44"; x.font="800 36px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
-  x.fillText("المتفوق", W/2, 1215);
+  x.fillText("فائق", W/2, 1215);
   x.fillStyle="#7b8db5"; x.font="600 26px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
   x.fillText("الصف السادس الابتدائي • الترم الأول", W/2, 1268);
   x.fillText("منهج وزارة التربية والتعليم ٢٠٢٦/٢٠٢٧", W/2, 1312);
@@ -699,7 +699,7 @@ function topbar(back){
   var sound = soundOn();
   return '<div class="topbar">'+
     (back? '<button class="iconbtn backbtn" id="backBtn" aria-label="رجوع">'+svgBack()+'</button>':'')+
-    '<div class="brand"><span class="dot brandmark">'+LOGO_SMALL+'</span><span>المتفوق</span></div>'+
+    '<div class="brand"><span class="dot brandmark">'+LOGO_SMALL+'</span><span>فائق</span></div>'+
     '<div class="spacer"></div>'+
     '<button class="iconbtn'+(sound?"":" muted")+'" id="soundBtn" aria-label="الصوت">'+svgSound(sound)+'</button>'+
   '</div>';
