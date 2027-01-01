@@ -69,5 +69,120 @@
    "name": "الإملاء والتعبير",
    "summary": "الهمزة والتاء المربوطة وكتابة فقرة مرتبة."
   }
+ ],
+ "g5-islamic": [
+  {
+   "id": "g5i1",
+   "name": "القرآن والتفسير",
+   "summary": "حفظ وتفسير سور من جزء عمّ ومعاني الكلمات."
+  },
+  {
+   "id": "g5i2",
+   "name": "العقيدة وأركان الإيمان",
+   "summary": "الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر."
+  },
+  {
+   "id": "g5i3",
+   "name": "السيرة النبوية",
+   "summary": "من مولد النبي ﷺ إلى البعثة والهجرة."
+  },
+  {
+   "id": "g5i4",
+   "name": "الفقه والآداب",
+   "summary": "الوضوء والصلاة وآداب التعامل."
+  }
+ ],
+ "g5-christian": [
+  {
+   "id": "g5c1",
+   "name": "المحبة والخدمة",
+   "summary": "وصية المحبة وخدمة الآخرين."
+  },
+  {
+   "id": "g5c2",
+   "name": "الصلاة والأسرار",
+   "summary": "أهمية الصلاة ومعانيها."
+  },
+  {
+   "id": "g5c3",
+   "name": "شخصيات وقصص",
+   "summary": "قصص إيمانية ودروس مستفادة."
+  }
+ ],
+ "g5-ict": [
+  {
+   "id": "g5t1",
+   "name": "الحاسب ومكوناته",
+   "summary": "المعالج والذاكرة ووحدات الإدخال والإخراج."
+  },
+  {
+   "id": "g5t2",
+   "name": "الملفات والمجلدات",
+   "summary": "تنظيم الملفات والبحث والحفظ."
+  },
+  {
+   "id": "g5t3",
+   "name": "الإنترنت والبحث",
+   "summary": "البحث عن المعلومات وتقييم المصادر."
+  },
+  {
+   "id": "g5t4",
+   "name": "الأمان الرقمي",
+   "summary": "كلمات السر والخصوصية والتنمر الإلكتروني."
+  },
+  {
+   "id": "g5t5",
+   "name": "معالجة النصوص والجداول",
+   "summary": "التنسيق والجداول والرسوم."
+  }
+ ],
+ "g5-social": [
+  {
+   "id": "g5o1",
+   "name": "الوحدة ١: مصر موقع متميز وطبيعة متنوعة",
+   "summary": "الموقع الفلكي، مظاهر السطح، المناخ، النباتات والحيوانات."
+  },
+  {
+   "id": "g5o2",
+   "name": "الوحدة ٢: الحضارة المصرية القديمة",
+   "summary": "عوامل قيام الحضارة، عصور ما قبل التاريخ، العصور التاريخية، البطالمة والرومان."
+  },
+  {
+   "id": "g5o3",
+   "name": "الوحدة ٣: كنوز مصر",
+   "summary": "الثروة المعدنية ومصادر الطاقة، موارد المياه، المشروعات القومية."
+  }
+ ],
+ "g5-english": [
+  {
+   "id": "g5e1",
+   "name": "Unit 1: We plant our food",
+   "summary": "food and drink, Are there any…?, shopping lists, healthy food."
+  },
+  {
+   "id": "g5e2",
+   "name": "Unit 2: I want to be healthy!",
+   "summary": "sports, comparatives, I'm good at…"
+  },
+  {
+   "id": "g5e3",
+   "name": "Unit 3: How do I look?",
+   "summary": "clothes and patterns, infinitive of purpose."
+  },
+  {
+   "id": "g5e4",
+   "name": "Unit 4: Looking after our world",
+   "summary": "landscapes, city/town/village, past continuous."
+  },
+  {
+   "id": "g5e5",
+   "name": "Unit 5: Jobs we do",
+   "summary": "jobs, present simple third person, must/mustn't."
+  },
+  {
+   "id": "g5e6",
+   "name": "Unit 6: What's the weather like?",
+   "summary": "weather words, adverbs of frequency, How often…?"
+  }
  ]
 }
