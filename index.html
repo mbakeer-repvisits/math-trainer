@@ -528,11 +528,13 @@ function makeCertificate(){
   x.fillText("استمر يا بطل، كل خطوة بتقرّبك من الامتحان.", W/2, 1020);
   // date + footer
   x.fillStyle="#8a7440"; x.font="600 30px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
-  x.fillText(dateStr, W/2, 1140);
-  x.fillStyle="#1d2a44"; x.font="800 34px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
-  x.fillText("أبطال الصف السادس — الصف السادس الابتدائي", W/2, 1210);
+  x.fillText(dateStr, W/2, 1110);
+  x.strokeStyle="#e6d3a1"; x.lineWidth=3; x.beginPath(); x.moveTo(W/2-180,1150); x.lineTo(W/2+180,1150); x.stroke();
+  x.fillStyle="#1d2a44"; x.font="800 36px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText("أبطال الصف السادس", W/2, 1215);
   x.fillStyle="#7b8db5"; x.font="600 26px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
-  x.fillText("الترم الأول • منهج الوزارة ٢٠٢٦/٢٠٢٧", W/2, 1258);
+  x.fillText("الصف السادس الابتدائي • الترم الأول", W/2, 1268);
+  x.fillText("منهج وزارة التربية والتعليم ٢٠٢٦/٢٠٢٧", W/2, 1312);
   return c;
 }
 
