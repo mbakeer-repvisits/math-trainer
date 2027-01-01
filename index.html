@@ -324,7 +324,7 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798839849"></script>
+<script src="questions.js?v=1798839892"></script>
 <script>
 (function(){
 "use strict";
@@ -583,6 +583,7 @@ function nameScreen(){
     '<p>هنكتبه مرة واحدة بس، وهيظهر في الترحيب وفي شهادة التفوق.</p>'+
     '<input id="nameInput" type="text" placeholder="اكتب اسمك هنا" maxlength="24" autocomplete="off">'+
     '<button class="btn" id="nameSave">يلا نبدأ</button>'+
+    '<button class="btn ghost" id="nameSkip" style="margin-top:10px">من غير اسم — ابدأ</button>'+
   '</div>';
   var inp=document.getElementById("nameInput");
   inp.focus();
@@ -592,6 +593,7 @@ function nameScreen(){
     setName(v); home();
   }
   document.getElementById("nameSave").onclick=save;
+  document.getElementById("nameSkip").onclick=function(){ setName(""); home(); };
   inp.onkeydown=function(e){ if(e.key==="Enter") save(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); nameScreen(); };
   var bb=document.getElementById("backBtn");
@@ -621,7 +623,7 @@ function makeCertificate(){
   var W=1080, H=1400;
   var c=document.createElement("canvas"); c.width=W; c.height=H;
   var x=c.getContext("2d");
-  var name=childName()||"بطل الصف السادس";
+  var name=childName()||"";
   var subject=S.res.subject?subjectName(S.res.subject):"كل المواد";
   var score=S.res.correct, total=S.res.total;
   if(!total || !score && score!==0) return null;
@@ -828,7 +830,7 @@ function home(){
   '<div class="screen">'+
     '<div class="hero">'+
       '<div class="mascot">'+ar(GRADES.indexOf(GR)+1)+'</div>'+
-      '<h1>أهلاً يا '+esc(childName()||'يا بطل')+'</h1>'+
+      '<h1>أهلاً'+(childName()? ' يا '+esc(childName()) : '')+'</h1>'+
       '<p>'+esc(GR.name)+' • الترم الأول • <a href="#" id="editName" style="color:var(--blue);font-weight:700;text-decoration:none">تغيير الاسم</a> • <a href="#" id="changeGrade" style="color:var(--blue);font-weight:700;text-decoration:none">تغيير الصف</a></p>'+
       '<div class="stats">'+
         '<div class="stat"><b>'+ar(done)+' من '+ar(total)+'</b><span>المواد اللي أتممتها</span></div>'+
@@ -1117,13 +1119,14 @@ function renderResult(){
   var correct=S.res.correct, total=S.res.total, secs=S.res.secs;
   var answered=(S.res.answered==null)? total : S.res.answered;
   var pct = total>0 ? Math.round(correct/total*100) : 0;
-  var kid=childName()||"يا بطل";
+  var kid=childName()||"";
+  var kidPart = kid ? " يا "+kid : "";
   var msg, sub;
-  if(answered===0){ msg="لسه مجاوبتش يا "+kid; sub="ابدأ الامتحان وجاوب الأسئلة عشان تطلع نتيجتك."; }
-  else if(correct===total){ msg="ممتاز يا "+kid+"! كل الإجابات صح"; sub="أنت جاهز للامتحان كده."; }
-  else if(pct>=80){ msg="عظيم يا "+kid+"!"; sub="قريب من الدرجة النهائية، راجع الغلط بس."; }
-  else if(pct>=60){ msg="كويس يا "+kid+"!"; sub="كمّل تدريب وراجع طريقة الحل."; }
-  else { msg="متزعلش يا "+kid+""; sub="راجع طريقة الحل وجرّب تاني."; }
+  if(answered===0){ msg="لسه مجاوبتش"+kidPart; sub="ابدأ الامتحان وجاوب الأسئلة عشان تطلع نتيجتك."; }
+  else if(correct===total){ msg="ممتاز"+kidPart+"! كل الإجابات صح"; sub="أنت جاهز للامتحان كده."; }
+  else if(pct>=80){ msg="عظيم"+kidPart+"!"; sub="قريب من الدرجة النهائية، راجع الغلط بس."; }
+  else if(pct>=60){ msg="كويس"+kidPart+"!"; sub="كمّل تدريب وراجع طريقة الحل."; }
+  else { msg="متزعلش"+kidPart+""; sub="راجع طريقة الحل وجرّب تاني."; }
   var nStars = answered===0?0:(correct>=9?3:(correct>=6?2:(correct>=3?1:0)));
   var starHtml=""; for(var si=0; si<nStars; si++){ starHtml+=svgStar(26,"#1d2a44"); }
   var stars = nStars? ('<div class="stars">'+starHtml+'</div>') : "";
