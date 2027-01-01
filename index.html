@@ -219,6 +219,22 @@ button{font-family:inherit}
 .revitem .ansline b{color:var(--ink)}
 .revitem .how{margin-top:10px;background:#f7f9ff;border:1px dashed #d8e2f8;border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.85}
 .revitem .how b{display:block;font-size:13px;color:#3358b8;margin-bottom:3px}
+.revitem .simbtn{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:#eef3ff;border:1px solid #cfdcff;color:#2a52c8;font:800 14.5px inherit;font-family:inherit;
+  padding:11px 12px;border-radius:14px;cursor:pointer}
+.revitem .simbtn:active{transform:scale(.985)}
+.simcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 15px;margin-bottom:10px;box-shadow:0 10px 22px rgba(36,62,133,.06)}
+.simcard .simq{font-size:16.5px;font-weight:700;line-height:1.75;margin-bottom:9px}
+.simcard .simopts{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.simcard .simopts span{font-size:14px;font-weight:700;padding:6px 11px;border-radius:11px;background:#f4f6fc;border:1px solid #e3e9f7;color:#41506e}
+.simcard .simopts span.on{background:#e6f8ee;border-color:#b7e6cb;color:#12633f}
+.simcard .simans{background:#eefaf2;border:1px solid #c9ecd7;border-radius:13px;padding:9px 12px;font-size:14.5px;line-height:1.7;color:#155c3c;margin-bottom:9px}
+.simcard .simans b{display:block;font-size:12.5px;color:#2b7a52;margin-bottom:2px}
+.simcard .how{margin-top:0;background:#f7f9ff;border:1px dashed #d8e2f8;border-radius:13px;padding:10px 12px;font-size:14.5px;line-height:1.85}
+.simcard .how b{display:block;font-size:12.5px;color:#3358b8;margin-bottom:3px}
+.simhead{display:block}
+.simhead h2{font-size:21px}
+.simhead p{color:var(--muted);font-size:14.5px;line-height:1.8;margin:6px 0 14px}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 
 
@@ -374,7 +390,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798841678"></script>
+<script src="questions.js?v=1798841979"></script>
 <script>
 (function(){
 "use strict";
@@ -1429,6 +1445,7 @@ function review(){
       (ok?'':'<div class="ansline">إجابتك: <b>'+your+'</b></div>')+
       '<div class="ansline">الإجابة الصح: <b>'+correctText(q)+'</b></div>'+
       '<div class="how"><b>طريقة الحل</b>'+mathify(q.e)+'</div>'+
+      '<button class="simbtn" data-sim="'+q.id+'">أسئلة وإجابات مشابهة</button>'+
     '</div>';
   }).join("");
 
@@ -1446,6 +1463,79 @@ function review(){
   document.getElementById("againBtn").onclick=function(){ S.wrong?startWrong():start(S.subject, S.unit, S.lesson); };
   document.getElementById("homeBtn").onclick=function(){ S=null; home(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); review(); };
+  Array.prototype.forEach.call(document.querySelectorAll(".simbtn"), function(b){
+    b.onclick=function(){ similarScreen(b.getAttribute("data-sim")); };
+  });
+}
+
+
+/* ---------- similar questions ---------- */
+var SIM_STOP = ["إجابة","السؤال","إيه","ايه","اللى","اللي","التي","الذي","هذا","هذه","على","فيه","فيها","منه","منها","يكون","تكون","كالتالي","الصحيحة","الصح"];
+function qTokens(txt){
+  return String(txt||"").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[^\u0621-\u064Aa-zA-Z0-9]+/g," ")
+    .split(" ").filter(function(w){ return w.length>2 && SIM_STOP.indexOf(w)<0; });
+}
+function rawAnswerText(x){
+  if(x.t==="mc") return (x.o&&x.o[x.a]!=null) ? String(x.o[x.a]) : "";
+  if(x.t==="tf") return x.a?"صح":"غلط";
+  return String(x.a==null?"":x.a);
+}
+function rawById(id){
+  var all=(window.DATA&&DATA.questions)||[];
+  for(var i=0;i<all.length;i++){ if(all[i].id===id) return all[i]; }
+  return null;
+}
+function similarQuestions(q,n){
+  n=n||4;
+  var all=(window.DATA&&DATA.questions)||[];
+  var tq=qTokens(q.q);
+  var same=[], near=[];
+  all.forEach(function(x){
+    if(x.id===q.id || x.g!==q.g || x.s!==q.s) return;
+    var tx=qTokens(x.q), ov=0;
+    tq.forEach(function(w){ if(tx.indexOf(w)>=0) ov++; });
+    if(q.l && x.l===q.l){ same.push({q:x,sc:10+ov}); return; }
+    if(ov>0) near.push({q:x,sc:ov});
+  });
+  same.sort(function(a,b){ return b.sc-a.sc; });
+  near.sort(function(a,b){ return b.sc-a.sc; });
+  var out=same.map(function(o){ return o.q; });
+  for(var i=0;i<near.length && out.length<n;i++) out.push(near[i].q);
+  return out.slice(0,n);
+}
+function similarScreen(qid){
+  var q=rawById(qid);
+  var sims=q?similarQuestions(q,4):[];
+  var body=sims.map(function(x,i){
+    var opts="";
+    if(x.t==="mc" && x.o && x.o.length){
+      opts='<div class="simopts">'+x.o.map(function(o,j){
+        return '<span class="'+(j===x.a?"on":"")+'">'+esc(String(o))+'</span>';
+      }).join("")+'</div>';
+    }
+    return '<div class="simcard">'+
+      '<div class="simq">'+ar(i+1)+'. '+mathify(String(x.q||""))+'</div>'+
+      opts+
+      '<div class="simans"><b>الإجابة</b>'+mathify(rawAnswerText(x))+'</div>'+
+      '<div class="how"><b>طريقة الحل</b>'+mathify(String(x.e||"مفيش شرح متاح للسؤال ده"))+'</div>'+
+    '</div>';
+  }).join("");
+  if(!sims.length){
+    body='<div class="simcard"><div class="simq">مفيش أسئلة مشابهة متاحة للسؤال ده دلوقتي.</div>'+
+      '<div class="how"><b>طريقة الحل</b>'+mathify(String((q&&q.e)||""))+'</div></div>';
+  }
+  app.innerHTML = topbar("result")+
+  '<div class="screen">'+
+    '<div class="revhead simhead"><h2>أسئلة وإجابات مشابهة</h2>'+
+    '<p>نفس الدرس/النوع، بإجاباتها وطريقة الحل، عشان تتدرب على الفكرة تاني.</p></div>'+
+    body+
+    '<div class="stack" style="margin-top:14px"><button class="btn ghost" id="simBack">رجوع للمراجعة</button></div>'+
+  '</div>';
+  window.scrollTo(0,0);
+  document.getElementById("simBack").onclick=review;
+  document.getElementById("backBtn").onclick=review;
+  var sb=document.getElementById("soundBtn");
+  if(sb) sb.onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); similarScreen(qid); };
 }
 
 function confetti(){
