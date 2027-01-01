@@ -312,7 +312,7 @@ app.get('/api/admin/overview', adminAuth, async (req, res, next) => {
 
 app.post('/api/admin/codes', adminAuth, async (req, res, next) => {
   try {
-    const days = Math.max(1, Math.min(3650, parseInt(req.body.days, 10) || 180));
+    const days = Math.max(1, Math.min(3650, parseInt(req.body.days, 10) || 150));
     const plan = String(req.body.plan || 'term1').slice(0, 20);
     const count = Math.max(1, Math.min(200, parseInt(req.body.count, 10) || 1));
     const note = String(req.body.note || '').slice(0, 120);

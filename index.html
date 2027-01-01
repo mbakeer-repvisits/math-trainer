@@ -318,7 +318,7 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798839277"></script>
+<script src="questions.js?v=1798839352"></script>
 <script>
 (function(){
 "use strict";
@@ -1220,6 +1220,48 @@ function authScreen(){
   paint();
 }
 
+function subscribeScreen(){
+  var GR = curGrade();
+  var pay = "mahmoudbakeer2@instapay";
+  var msg = "السلام عليكم، عايز أشترك في المميز — الترم الأول — " + GR.name + ". حوّلت ١٠٠ جنيه على إنستاباي وهبعت صورة التحويل.";
+  var wa = "https://wa.me/201206664280?text=" + encodeURIComponent(msg);
+  app.innerHTML = topbar()+
+  '<div class="screen onb">'+
+    '<img src="logo.svg" alt="" style="width:64px;height:64px;border-radius:18px;margin-top:10px">'+
+    '<h1>اشترك في المميز</h1>'+
+    '<p>الاشتراك بيفتح كل المواد وكل الأسئلة والامتحانات للترم كله.</p>'+
+    '<div style="width:100%;background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(29,42,68,.08);margin:6px 0 4px">'+
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">'+
+        '<span style="font-weight:800;color:#1d2a44;font-size:15px">سعر الترم الواحد</span>'+
+        '<span style="font-weight:900;color:#3b6cf6;font-size:22px">١٠٠ جنيه</span>'+
+      '</div>'+
+      '<div style="height:1px;background:#eef2ff;margin:12px 0"></div>'+
+      '<div style="font-size:13px;color:#7b8db5;font-weight:700;margin-bottom:6px">حوّل على إنستاباي</div>'+
+      '<button id="copyPay" style="width:100%;border:0;background:#eef3ff;color:#1d2a44;font-weight:800;font-size:15px;padding:12px;border-radius:14px;font-family:inherit;direction:ltr">'+pay+'</button>'+
+      '<div id="copyMsg" style="font-size:12px;color:#159b62;font-weight:700;height:16px;margin-top:6px"></div>'+
+    '</div>'+
+    '<div style="width:100%;text-align:right;font-size:13.5px;color:#41506e;font-weight:700;line-height:2;margin:4px 2px 10px">'+
+      '١) حوّل ١٠٠ جنيه على إنستاباي على العنوان اللي فوق.<br>'+
+      '٢) اضغط الزرار وابعت صورة التحويل على واتساب.<br>'+
+      '٣) هنراجع التحويل ونبعتلك كود التفعيل على نفس الرقم.'+
+    '</div>'+
+    '<button class="btn" id="subWa">ابعت صورة التحويل على واتساب</button>'+
+    '<div style="width:100%;background:#fff7e8;border:1.5px solid #ffe2b0;border-radius:16px;padding:12px;margin-top:12px;font-size:13px;color:#8a5a00;font-weight:700;line-height:1.9;text-align:right">'+
+      'التفعيل بيتم بعد مراجعة التحويل، مش فوري. غالبًا في نفس اليوم، وممكن يتأخر لو التحويلات كتير.'+
+    '</div>'+
+    '<button class="btn ghost" id="subBack" style="margin-top:12px">عندي كود — ارجع للتفعيل</button>'+
+    '<div class="foot">السعر للترم الدراسي الواحد • منهج الوزارة ٢٠٢٦/٢٠٢٧</div>'+
+  '</div>';
+  document.getElementById("subWa").onclick=function(){ window.open(wa, "_blank"); };
+  document.getElementById("subBack").onclick=function(){ activateScreen(null); };
+  var cp=document.getElementById("copyPay");
+  cp.onclick=function(){
+    var done=function(){ document.getElementById("copyMsg").textContent="اتنسخ ✓"; };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(pay).then(done).catch(function(){}); }
+    else { var t=document.createElement("textarea"); t.value=pay; document.body.appendChild(t); t.select(); try{document.execCommand("copy"); done();}catch(e){} document.body.removeChild(t); }
+  };
+}
+
 function activateScreen(state){
   var until = state && state.expires_at ? new Date(state.expires_at).toLocaleDateString("ar-EG") : "";
   app.innerHTML = topbar()+
@@ -1229,6 +1271,7 @@ function activateScreen(state){
     '<p>'+(state && state.state==="expired" ? "اشتراكك خلص"+ (until? " في "+until : "") +". " : "") +'اكتب كود التفعيل اللي جالك بعد الدفع.</p>'+
     '<input id="actCode" type="text" placeholder="MATH-XXXX-XXXX" style="text-transform:uppercase" autocomplete="off">'+
     '<button class="btn" id="actGo">تفعيل</button>'+
+    '<button class="btn ghost" id="actSub" style="margin-top:10px">معنديش كود — إزاي أشترك؟</button>'+
     '<button class="btn ghost" id="actOut" style="margin-top:10px">تسجيل خروج</button>'+
     '<div class="foot" id="actMsg"></div>'+
   '</div>';
@@ -1244,6 +1287,7 @@ function activateScreen(state){
       afterLogin();
     }).catch(function(){ msg.textContent="مفيش اتصال بالإنترنت"; });
   };
+  document.getElementById("actSub").onclick=function(){ subscribeScreen(); };
   document.getElementById("actOut").onclick=signOut;
 }
 
