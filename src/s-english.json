@@ -215,5 +215,113 @@
   ],
   "a": 0,
   "e": "«Builder» comes from «build» (يبني)."
+ },
+ {
+  "t": "mc",
+  "q": "I have lived here ______ 2010.",
+  "o": [
+   "since",
+   "for",
+   "from",
+   "at"
+  ],
+  "a": 0,
+  "e": "With a starting point in time we use «since»."
+ },
+ {
+  "t": "mc",
+  "q": "There ______ a lot of books on the shelf.",
+  "o": [
+   "are",
+   "is",
+   "was",
+   "be"
+  ],
+  "a": 0,
+  "e": "«Books» is plural, so we use «are»."
+ },
+ {
+  "t": "tf",
+  "q": "«Water savers» are people who save water.",
+  "a": true,
+  "e": "The last unit is about saving water in Egypt."
+ },
+ {
+  "t": "mc",
+  "q": "Cairo is ______ than Aswan.",
+  "o": [
+   "bigger",
+   "big",
+   "biggest",
+   "more big"
+  ],
+  "a": 0,
+  "e": "For short adjectives we add -er: big → bigger."
+ },
+ {
+  "t": "mc",
+  "q": "He is interested ______ science.",
+  "o": [
+   "in",
+   "on",
+   "at",
+   "of"
+  ],
+  "a": 0,
+  "e": "We say «interested in» something."
+ },
+ {
+  "t": "mc",
+  "q": "We ______ TV yesterday evening.",
+  "o": [
+   "watched",
+   "watch",
+   "watching",
+   "watches"
+  ],
+  "a": 0,
+  "e": "With «yesterday» we use the past simple: watched."
+ },
+ {
+  "t": "tf",
+  "q": "«Amazing places» means boring places.",
+  "a": false,
+  "e": "«Amazing» means wonderful and surprising, not boring."
+ },
+ {
+  "t": "mc",
+  "q": "What is the plural of «box»?",
+  "o": [
+   "boxes",
+   "boxs",
+   "boxies",
+   "box"
+  ],
+  "a": 0,
+  "e": "Words ending in -x take -es: boxes."
+ },
+ {
+  "t": "mc",
+  "q": "The weather is ______ today.",
+  "o": [
+   "sunny",
+   "sun",
+   "sunshine",
+   "sunning"
+  ],
+  "a": 0,
+  "e": "We use the adjective «sunny» to describe the weather."
+ },
+ {
+  "t": "mc",
+  "q": "She has ______ her homework.",
+  "o": [
+   "finished",
+   "finish",
+   "finishing",
+   "finishes"
+  ],
+  "a": 0,
+  "e": "After «has» we use the past participle: finished."
  }
 ]
