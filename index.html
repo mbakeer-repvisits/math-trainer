@@ -360,7 +360,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798840768"></script>
+<script src="questions.js?v=1798840827"></script>
 <script>
 (function(){
 "use strict";
@@ -998,7 +998,7 @@ function home(){
         return '<button class="segbtn'+(examCount()===c?" on":"")+'" data-cnt="'+c+'">'+ar(c)+'</button>';
       }).join("")+'</div>'+
     '</div>'+
-    '<div class="secttitle">اختر المادة <small>'+(countIn("math")? ar(countIn("math"))+' سؤال رياضيات' : '')+'</small></div>'+
+    '<div class="secttitle">اختر المادة <small>'+(countIn("math")? ar(countIn("math"))+' سؤال رياضيات' : (GST.questions? ar(GST.questions)+' سؤال متاح' : 'المواد هتفتح قريب'))+'</small></div>'+
     '<div class="subjects">'+
       SUBS.map(function(s){
         var sc=b[s.id], has=countIn(s.id)>0;
