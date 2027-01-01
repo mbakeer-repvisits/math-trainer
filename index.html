@@ -272,6 +272,9 @@ button{font-family:inherit}
 .gradecard .gtxt b{font-size:16px; color:#1d2a44}
 .gradecard .gtxt span{font-size:12.5px; color:#7b8db5; font-weight:700}
 .gradecard .go{color:#b9c6e6}
+.gradecard.stagecard{padding:20px 16px}
+.gradecard.stagecard .gnum{font-size:22px}
+.gradecard.stagecard .gnum svg{display:block}
 .subjects{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .subcard{background:#fff; border:1px solid var(--line); border-top:5px solid var(--c); border-radius:20px;
   padding:13px 12px 12px; box-shadow:0 8px 20px rgba(36,62,133,.07); cursor:pointer}
@@ -318,12 +321,12 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798839404"></script>
+<script src="questions.js?v=1798839593"></script>
 <script>
 (function(){
 "use strict";
 var DATA = window.DATA || {units:[],questions:[]};
-var UNITS = DATA.units, SUBJECTS = DATA.subjects, QUESTIONS = DATA.questions, GRADES = DATA.grades || [];
+var UNITS = DATA.units, SUBJECTS = DATA.subjects, QUESTIONS = DATA.questions, GRADES = DATA.grades || [], STAGES = DATA.stages || [];
 var ARD = "٠١٢٣٤٥٦٧٨٩";
 function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
 function numEq(a,b){
@@ -412,7 +415,11 @@ function gradeCount(id){ return gradeQuestions(id).length; }
 function countIn(subjectId){ var g=gradeId()||"g6"; return QUESTIONS.filter(function(q){ return q.s===subjectId && (q.g||"g6")===g; }).length; }
 function countInUnit(unitId){ return QUESTIONS.filter(function(q){ return q.u===unitId; }).length; }
 function lessonsOf(subjectId){
-  if((gradeId()||"g6")!=="g6") return [];
+  var g=gradeId()||"g6";
+  if(g!=="g6"){
+    var key=g+"-"+subjectId;
+    return (DATA.lessons && DATA.lessons[key]) || [];
+  }
   return (DATA.lessons && DATA.lessons[subjectId]) || [];
 }
 function lessonById(subjectId, lid){ var a=lessonsOf(subjectId); for(var i=0;i<a.length;i++){ if(a[i].id===lid) return a[i]; } return null; }
@@ -726,36 +733,75 @@ function topbar(back){
     '<button class="iconbtn'+(sound?"":" muted")+'" id="soundBtn" aria-label="الصوت">'+svgSound(sound)+'</button>'+
   '</div>';
 }
-function gradeScreen(){
-  var stages=[["primary","المرحلة الابتدائية"],["prep","المرحلة الإعدادية"]];
+function stageStats(stageId){
+  var gs = GRADES.filter(function(g){ return g.stage===stageId; });
+  var n = 0, subs = {};
+  gs.forEach(function(g){ n += gradeCount(g.id); g.subjects.forEach(function(sid){ subs[sid]=1; }); });
+  return {grades: gs.length, questions: n, subjects: Object.keys(subs).length};
+}
+var STAGEICON = {
+  primary: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 5.5c2.6-.9 4.9-.9 7 0v13c-2.1-.9-4.4-.9-7 0z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M21 5.5c-2.6-.9-4.9-.9-7 0v13c2.1-.9 4.4-.9 7 0z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  prep: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 17.5 17.5 4l2.5 2.5L6.5 20z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20h9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  secondary: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4 2.5 8.5 12 13l9.5-4.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 10.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+function stageScreen(){
   var html = topbar()+
   '<div class="screen">'+
     '<div class="hero" style="padding-bottom:8px">'+
-      '<h1 style="margin:0">اختار صفك</h1>'+
-      '<p>الأسئلة والامتحانات بتتغير على حسب الصف</p>'+
+      '<h1 style="margin:0">اختار مرحلتك</h1>'+
+      '<p>كل مرحلة فيها صفوفها وموادها</p>'+
     '</div>'+
-    stages.map(function(st){
-      var list=GRADES.filter(function(g){ return g.stage===st[0]; });
-      if(!list.length) return "";
-      return '<div class="secttitle">'+st[1]+'</div><div class="grades">'+
-        list.map(function(g){
-          var n=gradeCount(g.id), on=n>0;
-          return '<button class="gradecard'+(on?"":" off")+'" data-g="'+g.id+'"'+(on?"":" disabled")+'>'+
-            '<span class="gnum">'+ar(GRADES.indexOf(g)+1)+'</span>'+
-            '<span class="gtxt"><b>'+esc(g.name)+'</b><span>'+(on? ar(n)+' سؤال • '+ar(g.subjects.length)+' مواد' : 'قريبًا')+'</span></span>'+
-            (on? '<span class="go">'+svgChev()+'</span>' : '')+
-          '</button>';
-        }).join("")+'</div>';
-    }).join("")+
+    '<div class="grades">'+
+      STAGES.map(function(st){
+        var s = stageStats(st.id);
+        var on = s.questions > 0;
+        return '<button class="gradecard stagecard'+(on?"":" off")+'" data-st="'+st.id+'">'+
+          '<span class="gnum">'+(STAGEICON[st.id]||'')+'</span>'+
+          '<span class="gtxt"><b>'+esc(st.name)+'</b><span>'+
+            (on? ar(s.grades)+' صفوف • '+ar(s.subjects)+' مواد • '+ar(s.questions)+' سؤال' : 'قريبًا')+
+          '</span></span>'+
+          '<span class="go">'+svgChev()+'</span>'+
+        '</button>';
+      }).join("")+
+    '</div>'+
     '<div class="foot">منهج الوزارة ٢٠٢٦/٢٠٢٧ • الترم الأول</div>'+
   '</div>';
   app.innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-st]"), function(el){
+    el.onclick=function(){ gradeScreen(el.getAttribute("data-st")); };
+  });
+}
+function gradeScreen(stageId){
+  if(!stageId) return stageScreen();
+  var st = null;
+  for(var i=0;i<STAGES.length;i++) if(STAGES[i].id===stageId) st = STAGES[i];
+  var list = GRADES.filter(function(g){ return g.stage===stageId; });
+  var html = topbar()+
+  '<div class="screen">'+
+    '<button class="btn ghost" id="backStages" style="margin-bottom:6px">رجوع للمراحل</button>'+
+    '<div class="hero" style="padding-bottom:8px">'+
+      '<h1 style="margin:0">'+esc(st? st.name : "اختار صفك")+'</h1>'+
+      '<p>اختار الصف عشان تبدأ</p>'+
+    '</div>'+
+    (list.length? '<div class="grades">'+
+      list.map(function(g){
+        var n=gradeCount(g.id), on=n>0;
+        return '<button class="gradecard'+(on?"":" off")+'" data-g="'+g.id+'"'+(on?"":" disabled")+'>'+
+          '<span class="gnum">'+ar(GRADES.indexOf(g)+1)+'</span>'+
+          '<span class="gtxt"><b>'+esc(g.name)+'</b><span>'+(on? ar(n)+' سؤال • '+ar(g.subjects.length)+' مواد' : 'قريبًا')+'</span></span>'+
+          (on? '<span class="go">'+svgChev()+'</span>' : '')+
+        '</button>';
+      }).join("")+'</div>' : '<div class="foot">صفوف المرحلة دي هتتضاف قريب</div>')+
+    '<div class="foot">منهج الوزارة ٢٠٢٦/٢٠٢٧ • الترم الأول</div>'+
+  '</div>';
+  app.innerHTML = html;
+  document.getElementById("backStages").onclick=function(){ stageScreen(); };
   Array.prototype.forEach.call(document.querySelectorAll("[data-g]"), function(el){
     el.onclick=function(){ setGradeId(el.getAttribute("data-g")); home(); };
   });
 }
 function home(){
-  if(!gradeId()) return gradeScreen();
+  if(!gradeId()) return stageScreen();
   var b=best(), hist=getJSON("mt_history",[]);
   var GR = curGrade();
   var SUBS = SUBJECTS.filter(function(s){ return GR.subjects.indexOf(s.id)>=0; });
@@ -809,7 +855,7 @@ function home(){
   var wb=document.getElementById("wrongBtn");
   if(wb) wb.onclick=function(){ startWrong(); };
   var cg=document.getElementById("changeGrade");
-  if(cg) cg.onclick=function(e){ e.preventDefault(); setGradeId(""); gradeScreen(); };
+  if(cg) cg.onclick=function(e){ e.preventDefault(); setGradeId(""); stageScreen(); };
   Array.prototype.forEach.call(document.querySelectorAll("[data-cnt]"), function(el){
     el.onclick=function(e){ e.stopPropagation(); setCount(+el.getAttribute("data-cnt")); home(); };
   });

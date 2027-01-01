@@ -32,11 +32,17 @@ def load(path):
 
 units = load(os.path.join(SRC, "units.json"))["units"]
 subjects = load(os.path.join(SRC, "subjects.json"))["subjects"]
-grades = load(os.path.join(SRC, "grades.json"))["grades"]
+_gfile = load(os.path.join(SRC, "grades.json"))
+grades = _gfile["grades"]
+grades_stages = _gfile.get("stages", [{"id": "primary", "name": "المرحلة الابتدائية", "emoji": "🌱"}, {"id": "prep", "name": "المرحلة الإعدادية", "emoji": "📘"}])
 lessons = load(os.path.join(SRC, "lessons.json"))
 
 errors = []
 questions = []
+extra_lessons = {}
+_lp = os.path.join(SRC, "g1-lessons.json")
+if os.path.exists(_lp):
+    extra_lessons = load(_lp)
 
 def check(q, tag):
     t = q.get("t")
@@ -111,10 +117,15 @@ for q in questions:
 import glob as _glob
 for path in sorted(_glob.glob(os.path.join(SRC, "g[0-9]-*.json"))):
     base = os.path.basename(path)[:-5]
+    if base.endswith("-lessons"):
+        continue
     gid, sid = base.split("-", 1)
     qs = load(path)
+    lids = [l["id"] for l in extra_lessons.get("%s-%s" % (gid, sid), [])]
     for i, q in enumerate(qs):
         tag = "%s q%d" % (base, i + 1)
+        if lids and q.get("l") not in lids:
+            errors.append(tag + ": bad lesson tag %r" % q.get("l"))
         check(q, tag)
         q["g"] = gid
         q["s"] = sid
@@ -132,8 +143,12 @@ if errors:
 data = {
     "subjects": [dict(id=s["id"], name=s["name"], emoji=s["emoji"], color=s["color"], bg=s["bg"], tagline=s["tagline"]) for s in subjects],
     "units": [dict(id=u["id"], name=u["name"], short=u["short"]) for u in units],
-    "lessons": {k: [dict(id=l["id"], name=l["name"], summary=l["summary"]) for l in v] for k, v in lessons.items()},
+    "lessons": dict(
+        {k: [dict(id=l["id"], name=l["name"], summary=l["summary"]) for l in v] for k, v in lessons.items()},
+        **{k: [dict(id=l["id"], name=l["name"], summary=l["summary"]) for l in v] for k, v in extra_lessons.items()}
+    ),
     "grades": [dict(id=g["id"], name=g["name"], short=g["short"], stage=g["stage"], subjects=g["subjects"]) for g in grades],
+    "stages": grades_stages,
     "questions": [convq(q) for q in questions],
 }
 
