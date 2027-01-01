@@ -545,6 +545,23 @@ window.DATA = {
   },
   {
    "t": "mc",
+   "f": "<svg viewBox='0 0 330 170' width='330' height='170' role='img'><circle cx='95' cy='45' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='133' cy='45' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='171' cy='45' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='209' cy='45' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='95' cy='83' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='133' cy='83' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='171' cy='83' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='209' cy='83' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='95' cy='121' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='133' cy='121' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='171' cy='121' r='14' fill='#3b6cf6' opacity='0.85'/><circle cx='209' cy='121' r='14' fill='#3b6cf6' opacity='0.85'/><text x='165' y='160' text-anchor='middle' font-size='13' fill='#4a5878'>٣ صفوف × ٤ أعمدة</text></svg>",
+   "q": "الرسم يوضح ١٢ كرة مرتبة في صفوف. أي مما يأتي من عوامل العدد ١٢؟",
+   "o": [
+    "٣",
+    "٥",
+    "٧",
+    "٨"
+   ],
+   "a": 0,
+   "e": "١٢ ÷ ٣ = ٤ بدون باقٍ، فـ٣ من عوامل ١٢. أما ٥ و٧ و٨ فلا تقسم ١٢.",
+   "s": "math",
+   "u": 1,
+   "l": "m1",
+   "id": "math-1-15"
+  },
+  {
+   "t": "mc",
    "q": "ما معكوس العدد −٧؟",
    "o": [
     "٧",
@@ -1349,6 +1366,23 @@ window.DATA = {
   },
   {
    "t": "mc",
+   "f": "<svg viewBox='0 0 330 190' width='330' height='190' role='img'><rect x='60' y='20' width='210' height='150' rx='10' fill='#fff' stroke='#c9d6f0' stroke-width='2'/><rect x='60' y='20' width='210' height='34' rx='10' fill='#e8f0ff'/><text x='215' y='43' text-anchor='middle' font-size='13' fill='#3358b8'>عدد الساعات</text><text x='115' y='43' text-anchor='middle' font-size='13' fill='#3358b8'>المسافة (كم)</text><line x1='165' y1='20' x2='165' y2='170' stroke='#c9d6f0' stroke-width='2'/><line x1='60' y1='62' x2='270' y2='62' stroke='#eef2fb' stroke-width='2'/><text x='215' y='72' text-anchor='middle' font-size='14' fill='#1d2a44'>١</text><text x='115' y='72' text-anchor='middle' font-size='14' fill='#1d2a44'>٥</text><line x1='60' y1='96' x2='270' y2='96' stroke='#eef2fb' stroke-width='2'/><text x='215' y='106' text-anchor='middle' font-size='14' fill='#1d2a44'>٢</text><text x='115' y='106' text-anchor='middle' font-size='14' fill='#1d2a44'>١٠</text><line x1='60' y1='130' x2='270' y2='130' stroke='#eef2fb' stroke-width='2'/><text x='215' y='140' text-anchor='middle' font-size='14' fill='#1d2a44'>٣</text><text x='115' y='140' text-anchor='middle' font-size='14' fill='#1d2a44'>١٥</text><line x1='60' y1='164' x2='270' y2='164' stroke='#eef2fb' stroke-width='2'/><text x='215' y='174' text-anchor='middle' font-size='14' fill='#1d2a44'>٤</text><text x='115' y='174' text-anchor='middle' font-size='14' fill='#1d2a44'>٢٠</text></svg>",
+   "q": "في الجدول، ما المتغير التابع؟",
+   "o": [
+    "المسافة",
+    "عدد الساعات",
+    "الرقم ٥",
+    "لا يوجد متغير تابع"
+   ],
+   "a": 0,
+   "e": "عدد الساعات هو المتغير المستقل (اللي بنغيّره)، والمسافة هي المتغير التابع لأنها بتتغير نتيجة لتغير الساعات.",
+   "s": "math",
+   "u": 5,
+   "l": "m5",
+   "id": "math-5-12"
+  },
+  {
+   "t": "mc",
    "q": "أي الأسئلة سؤال إحصائي؟",
    "o": [
     "كم ساعة ينام طلاب الفصل في اليوم؟",
@@ -1703,6 +1737,23 @@ window.DATA = {
    "u": 7,
    "l": "m7",
    "id": "math-7-12"
+  },
+  {
+   "t": "mc",
+   "f": "<svg viewBox='0 0 330 180' width='330' height='180' role='img'><line x1='20' y1='150' x2='315' y2='150' stroke='#8fa4c8' stroke-width='2'/><rect x='44' y='90' width='52' height='60' fill='#3b6cf6' rx='6'/><text x='70' y='82' text-anchor='middle' font-size='13' fill='#3358b8'>٦</text><text x='70' y='170' text-anchor='middle' font-size='12' fill='#4a5878'>السبت</text><rect x='139' y='70' width='52' height='80' fill='#3b6cf6' rx='6'/><text x='165' y='62' text-anchor='middle' font-size='13' fill='#3358b8'>٨</text><text x='165' y='170' text-anchor='middle' font-size='12' fill='#4a5878'>الأحد</text><rect x='234' y='50' width='52' height='100' fill='#3b6cf6' rx='6'/><text x='260' y='42' text-anchor='middle' font-size='13' fill='#3358b8'>١٠</text><text x='260' y='170' text-anchor='middle' font-size='12' fill='#4a5878'>الاثنين</text><text x='165' y='24' text-anchor='middle' font-size='12' fill='#8a93a8'>عدد المسائل اللي حلها يوسف كل يوم</text></svg>",
+   "q": "من الرسم، حَلّ يوسف مسائل في ٣ أيام. ما المتوسط الحسابي لعدد المسائل في اليوم؟",
+   "o": [
+    "٨",
+    "٦",
+    "١٠",
+    "٢٤"
+   ],
+   "a": 0,
+   "e": "المتوسط = مجموع القيم ÷ عددها = (٦ + ٨ + ١٠) ÷ ٣ = ٢٤ ÷ ٣ = ٨.",
+   "s": "math",
+   "u": 7,
+   "l": "m7",
+   "id": "math-7-13"
   },
   {
    "t": "mc",
@@ -3581,6 +3632,57 @@ window.DATA = {
    "s": "science",
    "u": null,
    "id": "science-63"
+  },
+  {
+   "t": "mc",
+   "l": "sc6",
+   "f": "<svg viewBox='0 0 340 200' width='340' height='200' role='img'><circle cx='300' cy='38' r='20' fill='#f2b705'/><text x='300' y='80' text-anchor='middle' font-size='12' fill='#8a7440'>الشمس</text><ellipse cx='150' cy='42' rx='58' ry='22' fill='#dfe9fb' stroke='#8fa4c8' stroke-width='2'/><text x='150' y='47' text-anchor='middle' font-size='12' fill='#3358b8'>بخار ← سحاب</text><rect x='20' y='140' width='300' height='45' rx='8' fill='#cfe6fb'/><text x='170' y='170' text-anchor='middle' font-size='13' fill='#2b6ca8'>البحر والنهر</text><path d='M120 140 C 120 100, 140 80, 150 66' stroke='#3b6cf6' stroke-width='3' fill='none' marker-end='url(#w1)'/><text x='88' y='110' text-anchor='middle' font-size='12' fill='#3358b8'>تبخر</text><path d='M215 66 C 250 90, 265 110, 268 138' stroke='#159b62' stroke-width='3' fill='none' marker-end='url(#w2)'/><text x='272' y='108' text-anchor='middle' font-size='12' fill='#0f7a4d'>مطر</text><defs><marker id='w1' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#3b6cf6'/></marker><marker id='w2' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#159b62'/></marker></defs></svg>",
+   "q": "من الرسم، ما العملية التي يحوّل بها الماء من البحر إلى بخار في الهواء؟",
+   "o": [
+    "التبخر",
+    "التكاثف",
+    "النتح",
+    "الترسيب"
+   ],
+   "a": 0,
+   "e": "حرارة الشمس تبخر ماء البحر فيصعد بخارًا، ثم يتكاثف في السماء مكونًا السحاب وينزل مطرًا.",
+   "s": "science",
+   "u": null,
+   "id": "science-64"
+  },
+  {
+   "t": "mc",
+   "l": "sc5",
+   "f": "<svg viewBox='0 0 400 200' width='400' height='200' role='img'><path d='M165 168 C 60 132, 60 47, 165 27 C 270 47, 270 132, 165 168 Z' fill='#e8f8f2' stroke='#159b62' stroke-width='3'/><line x1='165' y1='162' x2='165' y2='36' stroke='#0f7a4d' stroke-width='3'/><line x1='165' y1='122' x2='118' y2='97' stroke='#7fc9a8' stroke-width='2'/><line x1='165' y1='102' x2='212' y2='77' stroke='#7fc9a8' stroke-width='2'/><line x1='165' y1='82' x2='122' y2='62' stroke='#7fc9a8' stroke-width='2'/><circle cx='165' cy='42' r='5' fill='#c93644'/><line x1='172' y1='100' x2='300' y2='88' stroke='#c9d6f0' stroke-width='2'/><text x='345' y='92' text-anchor='middle' font-size='13' fill='#3358b8'>العرق الوسطي</text><text x='165' y='192' text-anchor='middle' font-size='12' fill='#4a5878'>العنق ← الساق</text></svg>",
+   "q": "حسب الرسم، ما الجزء الذي يمر فيه الماء والأملاح من الساق إلى الورقة؟",
+   "o": [
+    "العرق الوسطي",
+    "الثغور",
+    "الكلوروفيل",
+    "البلاستيدات"
+   ],
+   "a": 0,
+   "e": "العرق الوسطي (والعروق) أنابيب تنقل الماء والأملاح من الساق إلى كل أجزاء الورقة.",
+   "s": "science",
+   "u": null,
+   "id": "science-65"
+  },
+  {
+   "t": "mc",
+   "l": "sc9",
+   "f": "<svg viewBox='0 0 330 190' width='330' height='190' role='img'><path d='M105 45 L 225 45 L 210 165 L 120 165 Z' fill='#eaf4ff' stroke='#8fa4c8' stroke-width='3'/><path d='M112 85 L 218 85 L 210 165 L 120 165 Z' fill='#bfe0fb'/><circle cx='140' cy='120' r='4' fill='#3358b8'/><circle cx='165' cy='140' r='4' fill='#3358b8'/><circle cx='190' cy='110' r='4' fill='#3358b8'/><circle cx='150' cy='150' r='4' fill='#3358b8'/><circle cx='185' cy='145' r='4' fill='#3358b8'/><rect x='132' y='160' width='20' height='10' rx='2' fill='#c9d6f0'/><rect x='170' y='160' width='20' height='10' rx='2' fill='#c9d6f0'/><text x='165' y='32' text-anchor='middle' font-size='13' fill='#3358b8'>ماء + ملح</text><text x='165' y='185' text-anchor='middle' font-size='12' fill='#4a5878'>الملح اتذاب في الماء</text></svg>",
+   "q": "في الرسم، ماذا يسمى الماء والملح معًا؟",
+   "o": [
+    "محلول",
+    "مخلوط غير متجانس",
+    "مادة نقية",
+    "معلق"
+   ],
+   "a": 0,
+   "e": "لما يذوب الملح تمامًا في الماء ويتوزع فيه بالتساوي، الناتج محلول متجانس: الماء مذيب والملح مذاب.",
+   "s": "science",
+   "u": null,
+   "id": "science-66"
   },
   {
    "t": "mc",
