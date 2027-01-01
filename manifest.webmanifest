@@ -1,6 +1,6 @@
 {
-  "name": "تحدي الرياضيات — ٦ ابتدائي",
-  "short_name": "تحدي الرياضيات",
+  "name": "أبطال الصف السادس — الترم الأول",
+  "short_name": "أبطال الصف السادس",
   "description": "امتحانات وتدريب على منهج الرياضيات للصف السادس الابتدائي، الترم الأول.",
   "lang": "ar",
   "dir": "rtl",
@@ -11,8 +11,23 @@
   "background_color": "#f4f7ff",
   "theme_color": "#3b6cf6",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
