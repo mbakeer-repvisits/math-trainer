@@ -32,6 +32,9 @@ const PORT=9430; const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
  }
  await sleep(600);
  await shot("R1-result-g9.png");
+ await ev("Array.from(document.querySelectorAll('button')).filter(function(b){return b.innerText.indexOf('راجع')>=0})[0].click()"); await sleep(800);
+ await shot("R2-review-g9.png");
+ console.log("tf items:", await ev("Array.from(document.querySelectorAll('.rq')).map(function(e){return e.innerText}).slice(0,10).join(' || ')"));
  console.log("ring:", await ev("(function(){var r=document.querySelector('.ring'); if(!r) return 'none'; return getComputedStyle(r).backgroundImage+' | p='+r.style.getPropertyValue('--p');})()"));
  console.log("result text:", (await ev("document.body.innerText.slice(0,400)")));
  ws.close();chrome.kill("SIGKILL");process.exit(0);

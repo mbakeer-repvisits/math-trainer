@@ -370,7 +370,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798841338"></script>
+<script src="questions.js?v=1798841424"></script>
 <script>
 (function(){
 "use strict";
@@ -1320,7 +1320,7 @@ function renderQuiz(){
 
 function correctText(q){
   var fmt=q.fmt||q.t;
-  if(fmt==="tf") return mathify(q.tfStmt)+' — الجملة '+(q.tfTrue?'صح ✔':'غلط ✗');
+  if(fmt==="tf") return 'الجملة دي '+(q.tfTrue?'صح ✔':'غلط ✗');
   if(fmt==="why") return mathify(q.ansText);
   if(q.t==="mc") return mathify(q.o[q.a]);
   if(q.t==="tf") return q.a?"صح":"غلط";
@@ -1415,7 +1415,7 @@ function review(){
     var your = a ? (q.t==="mc" ? mathify(q.o[a.value]) : (q.t==="tf" ? (a.value?"صح":"غلط") : '<span class="num">'+esc(a.raw)+'</span>')) : "مش جاوبت";
     return '<div class="revitem">'+
       tag+
-      '<div class="rq">'+ar(i+1)+'. '+mathify(q.q)+'</div>'+
+      '<div class="rq">'+ar(i+1)+'. '+mathify((q.fmt==="tf"&&q.tfStmt)?q.tfStmt:q.q)+'</div>'+
       (ok?'':'<div class="ansline">إجابتك: <b>'+your+'</b></div>')+
       '<div class="ansline">الإجابة الصح: <b>'+correctText(q)+'</b></div>'+
       '<div class="how"><b>طريقة الحل</b>'+mathify(q.e)+'</div>'+
