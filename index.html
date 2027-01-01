@@ -158,6 +158,28 @@ button{font-family:inherit}
 .stack{display:grid; gap:10px}
 .stars{font-size:26px; letter-spacing:3px; margin-bottom:2px}
 
+/* lessons */
+.subhead,.lessonhead{display:flex;align-items:center;gap:12px;padding:4px 2px 14px}
+.subhead .semoji,.lessonhead .semoji{width:52px;height:52px;font-size:26px;border-radius:16px;background:var(--bg);flex:none}
+.subhead h1,.lessonhead h1{margin:0;font-size:20px;line-height:1.4}
+.subhead p,.lessonhead p{margin:3px 0 0;font-size:12.5px;color:var(--muted);font-weight:700}
+.lesson{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:#fff;
+  border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:10px;
+  font-family:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(36,62,133,.05)}
+.lesson:active{transform:scale(.99)}
+.lesson .lnum{width:34px;height:34px;border-radius:11px;background:var(--bg);color:var(--c);
+  display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.lesson .ltxt{flex:1;min-width:0}
+.lesson .ltxt b{display:block;font-size:15px;line-height:1.5;color:var(--ink)}
+.lesson .ltxt span{font-size:12px;color:var(--muted);font-weight:700}
+.lesson .go{color:#c3cde6;font-size:20px;font-weight:800;flex:none}
+.lesson.all{border:2px solid var(--c)}
+.lesson.off{opacity:.55;cursor:default}
+.lsum{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;
+  box-shadow:0 8px 20px rgba(36,62,133,.06)}
+.lsum b{display:block;font-size:13px;color:#3358b8;margin-bottom:7px}
+.lsum p{margin:0;font-size:15.5px;line-height:1.95}
+
 /* review */
 .revhead{display:flex;align-items:center;gap:10px;padding:4px 2px 14px}
 .revhead h2{margin:0;font-size:19px}
@@ -248,7 +270,7 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="app"></div>
-<script src="questions.js?v=1798835203"></script>
+<script src="questions.js?v=1798835719"></script>
 <script>
 (function(){
 "use strict";
@@ -313,6 +335,9 @@ function unitName(id){ for(var i=0;i<UNITS.length;i++) if(UNITS[i].id===id) retu
 function unitShort(id){ for(var i=0;i<UNITS.length;i++) if(UNITS[i].id===id) return UNITS[i].short; return ""; }
 function countIn(subjectId){ return QUESTIONS.filter(function(q){ return q.s===subjectId; }).length; }
 function countInUnit(unitId){ return QUESTIONS.filter(function(q){ return q.u===unitId; }).length; }
+function lessonsOf(subjectId){ return (DATA.lessons && DATA.lessons[subjectId]) || []; }
+function lessonById(subjectId, lid){ var a=lessonsOf(subjectId); for(var i=0;i<a.length;i++){ if(a[i].id===lid) return a[i]; } return null; }
+function countInLesson(lid){ return QUESTIONS.filter(function(q){ return q.l===lid; }).length; }
 function subjectName(id){ for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i].name; return ""; }
 function subjectOf(id){ for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i]; return null; }
 function fmtTime(ms){ var s=Math.round(ms/1000), m=Math.floor(s/60); s=s%60; return (m?ar(m)+" د ":"")+ar(s)+" ث"; }
@@ -477,7 +502,8 @@ function nameScreen(){
 /* ---------- exit exam ---------- */
 function confirmExit(){
   if(confirm("تخرج من الامتحان؟ إجاباتك هتضيع ومش هتتسجل نتيجة.")){
-    S=null; home();
+    var sid=S.subject, lid=S.lesson; S=null;
+    if(lid) lessonScreen(sid,lid); else home();
   }
 }
 
@@ -630,19 +656,8 @@ function home(){
           '</div>'+
           '<h3>'+esc(s.name)+'</h3>'+
           '<p>'+esc(s.tagline)+'</p>'+
-          '<button class="sbtn" data-go="'+s.id+'">اختبار ✏️</button>'+
+          '<button class="sbtn" data-go="'+s.id+'">الدروس 📚</button>'+
         '</div>';
-      }).join("")+
-    '</div>'+
-
-    '<div class="secttitle">تدرّب على وحدة <small>رياضيات — شرح فوري</small></div>'+
-    '<div class="units" id="units">'+
-      UNITS.map(function(u){
-        return '<button class="unit" data-unit="'+u.id+'" data-c="'+u.id+'">'+
-          '<span class="ico">'+(UGLYPH[u.id]||ar(u.id))+'</span>'+
-          '<span class="txt"><b>'+esc(u.name)+'</b><span>'+ar(countInUnit(u.id))+' سؤال</span></span>'+
-          '<span class="go">›</span>'+
-        '</button>';
       }).join("")+
     '</div>'+
 
@@ -657,19 +672,77 @@ function home(){
     el.onclick=function(e){ e.stopPropagation(); setCount(+el.getAttribute("data-cnt")); home(); };
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function(el){
-    el.onclick=function(e){ e.stopPropagation(); start(el.getAttribute("data-go")); };
+    el.onclick=function(e){ e.stopPropagation(); lessonsScreen(el.getAttribute("data-go")); };
   });
   Array.prototype.forEach.call(document.querySelectorAll(".subcard"), function(el){
-    el.onclick=function(){ start(el.getAttribute("data-s")); };
-  });
-  Array.prototype.forEach.call(document.querySelectorAll(".unit"), function(el){
-    el.onclick=function(){ start("math", +el.getAttribute("data-unit")); };
+    el.onclick=function(){ lessonsScreen(el.getAttribute("data-s")); };
   });
   document.getElementById("soundBtn").onclick = function(){
     ls("mt_sound", soundOn()?"0":"1"); home();
   };
   var en=document.getElementById("editName");
   if(en) en.onclick=function(e){ e.preventDefault(); nameScreen(); };
+}
+
+function subjectObj(id){ for(var i=0;i<SUBJECTS.length;i++){ if(SUBJECTS[i].id===id) return SUBJECTS[i]; } return null; }
+
+function lessonsScreen(subjectId){
+  var sub=subjectObj(subjectId); if(!sub) return home();
+  var ls_=lessonsOf(subjectId), total=countIn(subjectId);
+  var html = topbar("home")+
+  '<div class="screen">'+
+    '<div class="subhead" style="--c:'+sub.color+';--bg:'+sub.bg+'">'+
+      '<span class="semoji">'+sub.emoji+'</span>'+
+      '<div><h1>'+esc(sub.name)+'</h1><p>'+esc(sub.tagline)+' • '+ar(total)+' سؤال</p></div>'+
+    '</div>'+
+    '<button class="lesson all" style="--c:'+sub.color+';--bg:'+sub.bg+'" data-l="">'+
+      '<span class="lnum">✓</span>'+
+      '<span class="ltxt"><b>كل المادة</b><span>'+ar(total)+' سؤال من كل الدروس</span></span>'+
+      '<span class="go">›</span>'+
+    '</button>'+
+    '<div class="secttitle">الدروس <small>اختار درس تتدرب عليه</small></div>'+
+    ls_.map(function(l,idx){
+      var n=countInLesson(l.id);
+      return '<button class="lesson'+(n?"":" off")+'" style="--c:'+sub.color+';--bg:'+sub.bg+'" data-l="'+l.id+'">'+
+        '<span class="lnum">'+ar(idx+1)+'</span>'+
+        '<span class="ltxt"><b>'+esc(l.name)+'</b><span>'+(n? ar(n)+' سؤال' : 'لسه مفيش أسئلة — قريبًا')+'</span></span>'+
+        '<span class="go">›</span>'+
+      '</button>';
+    }).join("")+
+    '<div class="foot">منهج الوزارة '+ar(2026)+'/'+ar(2027)+' • الترم الأول</div>'+
+  '</div>';
+  app.innerHTML = html;
+  document.getElementById("backBtn").onclick=function(){ home(); };
+  Array.prototype.forEach.call(document.querySelectorAll(".lesson"), function(el){
+    el.onclick=function(){
+      var lid=el.getAttribute("data-l");
+      if(!lid){ start(subjectId); return; }
+      if(!countInLesson(lid)) return;
+      lessonScreen(subjectId, lid);
+    };
+  });
+}
+
+function lessonScreen(subjectId, lid){
+  var sub=subjectObj(subjectId), L=lessonById(subjectId,lid);
+  if(!sub||!L) return lessonsScreen(subjectId);
+  var n=countInLesson(lid);
+  var html = topbar("lessons")+
+  '<div class="screen">'+
+    '<div class="lessonhead" style="--c:'+sub.color+';--bg:'+sub.bg+'">'+
+      '<span class="semoji">'+sub.emoji+'</span>'+
+      '<div><h1>'+esc(L.name)+'</h1><p>'+esc(sub.name)+' • '+ar(n)+' سؤال</p></div>'+
+    '</div>'+
+    '<div class="lsum"><b>ملخص الدرس</b><p>'+esc(L.summary)+'</p></div>'+
+    (n? '<button class="btn" id="startLesson">ابدأ التدريب — '+ar(Math.min(n, examCount()))+' سؤال</button>'
+       : '<div class="lsum"><b>قريبًا</b><p>الأسئلة بتتضاف على الدرس ده، اختار درس تاني أو كل المادة.</p></div>')+
+    '<button class="btn ghost" id="backLessons">رجوع للدروس</button>'+
+  '</div>';
+  app.innerHTML = html;
+  document.getElementById("backBtn").onclick=function(){ lessonsScreen(subjectId); };
+  var sl=document.getElementById("startLesson");
+  if(sl) sl.onclick=function(){ start(subjectId, null, lid); };
+  document.getElementById("backLessons").onclick=function(){ lessonsScreen(subjectId); };
 }
 
 function startWrong(){
@@ -681,9 +754,19 @@ function startWrong(){
   renderQuiz();
 }
 
-function start(subjectId, unitId){
-  var qs = unitId ? pickUnit(unitId, examCount()) : pickExam(subjectId, examCount());
-  S = { subject:subjectId, unit:unitId||null, qs:qs, i:0, ans:qs.map(function(){ return null; }), practice:!!unitId, started:Date.now() };
+function start(subjectId, unitId, lessonId){
+  var qs;
+  if(lessonId){
+    var pool = QUESTIONS.filter(function(q){ return q.l===lessonId; });
+    qs = unseenFirst(pool).slice(0, examCount()).map(prep);
+    if(!qs.length) qs = shuffle(pool).slice(0, examCount()).map(prep);
+  } else if(unitId){
+    qs = pickUnit(unitId, examCount());
+  } else {
+    qs = pickExam(subjectId, examCount());
+  }
+  if(!qs.length) return;
+  S = { subject:subjectId, unit:unitId||null, lesson:lessonId||null, qs:qs, i:0, ans:qs.map(function(){ return null; }), practice:!!(unitId||lessonId), started:Date.now() };
   renderQuiz();
 }
 
@@ -839,7 +922,7 @@ function renderResult(){
         : '<p class="sendnote">هنسألك رقم بابا مرة واحدة بس، وبعدها كل نتيجة بضغطة</p>')+
       (pct>=80? '<button class="btn gold" id="certBtn">🎓 شهادة تفوق باسمك</button>':'')+
       '<button class="btn" id="reviewBtn">راجع الإجابات وطريقة الحل</button>'+
-      '<button class="btn green" id="againBtn">'+(S.unit?"امتحان جديد من نفس الوحدة":"امتحان جديد")+'</button>'+
+      '<button class="btn green" id="againBtn">'+(S.lesson?"امتحان جديد من نفس الدرس":(S.unit?"امتحان جديد من نفس الوحدة":"امتحان جديد"))+'</button>'+
       '<button class="btn ghost" id="homeBtn">الرئيسية</button>'+
     '</div>'+
   '</div>';
@@ -855,7 +938,7 @@ function renderResult(){
   document.getElementById("backBtn").onclick=function(){ S=null; home(); };
   document.getElementById("reviewBtn").onclick=review;
   document.getElementById("backBtn").onclick=function(){ renderResult(); };
-  document.getElementById("againBtn").onclick=function(){ S.wrong?startWrong():start(S.subject, S.unit); };
+  document.getElementById("againBtn").onclick=function(){ S.wrong?startWrong():start(S.subject, S.unit, S.lesson); };
   document.getElementById("homeBtn").onclick=function(){ S=null; home(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); renderResult(); };
 }
@@ -885,7 +968,7 @@ function review(){
   '</div>';
   window.scrollTo(0,0);
   document.getElementById("backBtn").onclick=function(){ renderResult(); };
-  document.getElementById("againBtn").onclick=function(){ S.wrong?startWrong():start(S.subject, S.unit); };
+  document.getElementById("againBtn").onclick=function(){ S.wrong?startWrong():start(S.subject, S.unit, S.lesson); };
   document.getElementById("homeBtn").onclick=function(){ S=null; home(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); review(); };
 }

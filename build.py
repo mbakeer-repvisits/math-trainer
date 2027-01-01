@@ -20,12 +20,19 @@ def conv(obj):
         return {k: conv(v) for k, v in obj.items()}
     return obj
 
+def convq(q):
+    out = {}
+    for k, v in q.items():
+        out[k] = v if k in ("id", "l", "s", "u", "t") else conv(v)
+    return out
+
 def load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 units = load(os.path.join(SRC, "units.json"))["units"]
 subjects = load(os.path.join(SRC, "subjects.json"))["subjects"]
+lessons = load(os.path.join(SRC, "lessons.json"))
 
 errors = []
 questions = []
@@ -67,6 +74,7 @@ for s in subjects:
                 check(q, tag)
                 q["s"] = "math"
                 q["u"] = u["id"]
+                q["l"] = "m%d" % u["id"]
                 q["id"] = "math-%d-%d" % (u["id"], i + 1)
             questions.extend(qs)
     else:
@@ -74,9 +82,14 @@ for s in subjects:
         qs = load(path)
         if len(qs) < 10:
             errors.append("%s has only %d questions" % (sid, len(qs)))
+        lids = [l["id"] for l in lessons.get(sid, [])]
+        if not lids:
+            errors.append("%s has no lessons" % sid)
         for i, q in enumerate(qs):
             tag = "%s q%d" % (sid, i + 1)
             check(q, tag)
+            if q.get("l") not in lids:
+                errors.append(tag + ": bad lesson tag %r" % q.get("l"))
             q["s"] = sid
             q["u"] = None
             q["id"] = "%s-%d" % (sid, i + 1)
@@ -91,7 +104,8 @@ if errors:
 data = {
     "subjects": [dict(id=s["id"], name=s["name"], emoji=s["emoji"], color=s["color"], bg=s["bg"], tagline=s["tagline"]) for s in subjects],
     "units": [dict(id=u["id"], name=u["name"], short=u["short"]) for u in units],
-    "questions": conv(questions),
+    "lessons": {k: [dict(id=l["id"], name=l["name"], summary=l["summary"]) for l in v] for k, v in lessons.items()},
+    "questions": [convq(q) for q in questions],
 }
 
 with open(os.path.join(BASE, "questions.js"), "w", encoding="utf-8") as f:
@@ -109,5 +123,10 @@ hs = open(hp, encoding="utf-8").read()
 hs = re.sub(r"questions\.js\?v=\d+", "questions.js?v=%d" % int(_t.time()), hs)
 open(hp, "w", encoding="utf-8").write(hs)
 
+perl = {}
+for q in questions:
+    perl[q["l"]] = perl.get(q["l"], 0) + 1
+empty = [l["id"] for v in lessons.values() for l in v if perl.get(l["id"], 0) == 0]
 print("questions per subject:", per, "total:", len(questions))
+print("empty lessons:", empty)
 print("wrote questions.js")

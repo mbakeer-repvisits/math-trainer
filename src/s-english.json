@@ -9,7 +9,8 @@
    "In Japan"
   ],
   "a": 0,
-  "e": "Ras Mohamed National Park is in South Sinai, Egypt, and it is famous for its coral reefs."
+  "e": "Ras Mohamed National Park is in South Sinai, Egypt, and it is famous for its coral reefs.",
+  "l": "en1"
  },
  {
   "t": "mc",
@@ -21,7 +22,8 @@
    "more long"
   ],
   "a": 0,
-  "e": "We use the superlative «the longest» because we compare the Nile with all other rivers."
+  "e": "We use the superlative «the longest» because we compare the Nile with all other rivers.",
+  "l": "en1"
  },
  {
   "t": "mc",
@@ -33,7 +35,8 @@
    "throw"
   ],
   "a": 0,
-  "e": "«Save water» means to use water carefully and not waste it."
+  "e": "«Save water» means to use water carefully and not waste it.",
+  "l": "en3"
  },
  {
   "t": "mc",
@@ -45,7 +48,8 @@
    "going"
   ],
   "a": 0,
-  "e": "With «yesterday» we use the past simple: go → went."
+  "e": "With «yesterday» we use the past simple: go → went.",
+  "l": "en4"
  },
  {
   "t": "mc",
@@ -57,7 +61,8 @@
    "studied"
   ],
   "a": 0,
-  "e": "With «she» in the present simple we add -es: studies."
+  "e": "With «she» in the present simple we add -es: studies.",
+  "l": "en4"
  },
  {
   "t": "mc",
@@ -69,13 +74,15 @@
    "leave"
   ],
   "a": 0,
-  "e": "Some nouns ending in -f change to -ves: leaf → leaves."
+  "e": "Some nouns ending in -f change to -ves: leaf → leaves.",
+  "l": "en5"
  },
  {
   "t": "tf",
   "q": "Community builders are people who help others in their town.",
   "a": true,
-  "e": "A community builder works to make the place better for everyone."
+  "e": "A community builder works to make the place better for everyone.",
+  "l": "en2"
  },
  {
   "t": "mc",
@@ -87,14 +94,16 @@
    "at"
   ],
   "a": 0,
-  "e": "We say «by bus», «by car», «by train» for means of transport."
+  "e": "We say «by bus», «by car», «by train» for means of transport.",
+  "l": "en4"
  },
  {
   "t": "type",
   "q": "Complete the sentence with one word: The ______ gives us light and heat every day.",
   "a": "sun",
   "ph": "اكتب الكلمة بالإنجليزي",
-  "e": "The sun gives us light and heat."
+  "e": "The sun gives us light and heat.",
+  "l": "en1"
  },
  {
   "t": "mc",
@@ -106,7 +115,8 @@
    "helpful"
   ],
   "a": 0,
-  "e": "«Useful» means مفيد, and it comes from the word «use»."
+  "e": "«Useful» means مفيد, and it comes from the word «use».",
+  "l": "en5"
  },
  {
   "t": "mc",
@@ -118,7 +128,8 @@
    "kept"
   ],
   "a": 0,
-  "e": "After «must» we use the base form: keep."
+  "e": "After «must» we use the base form: keep.",
+  "l": "en2"
  },
  {
   "t": "mc",
@@ -130,7 +141,8 @@
    "heavy"
   ],
   "a": 0,
-  "e": "«Ancient» means very old, so the opposite is «modern»."
+  "e": "«Ancient» means very old, so the opposite is «modern».",
+  "l": "en5"
  },
  {
   "t": "mc",
@@ -142,13 +154,15 @@
    "Why"
   ],
   "a": 0,
-  "e": "We use «Where» to ask about a place."
+  "e": "We use «Where» to ask about a place.",
+  "l": "en4"
  },
  {
   "t": "tf",
   "q": "«Made in Egypt» means the product was made in Egypt.",
   "a": true,
-  "e": "This unit talks about Egyptian products sold around the world."
+  "e": "This unit talks about Egyptian products sold around the world.",
+  "l": "en3"
  },
  {
   "t": "mc",
@@ -160,7 +174,8 @@
    "of"
   ],
   "a": 0,
-  "e": "We say «good at» something."
+  "e": "We say «good at» something.",
+  "l": "en4"
  },
  {
   "t": "mc",
@@ -172,7 +187,8 @@
    "takes"
   ],
   "a": 0,
-  "e": "The past simple of «take» is «took»."
+  "e": "The past simple of «take» is «took».",
+  "l": "en4"
  },
  {
   "t": "mc",
@@ -184,13 +200,15 @@
    "grown"
   ],
   "a": 0,
-  "e": "After «to» we use the base form: grow."
+  "e": "After «to» we use the base form: grow.",
+  "l": "en5"
  },
  {
   "t": "tf",
   "q": "The Nile River is in Egypt.",
   "a": true,
-  "e": "The Nile runs through Egypt from south to north."
+  "e": "The Nile runs through Egypt from south to north.",
+  "l": "en1"
  },
  {
   "t": "mc",
@@ -202,7 +220,8 @@
    "He doesn't likes fish."
   ],
   "a": 0,
-  "e": "With «he» we use doesn't + base form."
+  "e": "With «he» we use doesn't + base form.",
+  "l": "en4"
  },
  {
   "t": "mc",
@@ -214,7 +233,8 @@
    "farmer"
   ],
   "a": 0,
-  "e": "«Builder» comes from «build» (يبني)."
+  "e": "«Builder» comes from «build» (يبني).",
+  "l": "en2"
  },
  {
   "t": "mc",
@@ -226,7 +246,8 @@
    "at"
   ],
   "a": 0,
-  "e": "With a starting point in time we use «since»."
+  "e": "With a starting point in time we use «since».",
+  "l": "en4"
  },
  {
   "t": "mc",
@@ -238,13 +259,15 @@
    "be"
   ],
   "a": 0,
-  "e": "«Books» is plural, so we use «are»."
+  "e": "«Books» is plural, so we use «are».",
+  "l": "en4"
  },
  {
   "t": "tf",
   "q": "«Water savers» are people who save water.",
   "a": true,
-  "e": "The last unit is about saving water in Egypt."
+  "e": "The last unit is about saving water in Egypt.",
+  "l": "en3"
  },
  {
   "t": "mc",
@@ -256,7 +279,8 @@
    "more big"
   ],
   "a": 0,
-  "e": "For short adjectives we add -er: big → bigger."
+  "e": "For short adjectives we add -er: big → bigger.",
+  "l": "en4"
  },
  {
   "t": "mc",
@@ -268,7 +292,8 @@
    "of"
   ],
   "a": 0,
-  "e": "We say «interested in» something."
+  "e": "We say «interested in» something.",
+  "l": "en4"
  },
  {
   "t": "mc",
@@ -280,13 +305,15 @@
    "watches"
   ],
   "a": 0,
-  "e": "With «yesterday» we use the past simple: watched."
+  "e": "With «yesterday» we use the past simple: watched.",
+  "l": "en4"
  },
  {
   "t": "tf",
   "q": "«Amazing places» means boring places.",
   "a": false,
-  "e": "«Amazing» means wonderful and surprising, not boring."
+  "e": "«Amazing» means wonderful and surprising, not boring.",
+  "l": "en1"
  },
  {
   "t": "mc",
@@ -298,7 +325,8 @@
    "box"
   ],
   "a": 0,
-  "e": "Words ending in -x take -es: boxes."
+  "e": "Words ending in -x take -es: boxes.",
+  "l": "en5"
  },
  {
   "t": "mc",
@@ -310,7 +338,8 @@
    "sunning"
   ],
   "a": 0,
-  "e": "We use the adjective «sunny» to describe the weather."
+  "e": "We use the adjective «sunny» to describe the weather.",
+  "l": "en1"
  },
  {
   "t": "mc",
@@ -322,6 +351,7 @@
    "finishes"
   ],
   "a": 0,
-  "e": "After «has» we use the past participle: finished."
+  "e": "After «has» we use the past participle: finished.",
+  "l": "en4"
  }
 ]
