@@ -1,4 +1,4 @@
-const CACHE = "mt-v3";
+const CACHE = "mt-v4";
 const ASSETS = ["./", "index.html", "questions.js", "manifest.webmanifest", "icon.svg", "icon-192.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -10,11 +10,19 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
-  e.respondWith(
-    caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
+  // network-first for pages and the question bank so updates show up immediately
+  const fresh = e.request.mode === "navigate" || /\/(index\.html|questions\.js)$/.test(u.pathname);
+  if (fresh) {
+    e.respondWith(fetch(e.request).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy));
       return res;
-    }).catch(() => caches.match("index.html")))
-  );
+    }).catch(() => caches.match(e.request).then((r) => r || caches.match("index.html"))));
+    return;
+  }
+  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
+    const copy = res.clone();
+    caches.open(CACHE).then((c) => c.put(e.request, copy));
+    return res;
+  })));
 });
