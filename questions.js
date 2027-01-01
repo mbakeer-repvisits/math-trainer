@@ -962,6 +962,38 @@ window.DATA = {
     "name": "الوحدة ٣: مصر وطننا",
     "summary": "علم مصر، موقع مصر على خريطة العالم، التضاريس، الثروات، المعالم التاريخية."
    }
+  ],
+  "g4-english": [
+   {
+    "id": "g4e1",
+    "name": "Unit 1: The Five Senses",
+    "summary": "الحواس الخمس وكلماتها: see, hear, smell, taste, touch."
+   },
+   {
+    "id": "g4e2",
+    "name": "Unit 2: My Community",
+    "summary": "مجتمعي والأماكن والوظائف فيه."
+   },
+   {
+    "id": "g4e3",
+    "name": "Unit 3: Animals In Our World",
+    "summary": "الحيوانات وأوصافها وأفعالها."
+   },
+   {
+    "id": "g4e4",
+    "name": "Unit 4: Egypt – My Homeland",
+    "summary": "مصر وطني: المعالم والمواقع."
+   },
+   {
+    "id": "g4e5",
+    "name": "Unit 5: A Day At Work",
+    "summary": "يوم في الشغل: المهن وأفعالها."
+   },
+   {
+    "id": "g4e6",
+    "name": "Unit 6: The Hundred Dresses",
+    "summary": "قصة المية فستان: القراءة والفهم."
+   }
   ]
  },
  "grades": [
@@ -16911,6 +16943,456 @@ window.DATA = {
    "s": "christian",
    "u": null,
    "id": "g4-christian-10"
+  },
+  {
+   "t": "mc",
+   "l": "g4e1",
+   "q": "We see with our…",
+   "o": [
+    "eyes",
+    "ears",
+    "nose"
+   ],
+   "a": 0,
+   "e": "بنشوف بالعين: eyes.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-1"
+  },
+  {
+   "t": "mc",
+   "l": "g4e1",
+   "q": "We hear with our…",
+   "o": [
+    "ears",
+    "eyes",
+    "hands"
+   ],
+   "a": 0,
+   "e": "بنسمع بالودن: ears.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-2"
+  },
+  {
+   "t": "mc",
+   "l": "g4e1",
+   "q": "We smell with our…",
+   "o": [
+    "nose",
+    "mouth",
+    "feet"
+   ],
+   "a": 0,
+   "e": "بنشم بالأنف: nose.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-3"
+  },
+  {
+   "t": "tf",
+   "l": "g4e1",
+   "q": "We taste food with our tongue.",
+   "a": true,
+   "e": "صح، بنتذوق باللسان: tongue.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-4"
+  },
+  {
+   "t": "mc",
+   "l": "g4e1",
+   "q": "We touch things with our…",
+   "o": [
+    "hands",
+    "eyes",
+    "ears"
+   ],
+   "a": 0,
+   "e": "بنلمس بالإيد: hands.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-5"
+  },
+  {
+   "t": "mc",
+   "l": "g4e2",
+   "q": "A place where we borrow books is a…",
+   "o": [
+    "library",
+    "bakery",
+    "hospital"
+   ],
+   "a": 0,
+   "e": "المكتبة: library.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-6"
+  },
+  {
+   "t": "mc",
+   "l": "g4e2",
+   "q": "A person who helps sick people is a…",
+   "o": [
+    "doctor",
+    "farmer",
+    "driver"
+   ],
+   "a": 0,
+   "e": "الدكتور: doctor.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-7"
+  },
+  {
+   "t": "mc",
+   "l": "g4e2",
+   "q": "We buy bread from the…",
+   "o": [
+    "bakery",
+    "library",
+    "school"
+   ],
+   "a": 0,
+   "e": "المخبز: bakery.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-8"
+  },
+  {
+   "t": "tf",
+   "l": "g4e2",
+   "q": "A park is a place where we can play and relax.",
+   "a": true,
+   "e": "صح، الحديقة مكان للعب والراحة.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-9"
+  },
+  {
+   "t": "mc",
+   "l": "g4e2",
+   "q": "My community means…",
+   "o": [
+    "the people and places around me",
+    "my bag",
+    "my pen"
+   ],
+   "a": 0,
+   "e": "مجتمعي: الناس والأماكن حواليا.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-10"
+  },
+  {
+   "t": "mc",
+   "l": "g4e3",
+   "q": "Which animal can fly?",
+   "o": [
+    "A bird",
+    "A fish",
+    "A cow"
+   ],
+   "a": 0,
+   "e": "الطير بيطير: bird.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-11"
+  },
+  {
+   "t": "mc",
+   "l": "g4e3",
+   "q": "A fish lives in…",
+   "o": [
+    "water",
+    "trees",
+    "deserts"
+   ],
+   "a": 0,
+   "e": "السمك بيعيش في الماء.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-12"
+  },
+  {
+   "t": "mc",
+   "l": "g4e3",
+   "q": "The opposite of «big» is…",
+   "o": [
+    "small",
+    "tall",
+    "fast"
+   ],
+   "a": 0,
+   "e": "عكس big هو small.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-13"
+  },
+  {
+   "t": "tf",
+   "l": "g4e3",
+   "q": "A camel can live in the desert.",
+   "a": true,
+   "e": "صح، الجمل بيعيش في الصحرا.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-14"
+  },
+  {
+   "t": "mc",
+   "l": "g4e3",
+   "q": "Which animal says «meow»?",
+   "o": [
+    "A cat",
+    "A dog",
+    "A duck"
+   ],
+   "a": 0,
+   "e": "القطة بتقول meow.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-15"
+  },
+  {
+   "t": "mc",
+   "l": "g4e4",
+   "q": "The capital of Egypt is…",
+   "o": [
+    "Cairo",
+    "Alexandria",
+    "Aswan"
+   ],
+   "a": 0,
+   "e": "عاصمة مصر: Cairo.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-16"
+  },
+  {
+   "t": "mc",
+   "l": "g4e4",
+   "q": "The Pyramids are in…",
+   "o": [
+    "Giza",
+    "Luxor",
+    "Sinai"
+   ],
+   "a": 0,
+   "e": "الأهرامات في الجيزة.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-17"
+  },
+  {
+   "t": "mc",
+   "l": "g4e4",
+   "q": "The River Nile runs through…",
+   "o": [
+    "Egypt",
+    "France",
+    "Japan"
+   ],
+   "a": 0,
+   "e": "نهر النيل بيعدي في مصر.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-18"
+  },
+  {
+   "t": "tf",
+   "l": "g4e4",
+   "q": "Egypt is in Africa.",
+   "a": true,
+   "e": "صح، مصر في أفريقيا.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-19"
+  },
+  {
+   "t": "mc",
+   "l": "g4e4",
+   "q": "The Egyptian flag has…",
+   "o": [
+    "red, white and black",
+    "blue and green",
+    "yellow only"
+   ],
+   "a": 0,
+   "e": "علم مصر أحمر وأبيض وأسود.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-20"
+  },
+  {
+   "t": "mc",
+   "l": "g4e5",
+   "q": "A doctor works in a…",
+   "o": [
+    "hospital",
+    "school",
+    "farm"
+   ],
+   "a": 0,
+   "e": "الدكتور بيشتغل في المستشفى.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-21"
+  },
+  {
+   "t": "mc",
+   "l": "g4e5",
+   "q": "A farmer works on a…",
+   "o": [
+    "farm",
+    "bus",
+    "shop"
+   ],
+   "a": 0,
+   "e": "الفلاح بيشتغل في المزرعة.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-22"
+  },
+  {
+   "t": "mc",
+   "l": "g4e5",
+   "q": "A teacher works in a…",
+   "o": [
+    "school",
+    "hospital",
+    "factory"
+   ],
+   "a": 0,
+   "e": "المدرس في المدرسة.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-23"
+  },
+  {
+   "t": "tf",
+   "l": "g4e5",
+   "q": "A pilot flies a plane.",
+   "a": true,
+   "e": "صح، الطيار بيطير الطيارة.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-24"
+  },
+  {
+   "t": "mc",
+   "l": "g4e5",
+   "q": "Choose the correct sentence:",
+   "o": [
+    "She works in a school.",
+    "She work in a school.",
+    "She working in a school."
+   ],
+   "a": 0,
+   "e": "مع she بنضيف s: works.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-25"
+  },
+  {
+   "t": "mc",
+   "l": "g4e6",
+   "q": "The story «The Hundred Dresses» is about…",
+   "o": [
+    "a girl and her dresses",
+    "a big farm",
+    "a train"
+   ],
+   "a": 0,
+   "e": "قصة بنت وفساتينها.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-26"
+  },
+  {
+   "t": "mc",
+   "l": "g4e6",
+   "q": "Wanda is the name of…",
+   "o": [
+    "a girl in the story",
+    "a city",
+    "an animal"
+   ],
+   "a": 0,
+   "e": "Wanda بطلة القصة.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-27"
+  },
+  {
+   "t": "tf",
+   "l": "g4e6",
+   "q": "We should be kind to our classmates.",
+   "a": true,
+   "e": "صح، اللطف مع الزمايل.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-28"
+  },
+  {
+   "t": "mc",
+   "l": "g4e6",
+   "q": "Choose the plural of «dress»:",
+   "o": [
+    "dresses",
+    "dresss",
+    "dressen"
+   ],
+   "a": 0,
+   "e": "dress → dresses.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-29"
+  },
+  {
+   "t": "mc",
+   "l": "g4e1",
+   "q": "Choose the correct word: We … with our ears.",
+   "o": [
+    "hear",
+    "see",
+    "taste"
+   ],
+   "a": 0,
+   "e": "hear = يسمع.",
+   "g": "g4",
+   "s": "english",
+   "u": null,
+   "id": "g4-english-30"
   },
   {
    "t": "mc",

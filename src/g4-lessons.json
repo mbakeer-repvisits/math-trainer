@@ -172,5 +172,37 @@
    "name": "الوحدة ٣: مصر وطننا",
    "summary": "علم مصر، موقع مصر على خريطة العالم، التضاريس، الثروات، المعالم التاريخية."
   }
+ ],
+ "g4-english": [
+  {
+   "id": "g4e1",
+   "name": "Unit 1: The Five Senses",
+   "summary": "الحواس الخمس وكلماتها: see, hear, smell, taste, touch."
+  },
+  {
+   "id": "g4e2",
+   "name": "Unit 2: My Community",
+   "summary": "مجتمعي والأماكن والوظائف فيه."
+  },
+  {
+   "id": "g4e3",
+   "name": "Unit 3: Animals In Our World",
+   "summary": "الحيوانات وأوصافها وأفعالها."
+  },
+  {
+   "id": "g4e4",
+   "name": "Unit 4: Egypt – My Homeland",
+   "summary": "مصر وطني: المعالم والمواقع."
+  },
+  {
+   "id": "g4e5",
+   "name": "Unit 5: A Day At Work",
+   "summary": "يوم في الشغل: المهن وأفعالها."
+  },
+  {
+   "id": "g4e6",
+   "name": "Unit 6: The Hundred Dresses",
+   "summary": "قصة المية فستان: القراءة والفهم."
+  }
  ]
 }
