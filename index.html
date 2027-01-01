@@ -334,7 +334,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
 .heroLinks{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
 .heroLinks a{background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.4); color:#fff;
   font-size:12.5px; font-weight:800; padding:7px 12px; border-radius:999px; text-decoration:none}
-.heroKid{width:142px; height:150px; flex:none; display:grid; place-items:end center}
+.heroKid{width:142px; height:162px; flex:none; display:grid; place-items:end center}
 .stats2{display:flex; gap:10px; margin:0 0 12px}
 .stat2{flex:1; background:#fff; border:1px solid #eee7d7; border-radius:18px; padding:11px 12px;
   box-shadow:0 8px 18px rgba(36,62,133,.07)}
@@ -349,6 +349,12 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
 .subcard h3{font-size:16.5px}
 .subcard .sbtn{margin-top:6px; border-radius:14px; padding:11px 0}
 .countbar{background:#fff; border:1.5px solid #eee7d7; border-radius:18px}
+
+.lesson{background:#fff; border:1.5px solid #eee7d7; border-radius:18px; box-shadow:0 6px 16px rgba(36,62,133,.05)}
+.lesson.all{border-color:#dfe8ff; background:#fbfdff}
+.qcard{background:#fff; border:1.5px solid #eee7d7; border-radius:22px}
+.qactions .btn{border-radius:16px}
+.subhead{background:#fff; border:1.5px solid #eee7d7; border-radius:20px; padding:12px 14px; box-shadow:0 6px 16px rgba(36,62,133,.05)}
 </style>
 </head>
 <body>
@@ -360,7 +366,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798840827"></script>
+<script src="questions.js?v=1798840910"></script>
 <script>
 (function(){
 "use strict";
@@ -837,7 +843,7 @@ var STAGEICON = {
   secondary: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4 2.5 8.5 12 13l9.5-4.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 10.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
 function stageScreen(){
-  var html = topbar()+
+  var html = topbar()+ doodleLayer()+
   '<div class="screen">'+
     '<div class="hero" style="padding-bottom:8px">'+
       '<h1 style="margin:0">اختار مرحلتك</h1>'+
@@ -868,7 +874,7 @@ function gradeScreen(stageId){
   var st = null;
   for(var i=0;i<STAGES.length;i++) if(STAGES[i].id===stageId) st = STAGES[i];
   var list = GRADES.filter(function(g){ return g.stage===stageId; });
-  var html = topbar()+
+  var html = topbar()+ doodleLayer()+
   '<div class="screen">'+
     '<button class="btn ghost" id="backStages" style="margin-bottom:6px">رجوع للمراحل</button>'+
     '<div class="hero" style="padding-bottom:8px">'+
@@ -912,10 +918,10 @@ function capIcon(){
 }
 
 function trophyIcon(){
-  return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#c9971a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4.5v2A3.5 3.5 0 0 0 8 10.5"/><path d="M17 5h2.5v2A3.5 3.5 0 0 1 16 10.5"/><path d="M12 13v4M9 20h6"/></svg>';
+  return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c9971a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4.5v2A3.5 3.5 0 0 0 8 10.5"/><path d="M17 5h2.5v2A3.5 3.5 0 0 1 16 10.5"/><path d="M12 13v4M9 20h6"/></svg>';
 }
 function listIcon(){
-  return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#3b6cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12.5h6M9 16.5h4"/></svg>';
+  return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3b6cf6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12.5h6M9 16.5h4"/></svg>';
 }
 function doodleLayer(){
   var bits = [
@@ -933,31 +939,70 @@ function doodleLayer(){
 function kidSvg(idx){
   var stage = idx<3 ? "p" : (idx<6 ? "m" : "s");
   var shirt = ["#3b6cf6","#2f8f6a","#8b5cf6","#e0872a","#0e7fa8","#c83d68","#2a5ae0","#6b46d6","#159b62"][idx] || "#3b6cf6";
-  var s = '<svg viewBox="0 0 120 128" width="142" height="150">';
-  s += '<ellipse cx="60" cy="120" rx="30" ry="5" fill="#000" opacity=".07"/>';
-  s += '<path d="M38 122V92a22 22 0 0 1 44 0v30Z" fill="#ffffff"/>';
-  s += '<path d="M38 122V92a22 22 0 0 1 44 0v30Z" fill="none" stroke="'+shirt+'" stroke-width="3"/>';
-  s += '<path d="M52 92h16l-8 10Z" fill="'+shirt+'"/>';
-
-  s += '<rect x="26" y="92" width="13" height="26" rx="6.5" fill="#ffffff" stroke="'+shirt+'" stroke-width="3"/>';
-  s += '<rect x="81" y="92" width="13" height="26" rx="6.5" fill="#ffffff" stroke="'+shirt+'" stroke-width="3"/>';
-  s += '<rect x="54" y="52" width="12" height="12" rx="5" fill="#f2c49b"/>';
-  s += '<circle cx="60" cy="42" r="21" fill="#f7cda6"/>';
-  s += '<path d="M39 40a21 21 0 0 1 42 0c0-3-2-6-4-8-3 3-9 4-17 4s-14-1-17-4c-2 2-4 5-4 8Z" fill="#3a2a1e"/>';
-  s += '<circle cx="53" cy="42" r="2.4" fill="#2b2118"/><circle cx="67" cy="42" r="2.4" fill="#2b2118"/>';
-  s += '<path d="M54 50c2 2.4 10 2.4 12 0" stroke="#b5651d" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  var skin = "#f7cda6", skin2 = "#eeb98d", hair = "#2f2118", trouser = "#33415f";
+  var g = '<svg viewBox="0 0 140 162" width="142" height="162">';
+  g += '<ellipse cx="70" cy="154" rx="36" ry="6" fill="#1a2a4a" opacity=".10"/>';
+  // legs + shoes
+  g += '<rect x="54" y="112" width="13" height="32" rx="6.5" fill="'+skin+'"/>';
+  g += '<rect x="73" y="112" width="13" height="32" rx="6.5" fill="'+skin+'"/>';
+  g += '<rect x="47" y="141" width="21" height="12" rx="6" fill="'+trouser+'"/>';
+  g += '<rect x="72" y="141" width="21" height="12" rx="6" fill="'+trouser+'"/>';
+  // shorts
+  g += '<path d="M52 98h36v16a5 5 0 0 1-5 5H57a5 5 0 0 1-5-5Z" fill="'+trouser+'"/>';
+  // torso
+  g += '<path d="M49 72c0-10 9-17 21-17s21 7 21 17v28a6 6 0 0 1-6 6H55a6 6 0 0 1-6-6Z" fill="#ffffff" stroke="'+shirt+'" stroke-width="3"/>';
+  g += '<path d="M49 72c0-10 9-17 21-17s21 7 21 17" fill="none" stroke="'+shirt+'" stroke-width="9" stroke-linecap="round"/>';
+  // collar
+  g += '<path d="M62 56l8 10 8-10" fill="none" stroke="'+shirt+'" stroke-width="3.2" stroke-linejoin="round"/>';
+  // left arm down
+  g += '<path d="M50 76c-6 5-9 13-9 21" stroke="'+shirt+'" stroke-width="15" stroke-linecap="round" fill="none"/>';
+  g += '<path d="M50 76c-6 5-9 13-9 21" stroke="#ffffff" stroke-width="9" stroke-linecap="round" fill="none"/>';
+  g += '<circle cx="41" cy="101" r="7" fill="'+skin+'"/>';
+  // right arm waving
+  g += '<path d="M90 76c9-5 14-14 16-22" stroke="'+shirt+'" stroke-width="15" stroke-linecap="round" fill="none"/>';
+  g += '<path d="M90 76c9-5 14-14 16-22" stroke="#ffffff" stroke-width="9" stroke-linecap="round" fill="none"/>';
+  g += '<circle cx="108" cy="49" r="7.5" fill="'+skin+'"/>';
+  // neck + ears + head
+  g += '<rect x="64" y="45" width="12" height="13" rx="5" fill="'+skin2+'"/>';
+  g += '<circle cx="45" cy="37" r="5.5" fill="'+skin+'"/><circle cx="95" cy="37" r="5.5" fill="'+skin+'"/>';
+  g += '<rect x="45" y="11" width="50" height="47" rx="23" fill="'+skin+'"/>';
+  // hair
+  g += '<path d="M45 34c0-15 10-23 25-23s25 8 25 23c-5-7-11-10-25-10s-20 3-25 10Z" fill="'+hair+'"/>';
+  // brows, eyes, nose, smile, cheeks
+  g += '<path d="M57 32h9M74 32h9" stroke="'+hair+'" stroke-width="2.3" stroke-linecap="round"/>';
+  g += '<circle cx="61.5" cy="39.5" r="3.5" fill="#241a12"/><circle cx="78.5" cy="39.5" r="3.5" fill="#241a12"/>';
+  g += '<circle cx="62.8" cy="38.2" r="1.2" fill="#ffffff"/><circle cx="79.8" cy="38.2" r="1.2" fill="#ffffff"/>';
+  g += '<path d="M70 42.5v4" stroke="#d9a071" stroke-width="2" stroke-linecap="round"/>';
+  g += '<path d="M63.5 50c3.4 3.4 9.6 3.4 13 0" stroke="#b0522c" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  g += '<circle cx="55" cy="46" r="3.4" fill="#f2a8a0" opacity=".45"/><circle cx="85" cy="46" r="3.4" fill="#f2a8a0" opacity=".45"/>';
   if(stage==="p"){
-    s += '<path d="M38 30a22 22 0 0 1 44 0Z" fill="#2a5ae0"/><rect x="34" y="28" width="34" height="6" rx="3" fill="#1f49b8"/>';
-    s += '<circle cx="60" cy="20" r="3.4" fill="#e8b04b"/>';
+    // cap
+    g += '<path d="M45 25a25 25 0 0 1 50 0Z" fill="'+shirt+'"/>';
+    g += '<path d="M45 25h50" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>';
+    g += '<rect x="36" y="22" width="36" height="7" rx="3.5" fill="'+shirt+'"/>';
+    g += '<circle cx="70" cy="4" r="3.6" fill="#ffd166"/>';
+    // backpack straps
+    g += '<path d="M57 60v34M83 60v34" stroke="'+trouser+'" stroke-width="4" stroke-linecap="round" opacity=".55"/>';
   } else if(stage==="m"){
-    s += '<rect x="74" y="96" width="20" height="15" rx="3" fill="#fff" stroke="#2a5ae0" stroke-width="2"/>';
-    s += '<path d="M84 96v15" stroke="#2a5ae0" stroke-width="2"/>';
+    // book in left hand
+    g += '<rect x="26" y="90" width="26" height="19" rx="3" fill="#ffffff" stroke="'+shirt+'" stroke-width="2.6"/>';
+    g += '<path d="M39 90v19" stroke="'+shirt+'" stroke-width="2.2"/>';
+    // backpack straps
+    g += '<path d="M57 60v34M83 60v34" stroke="'+trouser+'" stroke-width="4" stroke-linecap="round" opacity=".5"/>';
   } else {
-    s += '<circle cx="53" cy="42" r="6" fill="none" stroke="#2b2118" stroke-width="1.8"/><circle cx="67" cy="42" r="6" fill="none" stroke="#2b2118" stroke-width="1.8"/><path d="M59 42h2" stroke="#2b2118" stroke-width="1.8"/>';
-    s += '<rect x="72" y="94" width="22" height="17" rx="3" fill="#fff" stroke="#6b46d6" stroke-width="2"/><path d="M77 100h12M77 105h9" stroke="#6b46d6" stroke-width="1.6"/>';
+    // glasses
+    g += '<circle cx="61.5" cy="39.5" r="7.6" fill="none" stroke="#22304d" stroke-width="2.2"/>';
+    g += '<circle cx="78.5" cy="39.5" r="7.6" fill="none" stroke="#22304d" stroke-width="2.2"/>';
+    g += '<path d="M69 39.5h2" stroke="#22304d" stroke-width="2.2"/>';
+    // collar + tie
+    g += '<path d="M64 57h12l-6 8Z" fill="#ffffff"/>';
+    g += '<path d="M70 65l4 6-4 14-4-14Z" fill="'+shirt+'"/>';
+    // notebook under right arm
+    g += '<rect x="88" y="96" width="26" height="20" rx="3" fill="#ffffff" stroke="'+shirt+'" stroke-width="2.6"/>';
+    g += '<path d="M94 102h14M94 108h10" stroke="'+shirt+'" stroke-width="2" stroke-linecap="round"/>';
   }
-  s += '</svg>';
-  return s;
+  g += '</svg>';
+  return g;
 }
 function pencilIcon(){
   return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:6px"><path d="M4 20l4.2-1L19 8.2a2.1 2.1 0 0 0-3-3L5.2 16 4 20Z"/><path d="M15.2 6.2 18 9"/></svg>';
