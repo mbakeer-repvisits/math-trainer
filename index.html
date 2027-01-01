@@ -355,6 +355,10 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
 .qcard{background:#fff; border:1.5px solid #eee7d7; border-radius:22px}
 .qactions .btn{border-radius:16px}
 .subhead{background:#fff; border:1.5px solid #eee7d7; border-radius:20px; padding:12px 14px; box-shadow:0 6px 16px rgba(36,62,133,.05)}
+
+.rscreen{background:#fff; border:1.5px solid #eee7d7; border-radius:24px; padding:16px 14px; box-shadow:0 10px 24px rgba(36,62,133,.07)}
+.rscreen .rmsg{font-size:20px; font-weight:900; color:#12203c}
+.rbtns .btn, .rscreen .btn{border-radius:16px}
 </style>
 </head>
 <body>
@@ -366,7 +370,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798841216"></script>
+<script src="questions.js?v=1798841338"></script>
 <script>
 (function(){
 "use strict";
@@ -1361,7 +1365,7 @@ function renderResult(){
   var num=waNumber();
 
   app.innerHTML = topbar("home")+
-  '<div class="screen result">'+
+  '<div class="screen result rscreen">'+
     '<div class="ring" style="--p:'+pct+'%"><div class="in"><span class="big">'+ar(correct)+'</span><span class="of">من '+ar(total)+'</span><span class="of pctline">'+ar(pct)+'٪</span></div></div>'+
     '<div class="stars">'+stars+'</div>'+
     '<div class="rmsg">'+msg+'</div>'+
