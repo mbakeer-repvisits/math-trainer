@@ -306,7 +306,7 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798838615"></script>
+<script src="questions.js?v=1798838712"></script>
 <script>
 (function(){
 "use strict";
@@ -1092,7 +1092,150 @@ function confetti(){
 }
 
 /* ---------- boot ---------- */
-if(childName()) home(); else nameScreen();
+
+/* ---------- api / account ---------- */
+var API_BASE = "https://math-trainer-api.onrender.com";
+function deviceId(){ var d=ls("mt_device"); if(!d){ d="d"+Math.random().toString(36).slice(2,10)+Date.now().toString(36); ls("mt_device",d); } return d; }
+function apiToken(){ return ls("mt_token"); }
+function setApiToken(t){ ls("mt_token", t||""); }
+function apiFetch(path, opts){
+  opts = opts || {};
+  var headers = { "content-type":"application/json", "x-device-id": deviceId() };
+  if(apiToken()) headers.authorization = "Bearer "+apiToken();
+  return fetch(API_BASE+path, { method: opts.method||"GET", headers: headers, body: opts.body?JSON.stringify(opts.body):undefined })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { status:r.status, ok:r.ok, json:j }; }); });
+}
+function setData(payload){
+  DATA = payload;
+  UNITS = payload.units || [];
+  SUBJECTS = payload.subjects || [];
+  QUESTIONS = payload.questions || [];
+}
+function signOut(){ setApiToken(""); ls("mt_mode",""); authScreen(); }
+
+function authScreen(){
+  app.innerHTML = topbar()+
+  '<div class="screen onb">'+
+    '<img src="logo.svg" alt="" style="width:74px;height:74px;border-radius:20px;margin-top:6px">'+
+    '<h1 id="authTitle">دخول ولي الأمر</h1>'+
+    '<p>الحساب بإيميل ولي الأمر. الأسئلة بتفتح بعد تفعيل الاشتراك.</p>'+
+    '<input id="authEmail" type="email" inputmode="email" placeholder="إيميل ولي الأمر" autocomplete="username">'+
+    '<input id="authPass" type="password" placeholder="كلمة السر" autocomplete="current-password">'+
+    '<div id="signupBox" style="display:none">'+
+      '<input id="authName" type="text" placeholder="اسم ولي الأمر" autocomplete="name">'+
+      '<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#4a5878;text-align:right;margin:6px 0 14px">'+
+        '<input id="authTerms" type="checkbox" style="width:20px;height:20px;margin-top:2px">'+
+        '<span>أوافق على شروط الاستخدام وإن النتايج بتتخزن على جهازي أنا.</span>'+
+      '</label>'+
+    '</div>'+
+    '<button class="btn" id="authGo">دخول</button>'+
+    '<button class="btn ghost" id="authSwitch" style="margin-top:10px">معنديش حساب — إنشاء حساب</button>'+
+    '<button class="btn ghost" id="authDemo" style="margin-top:10px">جرّب نسخة تجريبية</button>'+
+    '<div class="foot" id="authMsg"></div>'+
+  '</div>';
+  var mode="login";
+  function paint(){
+    document.getElementById("authTitle").textContent = mode==="login" ? "دخول ولي الأمر" : "حساب جديد";
+    document.getElementById("authGo").textContent = mode==="login" ? "دخول" : "إنشاء الحساب";
+    document.getElementById("authSwitch").textContent = mode==="login" ? "معنديش حساب — إنشاء حساب" : "عندي حساب — دخول";
+    document.getElementById("signupBox").style.display = mode==="signup" ? "block" : "none";
+  }
+  document.getElementById("authSwitch").onclick=function(){ mode = mode==="login"?"signup":"login"; paint(); };
+  document.getElementById("authDemo").onclick=function(){ startDemo(); };
+  document.getElementById("authGo").onclick=function(){
+    var email=document.getElementById("authEmail").value.trim();
+    var pass=document.getElementById("authPass").value;
+    var msg=document.getElementById("authMsg");
+    if(!email || pass.length<6){ msg.textContent="اكتب الإيميل وكلمة سر ٦ حروف على الأقل"; return; }
+    var body={ email:email, password:pass, device_id:deviceId(), device_label:(navigator.userAgent||"").slice(0,50) };
+    if(mode==="signup"){
+      body.name=document.getElementById("authName").value.trim();
+      body.terms=!!document.getElementById("authTerms").checked;
+      body.terms_version="v1-2027-01";
+      if(!body.terms){ msg.textContent="لازم توافق على الشروط الأول"; return; }
+    }
+    msg.textContent="لحظة…";
+    apiFetch(mode==="login"?"/api/login":"/api/signup",{method:"POST",body:body}).then(function(r){
+      if(r.status===403 && r.json.error==="device_mismatch"){ msg.textContent="الحساب مربوط بجهاز تاني. كلّم الإدارة عشان تفصل الجهاز."; return; }
+      if(r.status===403 && r.json.error==="suspended"){ msg.textContent="الحساب موقوف. كلّم الإدارة."; return; }
+      if(!r.ok){ msg.textContent = r.json.error==="bad_credentials" ? "الإيميل أو كلمة السر غلط" : (r.json.error==="email_taken" ? "الإيميل ده متسجل قبل كده" : "حصلت مشكلة، جرّب تاني"); return; }
+      setApiToken(r.json.token);
+      ls("mt_mode","pro");
+      if(r.json.account && r.json.account.name) setName(r.json.account.name);
+      afterLogin();
+    }).catch(function(){ msg.textContent="مفيش اتصال بالإنترنت"; });
+  };
+  paint();
+}
+
+function activateScreen(state){
+  var until = state && state.expires_at ? new Date(state.expires_at).toLocaleDateString("ar-EG") : "";
+  app.innerHTML = topbar()+
+  '<div class="screen onb">'+
+    '<img src="logo.svg" alt="" style="width:64px;height:64px;border-radius:18px;margin-top:10px">'+
+    '<h1>فعّل الاشتراك</h1>'+
+    '<p>'+(state && state.state==="expired" ? "اشتراكك خلص"+ (until? " في "+until : "") +". " : "") +'اكتب كود التفعيل اللي جالك بعد الدفع.</p>'+
+    '<input id="actCode" type="text" placeholder="MATH-XXXX-XXXX" style="text-transform:uppercase" autocomplete="off">'+
+    '<button class="btn" id="actGo">تفعيل</button>'+
+    '<button class="btn ghost" id="actOut" style="margin-top:10px">تسجيل خروج</button>'+
+    '<div class="foot" id="actMsg"></div>'+
+  '</div>';
+  document.getElementById("actGo").onclick=function(){
+    var code=document.getElementById("actCode").value.trim().toUpperCase();
+    var msg=document.getElementById("actMsg");
+    if(!code){ msg.textContent="اكتب الكود"; return; }
+    msg.textContent="بنتأكد…";
+    apiFetch("/api/activate",{method:"POST",body:{code:code}}).then(function(r){
+      if(r.status===404){ msg.textContent="الكود مش موجود"; return; }
+      if(r.status===409){ msg.textContent="الكود ده اتستخدم قبل كده"; return; }
+      if(!r.ok){ msg.textContent="حصلت مشكلة، جرّب تاني"; return; }
+      afterLogin();
+    }).catch(function(){ msg.textContent="مفيش اتصال بالإنترنت"; });
+  };
+  document.getElementById("actOut").onclick=signOut;
+}
+
+function startDemo(){
+  ls("mt_mode","demo");
+  apiFetch("/api/demo").then(function(r){
+    if(r.ok && r.json.questions && r.json.questions.length){
+      var payload = r.json;
+      setData(payload);
+      if(childName()) home(); else nameScreen();
+    } else { offlineScreen("النسخة التجريبية مش متاحة دلوقتي"); }
+  }).catch(function(){ offlineScreen("مفيش اتصال بالإنترنت"); });
+}
+
+function afterLogin(){
+  apiFetch("/api/me").then(function(r){
+    if(!r.ok){ setApiToken(""); return authScreen(); }
+    if(r.json.state!=="active") return activateScreen(r.json);
+    apiFetch("/api/content").then(function(c){
+      if(c.status===402) return activateScreen(r.json);
+      if(!c.ok){ return offlineScreen("مش قادر أجيب الأسئلة"); }
+      setData(c.json);
+      if(childName()) home(); else nameScreen();
+    }).catch(function(){ offlineScreen("مفيش اتصال بالإنترنت"); });
+  }).catch(function(){ offlineScreen("مفيش اتصال بالإنترنت"); });
+}
+
+function offlineScreen(msg){
+  app.innerHTML = topbar()+
+  '<div class="screen onb"><h1>مش قادر أكمل</h1><p>'+esc(msg||"")+'</p>'+
+  '<button class="btn" id="retry">جرّب تاني</button>'+
+  '<button class="btn ghost" id="toAuth" style="margin-top:10px">تسجيل خروج</button></div>';
+  document.getElementById("retry").onclick=function(){ boot(); };
+  document.getElementById("toAuth").onclick=signOut;
+}
+
+function boot(){
+  var mode=ls("mt_mode");
+  if(mode==="demo"){ if(window.DATA && DATA.questions && DATA.questions.length){ if(childName()) home(); else nameScreen(); return; } startDemo(); return; }
+  if(!apiToken()){ authScreen(); return; }
+  afterLogin();
+}
+
+boot();
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js").catch(function(){});
 }
