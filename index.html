@@ -173,6 +173,16 @@ button{font-family:inherit}
 .revitem .how b{display:block;font-size:13px;color:#3358b8;margin-bottom:3px}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 
+
+/* question-count selector */
+.countbar{display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff;
+  border:1px solid var(--line); border-radius:16px; padding:9px 12px; margin-top:14px; box-shadow:0 6px 16px rgba(36,62,133,.05)}
+.countbar > span{font-size:13px; font-weight:700; color:var(--muted)}
+.seg{display:flex; gap:6px}
+.segbtn{width:42px; height:34px; border-radius:11px; border:1px solid var(--line); background:#f8faff;
+  font-family:inherit; font-weight:800; font-size:14px; color:var(--muted); cursor:pointer}
+.segbtn.on{background:var(--blue); border-color:var(--blue); color:#fff}
+
 /* subjects + stats */
 .stats{display:flex; gap:10px; margin-top:14px}
 .stat{flex:1; background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px 8px; box-shadow:0 6px 16px rgba(36,62,133,.06)}
@@ -216,7 +226,7 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="app"></div>
-<script src="questions.js?v=1798834652"></script>
+<script src="questions.js?v=1798834725"></script>
 <script>
 (function(){
 "use strict";
@@ -248,6 +258,9 @@ function pushHistory(rec){
 /* ---------- sound ---------- */
 var ac=null;
 function soundOn(){ return ls("mt_sound")!=="0"; }
+var COUNTS=[5,10,20,30];
+function examCount(){ var n=parseInt(ls("mt_count")||"10",10); return COUNTS.indexOf(n)>=0?n:10; }
+function setCount(n){ ls("mt_count", String(n)); }
 function tone(freq,dur,delay,type){
   if(!soundOn()) return;
   try{
@@ -387,16 +400,19 @@ function takeSpread(list,n){
   }
   return out;
 }
-function pickExam(subjectId){
+function pickExam(subjectId, n){
+  n = n || examCount();
   var pool = QUESTIONS.filter(function(q){ return q.s===subjectId; });
   if(subjectId==="math"){
     var byDom={N:[],A:[],S:[]};
     pool.forEach(function(q){ byDom[DOM[q.u]].push(q); });
+    var plan={N:Math.round(n*0.3), A:Math.round(n*0.4)};
+    plan.S = n - plan.N - plan.A;
     var out=[];
-    ["N","A","S"].forEach(function(d){ out = out.concat(takeSpread(unseenFirst(byDom[d]), BLUEPRINT[d])); });
+    ["N","A","S"].forEach(function(d){ out = out.concat(takeSpread(unseenFirst(byDom[d]), plan[d])); });
     return shuffle(out).map(prep);
   }
-  return unseenFirst(pool).slice(0,10).map(prep);
+  return unseenFirst(pool).slice(0,n).map(prep);
 }
 function pickUnit(unitId,n){
   var pool=unseenFirst(QUESTIONS.filter(function(q){ return q.u===unitId; })).slice(0,n);
@@ -435,7 +451,13 @@ function home(){
       '</div>'+
     '</div>'+
 
-    '<div class="secttitle">اختر المادة <small>كل مادة '+ar(10)+' أسئلة</small></div>'+
+    '<div class="countbar">'+
+      '<span>عدد أسئلة الاختبار</span>'+
+      '<div class="seg">'+COUNTS.map(function(c){
+        return '<button class="segbtn'+(examCount()===c?" on":"")+'" data-cnt="'+c+'">'+ar(c)+'</button>';
+      }).join("")+'</div>'+
+    '</div>'+
+    '<div class="secttitle">اختر المادة <small>'+ar(QUESTIONS.filter(function(q){return q.s==="math";}).length)+' سؤال رياضيات • '+ar(30)+' لكل مادة</small></div>'+
     '<div class="subjects">'+
       SUBJECTS.map(function(s){
         var sc=b[s.id];
@@ -467,6 +489,9 @@ function home(){
   '</div>';
 
   app.innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cnt]"), function(el){
+    el.onclick=function(e){ e.stopPropagation(); setCount(+el.getAttribute("data-cnt")); home(); };
+  });
   Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function(el){
     el.onclick=function(e){ e.stopPropagation(); start(el.getAttribute("data-go")); };
   });
@@ -482,7 +507,7 @@ function home(){
 }
 
 function start(subjectId, unitId){
-  var qs = unitId ? pickUnit(unitId,10) : pickExam(subjectId);
+  var qs = unitId ? pickUnit(unitId, examCount()) : pickExam(subjectId, examCount());
   S = { subject:subjectId, unit:unitId||null, qs:qs, i:0, ans:qs.map(function(){ return null; }), practice:!!unitId, started:Date.now() };
   renderQuiz();
 }
