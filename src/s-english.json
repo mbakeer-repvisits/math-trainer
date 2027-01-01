@@ -1,71 +1,219 @@
 [
-  {
-    "t": "mc",
-    "q": "Where is Ras Mohamed National Park?",
-    "o": ["In Egypt", "In France", "In Brazil", "In Japan"],
-    "a": 0,
-    "e": "Ras Mohamed National Park is in South Sinai, Egypt, and it is famous for its coral reefs."
-  },
-  {
-    "t": "mc",
-    "q": "The Nile is the ______ river in Egypt.",
-    "o": ["longest", "long", "longer", "more long"],
-    "a": 0,
-    "e": "We use the superlative «the longest» because we compare the Nile with all other rivers."
-  },
-  {
-    "t": "mc",
-    "q": "We should ______ water to save our planet.",
-    "o": ["save", "waste", "drink", "throw"],
-    "a": 0,
-    "e": "«Save water» means to use water carefully and not waste it."
-  },
-  {
-    "t": "mc",
-    "q": "Yesterday we ______ to the museum.",
-    "o": ["went", "go", "goes", "going"],
-    "a": 0,
-    "e": "With «yesterday» we use the past simple: go → went."
-  },
-  {
-    "t": "mc",
-    "q": "She ______ English every day.",
-    "o": ["studies", "study", "studying", "studied"],
-    "a": 0,
-    "e": "With «she» in the present simple we add -es: studies."
-  },
-  {
-    "t": "mc",
-    "q": "What is the plural of «leaf»?",
-    "o": ["leaves", "leafs", "leafes", "leave"],
-    "a": 0,
-    "e": "Some nouns ending in -f change to -ves: leaf → leaves."
-  },
-  {
-    "t": "tf",
-    "q": "Community builders are people who help others in their town.",
-    "a": true,
-    "e": "A community builder works to make the place better for everyone."
-  },
-  {
-    "t": "mc",
-    "q": "I go to school ______ bus.",
-    "o": ["by", "on", "in", "at"],
-    "a": 0,
-    "e": "We say «by bus», «by car», «by train» for means of transport."
-  },
-  {
-    "t": "type",
-    "q": "Complete the sentence with one word: The ______ gives us light and heat every day.",
-    "a": "sun",
-    "ph": "اكتب الكلمة بالإنجليزي",
-    "e": "The sun gives us light and heat."
-  },
-  {
-    "t": "mc",
-    "q": "Which word means «مفيد»?",
-    "o": ["useful", "careful", "beautiful", "helpful"],
-    "a": 0,
-    "e": "«Useful» means مفيد, and it comes from the word «use»."
-  }
+ {
+  "t": "mc",
+  "q": "Where is Ras Mohamed National Park?",
+  "o": [
+   "In Egypt",
+   "In France",
+   "In Brazil",
+   "In Japan"
+  ],
+  "a": 0,
+  "e": "Ras Mohamed National Park is in South Sinai, Egypt, and it is famous for its coral reefs."
+ },
+ {
+  "t": "mc",
+  "q": "The Nile is the ______ river in Egypt.",
+  "o": [
+   "longest",
+   "long",
+   "longer",
+   "more long"
+  ],
+  "a": 0,
+  "e": "We use the superlative «the longest» because we compare the Nile with all other rivers."
+ },
+ {
+  "t": "mc",
+  "q": "We should ______ water to save our planet.",
+  "o": [
+   "save",
+   "waste",
+   "drink",
+   "throw"
+  ],
+  "a": 0,
+  "e": "«Save water» means to use water carefully and not waste it."
+ },
+ {
+  "t": "mc",
+  "q": "Yesterday we ______ to the museum.",
+  "o": [
+   "went",
+   "go",
+   "goes",
+   "going"
+  ],
+  "a": 0,
+  "e": "With «yesterday» we use the past simple: go → went."
+ },
+ {
+  "t": "mc",
+  "q": "She ______ English every day.",
+  "o": [
+   "studies",
+   "study",
+   "studying",
+   "studied"
+  ],
+  "a": 0,
+  "e": "With «she» in the present simple we add -es: studies."
+ },
+ {
+  "t": "mc",
+  "q": "What is the plural of «leaf»?",
+  "o": [
+   "leaves",
+   "leafs",
+   "leafes",
+   "leave"
+  ],
+  "a": 0,
+  "e": "Some nouns ending in -f change to -ves: leaf → leaves."
+ },
+ {
+  "t": "tf",
+  "q": "Community builders are people who help others in their town.",
+  "a": true,
+  "e": "A community builder works to make the place better for everyone."
+ },
+ {
+  "t": "mc",
+  "q": "I go to school ______ bus.",
+  "o": [
+   "by",
+   "on",
+   "in",
+   "at"
+  ],
+  "a": 0,
+  "e": "We say «by bus», «by car», «by train» for means of transport."
+ },
+ {
+  "t": "type",
+  "q": "Complete the sentence with one word: The ______ gives us light and heat every day.",
+  "a": "sun",
+  "ph": "اكتب الكلمة بالإنجليزي",
+  "e": "The sun gives us light and heat."
+ },
+ {
+  "t": "mc",
+  "q": "Which word means «مفيد»?",
+  "o": [
+   "useful",
+   "careful",
+   "beautiful",
+   "helpful"
+  ],
+  "a": 0,
+  "e": "«Useful» means مفيد, and it comes from the word «use»."
+ },
+ {
+  "t": "mc",
+  "q": "Choose the correct word: We must ______ our environment clean.",
+  "o": [
+   "keep",
+   "keeps",
+   "keeping",
+   "kept"
+  ],
+  "a": 0,
+  "e": "After «must» we use the base form: keep."
+ },
+ {
+  "t": "mc",
+  "q": "The opposite of «ancient» is:",
+  "o": [
+   "modern",
+   "old",
+   "big",
+   "heavy"
+  ],
+  "a": 0,
+  "e": "«Ancient» means very old, so the opposite is «modern»."
+ },
+ {
+  "t": "mc",
+  "q": "Choose the correct question: ______ do you live?",
+  "o": [
+   "Where",
+   "What",
+   "Who",
+   "Why"
+  ],
+  "a": 0,
+  "e": "We use «Where» to ask about a place."
+ },
+ {
+  "t": "tf",
+  "q": "«Made in Egypt» means the product was made in Egypt.",
+  "a": true,
+  "e": "This unit talks about Egyptian products sold around the world."
+ },
+ {
+  "t": "mc",
+  "q": "She is good ______ drawing.",
+  "o": [
+   "at",
+   "in",
+   "on",
+   "of"
+  ],
+  "a": 0,
+  "e": "We say «good at» something."
+ },
+ {
+  "t": "mc",
+  "q": "Choose the past form of «take»:",
+  "o": [
+   "took",
+   "taked",
+   "taken",
+   "takes"
+  ],
+  "a": 0,
+  "e": "The past simple of «take» is «took»."
+ },
+ {
+  "t": "mc",
+  "q": "We use water to ______ plants.",
+  "o": [
+   "grow",
+   "grew",
+   "growing",
+   "grown"
+  ],
+  "a": 0,
+  "e": "After «to» we use the base form: grow."
+ },
+ {
+  "t": "tf",
+  "q": "The Nile River is in Egypt.",
+  "a": true,
+  "e": "The Nile runs through Egypt from south to north."
+ },
+ {
+  "t": "mc",
+  "q": "Choose the correct sentence:",
+  "o": [
+   "He doesn't like fish.",
+   "He don't like fish.",
+   "He not like fish.",
+   "He doesn't likes fish."
+  ],
+  "a": 0,
+  "e": "With «he» we use doesn't + base form."
+ },
+ {
+  "t": "mc",
+  "q": "A person who builds houses is a:",
+  "o": [
+   "builder",
+   "driver",
+   "teacher",
+   "farmer"
+  ],
+  "a": 0,
+  "e": "«Builder» comes from «build» (يبني)."
+ }
 ]
