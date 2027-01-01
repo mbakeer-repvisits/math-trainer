@@ -125,5 +125,59 @@
    "name": "قصص وشخصيات",
    "summary": "دروس من قصص الكتاب المقدس."
   }
+ ],
+ "g7-social": [
+  {
+   "id": "g7o1",
+   "name": "الوحدة ١: الملامح الطبيعية لقارة أفريقيا",
+   "summary": "الموقع والتكوين والتضاريس والمناخ وأثره على الأنشطة."
+  },
+  {
+   "id": "g7o2",
+   "name": "الوحدة ٢: الحضارة المصرية القديمة وعلاقتها بأفريقيا",
+   "summary": "الدولة القديمة والوسطى والحديثة."
+  },
+  {
+   "id": "g7o3",
+   "name": "الوحدة ٣: النظم البيئية في أفريقيا",
+   "summary": "النباتات والنطاقات المناخية والعلاقة بين الإنسان والبيئة."
+  },
+  {
+   "id": "g7o4",
+   "name": "الوحدة ٤: علاقة مصر بأفريقيا في العصور الوسطى",
+   "summary": "التجارة والثقافة والروابط بين مصر وجيرانها."
+  }
+ ],
+ "g7-english": [
+  {
+   "id": "g7e1",
+   "name": "Unit 1: Life in a digital world",
+   "summary": "technology vocabulary, present perfect."
+  },
+  {
+   "id": "g7e2",
+   "name": "Unit 2: Learning to learn",
+   "summary": "study skills, modals of advice."
+  },
+  {
+   "id": "g7e3",
+   "name": "Unit 3: Role Models",
+   "summary": "biographies, past simple vs present perfect."
+  },
+  {
+   "id": "g7e4",
+   "name": "Unit 4: Smart Choices",
+   "summary": "conditionals, making choices."
+  },
+  {
+   "id": "g7e5",
+   "name": "Unit 5: Future dreams",
+   "summary": "future forms, plans and hopes."
+  },
+  {
+   "id": "g7e6",
+   "name": "Unit 6: Global citizens",
+   "summary": "world issues, relative clauses."
+  }
  ]
 }

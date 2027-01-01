@@ -1307,6 +1307,60 @@ window.DATA = {
     "name": "قصص وشخصيات",
     "summary": "دروس من قصص الكتاب المقدس."
    }
+  ],
+  "g7-social": [
+   {
+    "id": "g7o1",
+    "name": "الوحدة ١: الملامح الطبيعية لقارة أفريقيا",
+    "summary": "الموقع والتكوين والتضاريس والمناخ وأثره على الأنشطة."
+   },
+   {
+    "id": "g7o2",
+    "name": "الوحدة ٢: الحضارة المصرية القديمة وعلاقتها بأفريقيا",
+    "summary": "الدولة القديمة والوسطى والحديثة."
+   },
+   {
+    "id": "g7o3",
+    "name": "الوحدة ٣: النظم البيئية في أفريقيا",
+    "summary": "النباتات والنطاقات المناخية والعلاقة بين الإنسان والبيئة."
+   },
+   {
+    "id": "g7o4",
+    "name": "الوحدة ٤: علاقة مصر بأفريقيا في العصور الوسطى",
+    "summary": "التجارة والثقافة والروابط بين مصر وجيرانها."
+   }
+  ],
+  "g7-english": [
+   {
+    "id": "g7e1",
+    "name": "Unit 1: Life in a digital world",
+    "summary": "technology vocabulary, present perfect."
+   },
+   {
+    "id": "g7e2",
+    "name": "Unit 2: Learning to learn",
+    "summary": "study skills, modals of advice."
+   },
+   {
+    "id": "g7e3",
+    "name": "Unit 3: Role Models",
+    "summary": "biographies, past simple vs present perfect."
+   },
+   {
+    "id": "g7e4",
+    "name": "Unit 4: Smart Choices",
+    "summary": "conditionals, making choices."
+   },
+   {
+    "id": "g7e5",
+    "name": "Unit 5: Future dreams",
+    "summary": "future forms, plans and hopes."
+   },
+   {
+    "id": "g7e6",
+    "name": "Unit 6: Global citizens",
+    "summary": "world issues, relative clauses."
+   }
   ]
  },
  "grades": [
@@ -22701,6 +22755,360 @@ window.DATA = {
   },
   {
    "t": "mc",
+   "l": "g7e1",
+   "q": "I have … used this app before.",
+   "o": [
+    "never",
+    "yet",
+    "ago"
+   ],
+   "a": 0,
+   "e": "present perfect: never.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-1"
+  },
+  {
+   "t": "mc",
+   "l": "g7e1",
+   "q": "A … is a small device you carry to make calls.",
+   "o": [
+    "smartphone",
+    "desk",
+    "book"
+   ],
+   "a": 0,
+   "e": "smartphone.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-2"
+  },
+  {
+   "t": "tf",
+   "l": "g7e1",
+   "q": "«Download» means to copy a file from the internet to your device.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-3"
+  },
+  {
+   "t": "mc",
+   "l": "g7e1",
+   "q": "She … finished her project.",
+   "o": [
+    "has",
+    "have",
+    "is"
+   ],
+   "a": 0,
+   "e": "she + has.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-4"
+  },
+  {
+   "t": "mc",
+   "l": "g7e2",
+   "q": "You … revise your notes before the test.",
+   "o": [
+    "should",
+    "shouldn't",
+    "don't"
+   ],
+   "a": 0,
+   "e": "should للنصيحة.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-5"
+  },
+  {
+   "t": "mc",
+   "l": "g7e2",
+   "q": "A good way to learn new words is…",
+   "o": [
+    "making a word map",
+    "never reading",
+    "studying once"
+   ],
+   "a": 0,
+   "e": "خرائط الكلمات مفيدة.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-6"
+  },
+  {
+   "t": "tf",
+   "l": "g7e2",
+   "q": "«Take notes» helps you remember information.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-7"
+  },
+  {
+   "t": "mc",
+   "l": "g7e2",
+   "q": "If you don't understand, you should…",
+   "o": [
+    "ask the teacher",
+    "stop studying",
+    "guess only"
+   ],
+   "a": 0,
+   "e": "السؤال أفضل.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-8"
+  },
+  {
+   "t": "mc",
+   "l": "g7e3",
+   "q": "A role model is someone who…",
+   "o": [
+    "you admire and learn from",
+    "you dislike",
+    "is famous only"
+   ],
+   "a": 0,
+   "e": "قدوة.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-9"
+  },
+  {
+   "t": "mc",
+   "l": "g7e3",
+   "q": "He … born in Cairo in ٢٠١٠.",
+   "o": [
+    "was",
+    "were",
+    "is"
+   ],
+   "a": 0,
+   "e": "was born.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-10"
+  },
+  {
+   "t": "tf",
+   "l": "g7e3",
+   "q": "A biography tells the story of a person's life.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-11"
+  },
+  {
+   "t": "mc",
+   "l": "g7e3",
+   "q": "She has … a doctor for ten years.",
+   "o": [
+    "been",
+    "be",
+    "is"
+   ],
+   "a": 0,
+   "e": "has been.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-12"
+  },
+  {
+   "t": "mc",
+   "l": "g7e4",
+   "q": "If it rains, we … at home.",
+   "o": [
+    "will stay",
+    "stayed",
+    "stays"
+   ],
+   "a": 0,
+   "e": "first conditional.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-13"
+  },
+  {
+   "t": "mc",
+   "l": "g7e4",
+   "q": "Making a smart choice means…",
+   "o": [
+    "thinking before deciding",
+    "deciding quickly",
+    "copying others"
+   ],
+   "a": 0,
+   "e": "التفكير قبل القرار.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-14"
+  },
+  {
+   "t": "tf",
+   "l": "g7e4",
+   "q": "«Recycle» helps protect the environment.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-15"
+  },
+  {
+   "t": "mc",
+   "l": "g7e4",
+   "q": "I'd rather … a bike than take the bus.",
+   "o": [
+    "ride",
+    "riding",
+    "rode"
+   ],
+   "a": 0,
+   "e": "rather + inf.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-16"
+  },
+  {
+   "t": "mc",
+   "l": "g7e5",
+   "q": "I am going to … an engineer.",
+   "o": [
+    "be",
+    "being",
+    "been"
+   ],
+   "a": 0,
+   "e": "be.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-17"
+  },
+  {
+   "t": "mc",
+   "l": "g7e5",
+   "q": "My dream is … travel the world.",
+   "o": [
+    "to",
+    "for",
+    "at"
+   ],
+   "a": 0,
+   "e": "dream is to + inf.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-18"
+  },
+  {
+   "t": "tf",
+   "l": "g7e5",
+   "q": "«In the future» talks about time coming.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-19"
+  },
+  {
+   "t": "mc",
+   "l": "g7e5",
+   "q": "They … visit their grandparents next week.",
+   "o": [
+    "will",
+    "was",
+    "were"
+   ],
+   "a": 0,
+   "e": "will للمستقبل.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-20"
+  },
+  {
+   "t": "mc",
+   "l": "g7e6",
+   "q": "A global citizen cares about…",
+   "o": [
+    "the whole world",
+    "only his town",
+    "nobody"
+   ],
+   "a": 0,
+   "e": "المواطنة العالمية.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-21"
+  },
+  {
+   "t": "mc",
+   "l": "g7e6",
+   "q": "The boy … won the prize is my friend.",
+   "o": [
+    "who",
+    "which",
+    "where"
+   ],
+   "a": 0,
+   "e": "relative pronoun للأشخاص.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-22"
+  },
+  {
+   "t": "tf",
+   "l": "g7e6",
+   "q": "«Reduce, reuse, recycle» protects the planet.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-23"
+  },
+  {
+   "t": "mc",
+   "l": "g7e6",
+   "q": "This is the school … my father studied.",
+   "o": [
+    "where",
+    "who",
+    "when"
+   ],
+   "a": 0,
+   "e": "where للمكان.",
+   "g": "g7",
+   "s": "english",
+   "u": null,
+   "id": "g7-english-24"
+  },
+  {
+   "t": "mc",
    "l": "g7t1",
    "q": "البرمجيات نوعان…",
    "o": [
@@ -24001,6 +24409,301 @@ window.DATA = {
    "s": "science",
    "u": null,
    "id": "g7-science-24"
+  },
+  {
+   "t": "mc",
+   "l": "g7o1",
+   "q": "أفريقيا تاني أكبر قارة من حيث…",
+   "o": [
+    "المساحة وعدد السكان",
+    "عدد الجبال",
+    "عدد الأنهار"
+   ],
+   "a": 0,
+   "e": "أفريقيا تانية بعد آسيا.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-1"
+  },
+  {
+   "t": "mc",
+   "l": "g7o1",
+   "q": "من أشهر الأنهار في أفريقيا…",
+   "o": [
+    "النيل والكونغو والنيجر",
+    "الأمازون",
+    "الدانوب"
+   ],
+   "a": 0,
+   "e": "أنهار أفريقية.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-2"
+  },
+  {
+   "t": "tf",
+   "l": "g7o1",
+   "q": "الصحراء الكبرى في شمال أفريقيا.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-3"
+  },
+  {
+   "t": "mc",
+   "l": "g7o1",
+   "q": "خط الاستواء بيقطع أفريقيا…",
+   "o": [
+    "في وسطها",
+    "في شمالها",
+    "في جنوبها"
+   ],
+   "a": 0,
+   "e": "وسط القارة.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-4"
+  },
+  {
+   "t": "mc",
+   "l": "g7o1",
+   "q": "المناخ في أفريقيا بيتنوع بسبب…",
+   "o": [
+    "الموقع الفلكي والتضاريس",
+    "عدد المدن",
+    "الطرق"
+   ],
+   "a": 0,
+   "e": "الموقع والتضاريس.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-5"
+  },
+  {
+   "t": "mc",
+   "l": "g7o2",
+   "q": "عصر بناة الأهرامات هو…",
+   "o": [
+    "الدولة القديمة",
+    "الدولة الوسطى",
+    "الدولة الحديثة"
+   ],
+   "a": 0,
+   "e": "الأهرامات في الدولة القديمة.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-6"
+  },
+  {
+   "t": "mc",
+   "l": "g7o2",
+   "q": "الدولة الوسطى اتسمت بـ…",
+   "o": [
+    "الرخاء الاقتصادي",
+    "الحروب الكتير",
+    "الانحدار"
+   ],
+   "a": 0,
+   "e": "عصر رخاء.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-7"
+  },
+  {
+   "t": "mc",
+   "l": "g7o2",
+   "q": "الدولة الحديثة عصر…",
+   "o": [
+    "المجد الحربي والتوسع",
+    "الضعف",
+    "الاحتلال"
+   ],
+   "a": 0,
+   "e": "المجد الحربي.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-8"
+  },
+  {
+   "t": "tf",
+   "l": "g7o2",
+   "q": "مصر القديمة كان ليها علاقات تجارية مع بلاد أفريقيا.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-9"
+  },
+  {
+   "t": "mc",
+   "l": "g7o3",
+   "q": "الغابات الاستوائية في أفريقيا بتوجد في…",
+   "o": [
+    "حوض الكونغو",
+    "شمال القارة",
+    "الصحرا"
+   ],
+   "a": 0,
+   "e": "حوض الكونغو.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-10"
+  },
+  {
+   "t": "mc",
+   "l": "g7o3",
+   "q": "النطاق المناخي الحار بيتميز بـ…",
+   "o": [
+    "ارتفاع الحرارة",
+    "برودة شديدة",
+    "ثلوج"
+   ],
+   "a": 0,
+   "e": "حرارة عالية.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-11"
+  },
+  {
+   "t": "tf",
+   "l": "g7o3",
+   "q": "الإنسان بيعتمد على البيئة وبيأثر فيها.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-12"
+  },
+  {
+   "t": "mc",
+   "l": "g7o3",
+   "q": "الرعي الجائر بيعمل…",
+   "o": [
+    "تدهور المراعي",
+    "زيادة الأمطار",
+    "تحسين التربة"
+   ],
+   "a": 0,
+   "e": "الرعي الجائر تدهور.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-13"
+  },
+  {
+   "t": "mc",
+   "l": "g7o4",
+   "q": "التجارة عبر الصحراء كانت بتنقل…",
+   "o": [
+    "الذهب والملح والقماش",
+    "السيارات",
+    "الأجهزة"
+   ],
+   "a": 0,
+   "e": "ذهب وملح.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-14"
+  },
+  {
+   "t": "mc",
+   "l": "g7o4",
+   "q": "من عوامل ربط مصر بأفريقيا…",
+   "o": [
+    "نهر النيل والطرق التجارية",
+    "الثلوج",
+    "البراكين"
+   ],
+   "a": 0,
+   "e": "النيل والطرق.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-15"
+  },
+  {
+   "t": "tf",
+   "l": "g7o4",
+   "q": "مصر كانت بوابة للتجارة بين أفريقيا والبحر المتوسط.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-16"
+  },
+  {
+   "t": "mc",
+   "l": "g7o1",
+   "q": "أعلى قمة في أفريقيا…",
+   "o": [
+    "كليمنجارو",
+    "إيفرست",
+    "الألب"
+   ],
+   "a": 0,
+   "e": "كليمنجارو.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-17"
+  },
+  {
+   "t": "mc",
+   "l": "g7o2",
+   "q": "من آثار الدولة القديمة…",
+   "o": [
+    "الهرم المدرج",
+    "المسرح الروماني",
+    "قلعة صلاح الدين"
+   ],
+   "a": 0,
+   "e": "الهرم المدرج لزوسر.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-18"
+  },
+  {
+   "t": "tf",
+   "l": "g7o3",
+   "q": "التصحر من أخطر المشاكل البيئية في أفريقيا.",
+   "a": true,
+   "e": "صح.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-19"
+  },
+  {
+   "t": "mc",
+   "l": "g7o4",
+   "q": "الحضارة المصرية أثرت في أفريقيا في…",
+   "o": [
+    "الفنون والعمارة والكتابة",
+    "الطباعة",
+    "الإنترنت"
+   ],
+   "a": 0,
+   "e": "فنون وعمارة.",
+   "g": "g7",
+   "s": "social",
+   "u": null,
+   "id": "g7-social-20"
   }
  ]
 };
