@@ -40,7 +40,7 @@ lessons = load(os.path.join(SRC, "lessons.json"))
 errors = []
 questions = []
 extra_lessons = {}
-for _n in ("g1-lessons.json", "g2-lessons.json", "g3-lessons.json"):
+for _n in ("g1-lessons.json", "g2-lessons.json", "g3-lessons.json", "g4-lessons.json", "g5-lessons.json", "g7-lessons.json", "g8-lessons.json", "g9-lessons.json"):
     _lp = os.path.join(SRC, _n)
     if os.path.exists(_lp):
         extra_lessons.update(load(_lp))
