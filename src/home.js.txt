@@ -1,0 +1,55 @@
+function home(){
+  var b=best(), hist=getJSON("mt_history",[]);
+  var bestAll=b.all, count=hist.length;
+  var badgeHtml="";
+  if(bestAll) badgeHtml='<div class="badge">أحسن نتيجة: <b>'+ar(bestAll.score)+' من '+ar(bestAll.total)+'</b></div>';
+  else badgeHtml='<div class="badge">جاهز لأول امتحان؟</div>';
+
+  var recent = hist.slice(0,3).map(function(h){
+    var ds="";
+    try{ ds=new Date(h.at).toLocaleDateString("ar-EG",{day:"numeric",month:"short"}); }catch(e){}
+    return '<span class="chip">'+(h.unit?esc(unitShort(h.unit)):"كل المنهج")+' <b>'+ar(h.score)+' من '+ar(h.total)+'</b></span>';
+  }).join("");
+
+  var html = topbar()+
+  '<div class="screen">'+
+    '<div class="hero">'+
+      '<div class="mascot">٦</div>'+
+      '<h1>تحدي الرياضيات</h1>'+
+      '<p>الصف السادس الابتدائي • الترم الأول</p>'+
+      '<div style="margin-top:12px">'+badgeHtml+'</div>'+
+    '</div>'+
+
+    '<div class="card examcard">'+
+      '<h2>امتحان سريع</h2>'+
+      '<p>'+ar(10)+' أسئلة عشوائية من المنهج كله. تقدر تعمل امتحانات قد ما تحب — كل مرة أسئلة مختلفة.</p>'+
+      '<button class="btn" id="startExam">ابدأ الامتحان ▶</button>'+
+      (count? '<p class="sendnote">عملت '+ar(count)+' امتحان لحد دلوقتي</p>' : '')+
+    '</div>'+
+
+    (recent? '<div class="secttitle">آخر المحاولات</div><div class="chips" style="justify-content:flex-start">'+recent+'</div>' : '')+
+
+    '<div class="secttitle">تدرّب على وحدة <small>شرح فوري بعد كل سؤال</small></div>'+
+    '<div class="units" id="units">'+
+      UNITS.map(function(u){
+        return '<button class="unit" data-unit="'+u.id+'" data-c="'+u.id+'">'+
+          '<span class="ico">'+(UGLYPH[u.id]||ar(u.id))+'</span>'+
+          '<span class="txt"><b>'+esc(u.name)+'</b><span>'+ar(countIn(u.id))+' سؤال</span></span>'+
+          '<span class="go">›</span>'+
+        '</button>';
+      }).join("")+
+    '</div>'+
+
+    '<div class="foot">الأسئلة على منهج الوزارة '+ar(2026)+'/'+ar(2027)+'<br>٧ وحدات • '+ar(QUESTIONS.length)+' سؤال</div>'+
+  '</div>';
+
+  app.innerHTML = html;
+  document.getElementById("startExam").onclick = function(){ start(null); };
+  Array.prototype.forEach.call(document.querySelectorAll(".unit"), function(el){
+    el.onclick = function(){ start(+el.getAttribute("data-unit")); };
+  });
+  document.getElementById("soundBtn").onclick = function(){
+    ls("mt_sound", soundOn()?"0":"1"); home();
+  };
+}
+
