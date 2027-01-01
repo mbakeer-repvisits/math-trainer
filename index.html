@@ -260,7 +260,7 @@ function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floo
 function unitName(id){ for(var i=0;i<UNITS.length;i++) if(UNITS[i].id===id) return UNITS[i].name; return ""; }
 function unitShort(id){ for(var i=0;i<UNITS.length;i++) if(UNITS[i].id===id) return UNITS[i].short; return ""; }
 function countIn(id){ return QUESTIONS.filter(function(q){ return q.u===id; }).length; }
-function fmtTime(ms){ var s=Math.round(ms/1000), m=Math.floor(s/60); s=s%60; return '<span class="num">'+ar(m)+":"+(s<10?"0":"")+ar(s)+'</span>'; }
+function fmtTime(ms){ var s=Math.round(ms/1000), m=Math.floor(s/60); s=s%60; return (m?ar(m)+" د ":"")+ar(s)+" ث"; }
 
 /* ---------- sending the result ---------- */
 function waNumber(){ return ls("mt_wa")||""; }
