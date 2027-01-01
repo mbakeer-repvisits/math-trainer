@@ -318,7 +318,7 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798839352"></script>
+<script src="questions.js?v=1798839404"></script>
 <script>
 (function(){
 "use strict";
@@ -336,7 +336,7 @@ function numEq(a,b){
 function toLatin(s){ return String(s).replace(/[٠-٩]/g, function(d){ return String(ARD.indexOf(d)); })
   .replace(/[−–—]/g,"-").replace(/٫/g,".").replace(/\s+/g,"").replace(/^\+/,""); }
 var UGLYPH = {1:"÷",2:"±",3:"س",4:"=",5:"↗",6:"▥",7:"★"};
-var LOGO_SMALL = '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><g transform="translate(13.870 23.905) scale(0.04046 -0.04046) translate(-42 0)"><path d="M137 168Q169 238 201.0 279.0Q233 320 267.5 338.0Q302 356 340 356Q397 356 437.0 328.0Q477 300 497.5 252.0Q518 204 518 145Q518 97 495.5 64.5Q473 32 435.0 16.0Q397 0 350 0Q301 0 264.0 15.0Q227 30 201.5 52.5Q176 75 158 97L177 100Q141 81 129.0 56.0Q117 31 117 -19V-329Q112 -331 101.0 -333.5Q90 -336 77 -336Q60 -336 51.0 -327.5Q42 -319 42 -301V-19Q42 37 53.0 71.5Q64 106 85.5 128.5Q107 151 137 168ZM353 78Q392 78 418.5 98.0Q445 118 445 155Q445 187 434.0 215.0Q423 243 400.5 260.5Q378 278 341 278Q298 278 266.5 241.0Q235 204 213 149Q236 116 272.0 97.0Q308 78 353 78Z" fill="#ffffff"/></g><path d="M12.6 9.8 C 13.0 11.7, 13.7 12.4, 15.6 12.8 C 13.7 13.2, 13.0 13.9, 12.6 15.8 C 12.2 13.9, 11.5 13.2, 9.6 12.8 C 11.5 12.4, 12.2 11.7, 12.6 9.8 Z" fill="#f2cf7a"/></svg>';
+var LOGO_SMALL = '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><g transform="translate(13.166 23.955) scale(0.04552 -0.04552) translate(-42 0)"><path d="M137 168Q169 238 201.0 279.0Q233 320 267.5 338.0Q302 356 340 356Q397 356 437.0 328.0Q477 300 497.5 252.0Q518 204 518 145Q518 97 495.5 64.5Q473 32 435.0 16.0Q397 0 350 0Q301 0 264.0 15.0Q227 30 201.5 52.5Q176 75 158 97L177 100Q141 81 129.0 56.0Q117 31 117 -19V-329Q112 -331 101.0 -333.5Q90 -336 77 -336Q60 -336 51.0 -327.5Q42 -319 42 -301V-19Q42 37 53.0 71.5Q64 106 85.5 128.5Q107 151 137 168ZM353 78Q392 78 418.5 98.0Q445 118 445 155Q445 187 434.0 215.0Q423 243 400.5 260.5Q378 278 341 278Q298 278 266.5 241.0Q235 204 213 149Q236 116 272.0 97.0Q308 78 353 78Z" fill="#ffffff" stroke="#ffffff" stroke-width="48" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M9.2 8.4 C 9.6 10.3, 10.3 11.0, 12.2 11.4 C 10.3 11.8, 9.6 12.5, 9.2 14.4 C 8.8 12.5, 8.1 11.8, 6.2 11.4 C 8.1 11.0, 8.8 10.3, 9.2 8.4 Z" fill="#f2cf7a"/></svg>';
 var DOM = {1:"N",2:"N",3:"A",4:"A",5:"A",6:"S",7:"S"};
 var DOMNAME = {N:"أعداد وعمليات", A:"جبر", S:"إحصاء وبيانات"};
 var BLUEPRINT = {N:3, A:4, S:3};
@@ -411,7 +411,10 @@ function gradeQuestions(id){ return QUESTIONS.filter(function(q){ return (q.g||"
 function gradeCount(id){ return gradeQuestions(id).length; }
 function countIn(subjectId){ var g=gradeId()||"g6"; return QUESTIONS.filter(function(q){ return q.s===subjectId && (q.g||"g6")===g; }).length; }
 function countInUnit(unitId){ return QUESTIONS.filter(function(q){ return q.u===unitId; }).length; }
-function lessonsOf(subjectId){ return (DATA.lessons && DATA.lessons[subjectId]) || []; }
+function lessonsOf(subjectId){
+  if((gradeId()||"g6")!=="g6") return [];
+  return (DATA.lessons && DATA.lessons[subjectId]) || [];
+}
 function lessonById(subjectId, lid){ var a=lessonsOf(subjectId); for(var i=0;i<a.length;i++){ if(a[i].id===lid) return a[i]; } return null; }
 function countInLesson(lid){ return QUESTIONS.filter(function(q){ return q.l===lid; }).length; }
 function subjectName(id){ for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i].name; return ""; }

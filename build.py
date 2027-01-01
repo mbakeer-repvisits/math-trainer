@@ -107,6 +107,22 @@ for q in questions:
     if q["g"] not in GIDS:
         errors.append("question %s: unknown grade %r" % (q.get("id"), q["g"]))
 
+# extra grade banks: src/g<grade>-<subject>.json
+import glob as _glob
+for path in sorted(_glob.glob(os.path.join(SRC, "g[0-9]-*.json"))):
+    base = os.path.basename(path)[:-5]
+    gid, sid = base.split("-", 1)
+    qs = load(path)
+    for i, q in enumerate(qs):
+        tag = "%s q%d" % (base, i + 1)
+        check(q, tag)
+        q["g"] = gid
+        q["s"] = sid
+        q["u"] = None
+        q.setdefault("l", None)
+        q["id"] = "%s-%d" % (base, i + 1)
+    questions.extend(qs)
+
 if errors:
     print("VALIDATION FAILED:")
     for e in errors:
