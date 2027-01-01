@@ -353,5 +353,395 @@
   "a": 0,
   "e": "After «has» we use the past participle: finished.",
   "l": "en4"
+ },
+ {
+  "t": "mc",
+  "l": "en1",
+  "q": "Ras Mohamed is a national park in ______.",
+  "o": [
+   "Alexandria",
+   "South Sinai",
+   "Cairo",
+   "Aswan"
+  ],
+  "a": 1,
+  "e": "Ras Mohamed National Park is in South Sinai on the Red Sea coast, famous for its coral reefs."
+ },
+ {
+  "t": "mc",
+  "l": "en1",
+  "q": "The opposite of «hot» is ______.",
+  "o": [
+   "cold",
+   "warm",
+   "big",
+   "dry"
+  ],
+  "a": 0,
+  "e": "«Hot» means very warm; its opposite is «cold»."
+ },
+ {
+  "t": "mc",
+  "l": "en1",
+  "q": "A place with a lot of sand and very little rain is a ______.",
+  "o": [
+   "forest",
+   "desert",
+   "river",
+   "lake"
+  ],
+  "a": 1,
+  "e": "A desert is a dry place with little rain — like the Western Desert in Egypt."
+ },
+ {
+  "t": "mc",
+  "l": "en1",
+  "q": "Choose the correct word: The ______ is a very tall plant; some are palm trees.",
+  "o": [
+   "tree",
+   "fish",
+   "bird",
+   "stone"
+  ],
+  "a": 0,
+  "e": "A tree is a tall plant. Palm trees grow in Egypt and give dates."
+ },
+ {
+  "t": "mc",
+  "l": "en1",
+  "q": "What do we call animals that live in the sea?",
+  "o": [
+   "Marine animals",
+   "Farm animals",
+   "Wild birds",
+   "Insects"
+  ],
+  "a": 0,
+  "e": "Animals that live in the sea are marine animals, like fish, dolphins and turtles."
+ },
+ {
+  "t": "mc",
+  "l": "en1",
+  "q": "The Red Sea is famous for its beautiful ______.",
+  "o": [
+   "snow",
+   "coral reefs",
+   "forests",
+   "deserts"
+  ],
+  "a": 1,
+  "e": "The Red Sea is famous for coral reefs and colourful fish, which attract divers from all over the world."
+ },
+ {
+  "t": "mc",
+  "l": "en2",
+  "q": "A «community builder» is a person who ______.",
+  "o": [
+   "builds houses only",
+   "helps other people in his town",
+   "works in a bank",
+   "drives a bus"
+  ],
+  "a": 1,
+  "e": "A community builder helps the people around him and makes his town a better place — like a doctor, a teacher or a volunteer."
+ },
+ {
+  "t": "mc",
+  "l": "en2",
+  "q": "We should ______ water and electricity.",
+  "o": [
+   "waste",
+   "save",
+   "throw",
+   "forget"
+  ],
+  "a": 1,
+  "e": "«Save» means not to waste. We save water and electricity to protect our resources."
+ },
+ {
+  "t": "mc",
+  "l": "en2",
+  "q": "Which of these is a natural resource?",
+  "o": [
+   "A mobile phone",
+   "Water",
+   "A car",
+   "A book"
+  ],
+  "a": 1,
+  "e": "Water, air, sunlight and soil are natural resources. Phones, cars and books are made by people."
+ },
+ {
+  "t": "mc",
+  "l": "en2",
+  "q": "We use the sun's energy to make ______ power.",
+  "o": [
+   "solar",
+   "nuclear",
+   "water",
+   "wind"
+  ],
+  "a": 0,
+  "e": "Solar power comes from the sun (solar = relating to the sun)."
+ },
+ {
+  "t": "mc",
+  "l": "en2",
+  "q": "A person who collects rubbish and keeps the street clean is doing ______ work.",
+  "o": [
+   "community",
+   "homework",
+   "office",
+   "shop"
+  ],
+  "a": 0,
+  "e": "Keeping the street clean is community work — work that helps everyone in the neighbourhood."
+ },
+ {
+  "t": "mc",
+  "l": "en2",
+  "q": "Which one is a renewable resource?",
+  "o": [
+   "Oil",
+   "Wind",
+   "Coal",
+   "Petrol"
+  ],
+  "a": 1,
+  "e": "Wind is renewable: it comes again and again. Oil, coal and petrol are not renewable."
+ },
+ {
+  "t": "mc",
+  "l": "en3",
+  "q": "«Made in Egypt» means the product was ______.",
+  "o": [
+   "sold in Egypt",
+   "manufactured in Egypt",
+   "bought from Egypt",
+   "designed abroad"
+  ],
+  "a": 1,
+  "e": "«Made in Egypt» tells us the product was manufactured (made) in Egypt."
+ },
+ {
+  "t": "mc",
+  "l": "en3",
+  "q": "Egyptian cotton is famous all over the world for its ______.",
+  "o": [
+   "low price",
+   "high quality",
+   "dark colour",
+   "heavy weight"
+  ],
+  "a": 1,
+  "e": "Egyptian cotton is famous for its high quality and long fibres."
+ },
+ {
+  "t": "mc",
+  "l": "en3",
+  "q": "A «water saver» is a person who ______.",
+  "o": [
+   "wastes water",
+   "uses water carefully",
+   "sells water",
+   "drinks a lot of water"
+  ],
+  "a": 1,
+  "e": "A water saver uses water carefully and does not waste it."
+ },
+ {
+  "t": "mc",
+  "l": "en3",
+  "q": "We can save water by ______.",
+  "o": [
+   "leaving the tap open",
+   "taking shorter showers",
+   "washing the car every day",
+   "filling the bath every day"
+  ],
+  "a": 1,
+  "e": "Taking shorter showers and closing the tap while brushing your teeth are good ways to save water."
+ },
+ {
+  "t": "mc",
+  "l": "en3",
+  "q": "Which product is an Egyptian handcraft?",
+  "o": [
+   "Kilim and pottery",
+   "Computers",
+   "Airplanes",
+   "Televisions"
+  ],
+  "a": 0,
+  "e": "Kilim, pottery, glass and copper work are traditional Egyptian handcrafts made by skilled workers."
+ },
+ {
+  "t": "mc",
+  "l": "en3",
+  "q": "Drip irrigation helps farmers to ______ water.",
+  "o": [
+   "waste",
+   "save",
+   "drink",
+   "sell"
+  ],
+  "a": 1,
+  "e": "Drip irrigation sends water straight to the plant's roots, so it saves a lot of water."
+ },
+ {
+  "t": "mc",
+  "l": "en4",
+  "q": "She ______ to school every day.",
+  "o": [
+   "go",
+   "goes",
+   "going",
+   "gone"
+  ],
+  "a": 1,
+  "e": "With he/she/it in the present simple we add «s» to the verb: she goes."
+ },
+ {
+  "t": "mc",
+  "l": "en4",
+  "q": "They ______ football yesterday.",
+  "o": [
+   "play",
+   "plays",
+   "played",
+   "playing"
+  ],
+  "a": 2,
+  "e": "«Yesterday» means past, so we use the past simple: played."
+ },
+ {
+  "t": "mc",
+  "l": "en4",
+  "q": "I have lived in Cairo ______ 2019.",
+  "o": [
+   "for",
+   "since",
+   "from",
+   "at"
+  ],
+  "a": 1,
+  "e": "We use «since» with a point in time (2019) and «for» with a period (for five years)."
+ },
+ {
+  "t": "mc",
+  "l": "en4",
+  "q": "There ______ many books on the shelf.",
+  "o": [
+   "is",
+   "are",
+   "was",
+   "has"
+  ],
+  "a": 1,
+  "e": "«Books» is plural, so we use «are»: there are many books."
+ },
+ {
+  "t": "mc",
+  "l": "en4",
+  "q": "We ______ TV when the phone rang.",
+  "o": [
+   "watch",
+   "watched",
+   "were watching",
+   "have watched"
+  ],
+  "a": 2,
+  "e": "An action in progress in the past interrupted by another action uses the past continuous: were watching."
+ },
+ {
+  "t": "mc",
+  "l": "en5",
+  "q": "The plural of «box» is ______.",
+  "o": [
+   "boxs",
+   "boxes",
+   "boxies",
+   "box"
+  ],
+  "a": 1,
+  "e": "Words ending in s, x, ch or sh take «es»: box → boxes."
+ },
+ {
+  "t": "mc",
+  "l": "en5",
+  "q": "The plural of «leaf» is ______.",
+  "o": [
+   "leafs",
+   "leaves",
+   "leafes",
+   "leave"
+  ],
+  "a": 1,
+  "e": "Some words ending in «f» change to «ves»: leaf → leaves, knife → knives."
+ },
+ {
+  "t": "mc",
+  "l": "en5",
+  "q": "The opposite of «ancient» is ______.",
+  "o": [
+   "old",
+   "modern",
+   "huge",
+   "quiet"
+  ],
+  "a": 1,
+  "e": "«Ancient» means very old; its opposite is «modern»."
+ },
+ {
+  "t": "mc",
+  "l": "en4",
+  "q": "He ______ playing football when it started to rain.",
+  "o": [
+   "is",
+   "was",
+   "were",
+   "are"
+  ],
+  "a": 1,
+  "e": "«He» takes «was» in the past continuous: he was playing."
+ },
+ {
+  "t": "mc",
+  "l": "en4",
+  "q": "We go to school ______ Sunday.",
+  "o": [
+   "in",
+   "on",
+   "at",
+   "of"
+  ],
+  "a": 1,
+  "e": "We use «on» with days: on Sunday. We use «in» with months/years and «at» with times."
+ },
+ {
+  "t": "mc",
+  "l": "en5",
+  "q": "The plural of «child» is ______.",
+  "o": [
+   "childs",
+   "children",
+   "childes",
+   "childrens"
+  ],
+  "a": 1,
+  "e": "«Child» has an irregular plural: children."
+ },
+ {
+  "t": "mc",
+  "l": "en1",
+  "q": "Which sentence is correct?",
+  "o": [
+   "She don't like fish.",
+   "She doesn't likes fish.",
+   "She doesn't like fish.",
+   "She not like fish."
+  ],
+  "a": 2,
+  "e": "With he/she/it in the negative present we use doesn't + base verb: she doesn't like."
  }
 ]

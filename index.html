@@ -270,7 +270,7 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="app"></div>
-<script src="questions.js?v=1798835930"></script>
+<script src="questions.js?v=1798836013"></script>
 <script>
 (function(){
 "use strict";
@@ -620,6 +620,7 @@ function topbar(back){
 }
 function home(){
   var b=best(), hist=getJSON("mt_history",[]);
+  var OTHERCOUNT = Math.min.apply(null, SUBJECTS.filter(function(s){ return s.id!=="math"; }).map(function(s){ return countIn(s.id); }));
   var done=0, totalBest=0;
   SUBJECTS.forEach(function(s){
     if(b[s.id]){ done++; totalBest += b[s.id].score; }
@@ -645,7 +646,7 @@ function home(){
         return '<button class="segbtn'+(examCount()===c?" on":"")+'" data-cnt="'+c+'">'+ar(c)+'</button>';
       }).join("")+'</div>'+
     '</div>'+
-    '<div class="secttitle">اختر المادة <small>'+ar(QUESTIONS.filter(function(q){return q.s==="math";}).length)+' سؤال رياضيات • '+ar(30)+' لكل مادة</small></div>'+
+    '<div class="secttitle">اختر المادة <small>'+ar(QUESTIONS.filter(function(q){return q.s==="math";}).length)+' سؤال رياضيات • '+ar(OTHERCOUNT)+' لكل مادة</small></div>'+
     '<div class="subjects">'+
       SUBJECTS.map(function(s){
         var sc=b[s.id];
