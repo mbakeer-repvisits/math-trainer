@@ -102,5 +102,12 @@ with open(os.path.join(BASE, "questions.js"), "w", encoding="utf-8") as f:
 per = {}
 for q in questions:
     per[q["s"]] = per.get(q["s"], 0) + 1
+# cache-bust the question bank on every build
+import time as _t
+hp = os.path.join(BASE, "index.html")
+hs = open(hp, encoding="utf-8").read()
+hs = re.sub(r"questions\.js\?v=\d+", "questions.js?v=%d" % int(_t.time()), hs)
+open(hp, "w", encoding="utf-8").write(hs)
+
 print("questions per subject:", per, "total:", len(questions))
 print("wrote questions.js")
