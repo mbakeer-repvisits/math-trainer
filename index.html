@@ -370,7 +370,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798841424"></script>
+<script src="questions.js?v=1798841574"></script>
 <script>
 (function(){
 "use strict";
@@ -1406,7 +1406,13 @@ function renderResult(){
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); renderResult(); };
 }
 
+function reviewQ(q){
+  var line = (q.fmt==="tf" && q.tfStmt) ? q.tfStmt : String(q.q||"");
+  if(q.fmt!=="tf" && q.t==="mc" && (/[=:\u2026]\s*$/.test(line) || /=\s*[؟?]\s*$/.test(line)) && q.o && typeof q.a==="number") line = line + " " + q.o[q.a];
+  return line;
+}
 function review(){
+  Array.prototype.forEach.call(document.querySelectorAll(".confetti"), function(e){ e.remove(); });
   var items = S.qs.map(function(q,i){
     var a=S.ans[i];
     var ok=a&&a.correct;
@@ -1415,7 +1421,7 @@ function review(){
     var your = a ? (q.t==="mc" ? mathify(q.o[a.value]) : (q.t==="tf" ? (a.value?"صح":"غلط") : '<span class="num">'+esc(a.raw)+'</span>')) : "مش جاوبت";
     return '<div class="revitem">'+
       tag+
-      '<div class="rq">'+ar(i+1)+'. '+mathify((q.fmt==="tf"&&q.tfStmt)?q.tfStmt:q.q)+'</div>'+
+      '<div class="rq">'+ar(i+1)+'. '+mathify(reviewQ(q))+'</div>'+
       (ok?'':'<div class="ansline">إجابتك: <b>'+your+'</b></div>')+
       '<div class="ansline">الإجابة الصح: <b>'+correctText(q)+'</b></div>'+
       '<div class="how"><b>طريقة الحل</b>'+mathify(q.e)+'</div>'+
