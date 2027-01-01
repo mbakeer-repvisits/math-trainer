@@ -23,7 +23,7 @@ def conv(obj):
 def convq(q):
     out = {}
     for k, v in q.items():
-        out[k] = v if k in ("id", "l", "s", "u", "t") else conv(v)
+        out[k] = v if k in ("id", "l", "s", "u", "t", "f") else conv(v)
     return out
 
 def load(path):

@@ -741,6 +741,23 @@ window.DATA = {
   },
   {
    "t": "mc",
+   "f": "<svg viewBox='0 0 330 86' width='330' height='86' role='img'><line x1='12' y1='40' x2='318' y2='40' stroke='#8fa4c8' stroke-width='2'/><line x1='15' y1='33' x2='15' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='15' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>−٥</text><line x1='43' y1='33' x2='43' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='43' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>−٤</text><line x1='72' y1='33' x2='72' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='72' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>−٣</text><line x1='100' y1='33' x2='100' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='100' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>−٢</text><line x1='129' y1='33' x2='129' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='129' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>−١</text><line x1='157' y1='33' x2='157' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='157' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>٠</text><line x1='186' y1='33' x2='186' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='186' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>١</text><line x1='214' y1='33' x2='214' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='214' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>٢</text><line x1='243' y1='33' x2='243' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='243' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>٣</text><line x1='271' y1='33' x2='271' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='271' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>٤</text><line x1='300' y1='33' x2='300' y2='47' stroke='#8fa4c8' stroke-width='2'/><text x='300' y='68' text-anchor='middle' font-size='13' fill='#4a5878'>٥</text></svg>",
+   "q": "على خط الأعداد الموضح، أي عدد يقع بين −٣ و−١؟",
+   "o": [
+    "−٢",
+    "−٤",
+    "٠",
+    "٢"
+   ],
+   "a": 0,
+   "e": "الأعداد على خط الأعداد مرتبة: −٣ ثم −٢ ثم −١. فالعدد الواقع بين −٣ و−١ هو −٢.",
+   "s": "math",
+   "u": 2,
+   "l": "m2",
+   "id": "math-2-15"
+  },
+  {
+   "t": "mc",
    "q": "إذا كان س = ٤، فما قيمة ٣س + ٢؟",
    "o": [
     "١٤",
@@ -1156,6 +1173,23 @@ window.DATA = {
   },
   {
    "t": "mc",
+   "f": "<svg viewBox='0 0 330 150' width='330' height='150' role='img'><line x1='25' y1='120' x2='305' y2='120' stroke='#8fa4c8' stroke-width='3'/><line x1='165' y1='60' x2='165' y2='120' stroke='#8fa4c8' stroke-width='3'/><line x1='45' y1='60' x2='285' y2='60' stroke='#3358b8' stroke-width='4'/><circle cx='165' cy='60' r='7' fill='#3358b8'/><rect x='60' y='30' width='60' height='28' rx='7' fill='#e8f0ff' stroke='#3b6cf6' stroke-width='2'/><text x='90' y='50' text-anchor='middle' font-size='15' fill='#1d2a44'>س + ٣</text><rect x='210' y='30' width='60' height='28' rx='7' fill='#e8f8f2' stroke='#159b62' stroke-width='2'/><text x='240' y='50' text-anchor='middle' font-size='15' fill='#1d2a44'>٧</text><text x='165' y='142' text-anchor='middle' font-size='12' fill='#4a5878'>الميزان متوازن</text></svg>",
+   "q": "الميزان في الرسم متوازن. ما قيمة س؟",
+   "o": [
+    "٤",
+    "٣",
+    "٧",
+    "١٠"
+   ],
+   "a": 0,
+   "e": "الميزان المتوازن معناه الطرفان متساويان: س + ٣ = ٧. نطرح ٣ من الطرفين: س = ٧ − ٣ = ٤.",
+   "s": "math",
+   "u": 4,
+   "l": "m4",
+   "id": "math-4-14"
+  },
+  {
+   "t": "mc",
    "q": "عدد التذاكر المطلوبة يعتمد على عدد الألعاب التي يلعبها الطفل. ما المتغير المستقل؟",
    "o": [
     "عدد الألعاب",
@@ -1482,6 +1516,23 @@ window.DATA = {
    "u": 6,
    "l": "m6",
    "id": "math-6-11"
+  },
+  {
+   "t": "mc",
+   "f": "<svg viewBox='0 0 330 170' width='330' height='170' role='img'><line x1='10' y1='140' x2='320' y2='140' stroke='#8fa4c8' stroke-width='2'/><rect x='40' y='35' width='45' height='105' fill='#3b6cf6' rx='6'/><text x='62' y='158' text-anchor='middle' font-size='12' fill='#4a5878'>رياضيات</text><text x='62' y='26' text-anchor='middle' font-size='12' fill='#3358b8'>٩٠</text><rect x='120' y='70' width='45' height='70' fill='#1287a8' rx='6'/><text x='142' y='158' text-anchor='middle' font-size='12' fill='#4a5878'>علوم</text><text x='142' y='61' text-anchor='middle' font-size='12' fill='#3358b8'>٦٠</text><rect x='200' y='70' width='45' height='70' fill='#159b62' rx='6'/><text x='222' y='158' text-anchor='middle' font-size='12' fill='#4a5878'>عربي</text><text x='222' y='61' text-anchor='middle' font-size='12' fill='#3358b8'>٦٠</text><rect x='275' y='88' width='45' height='52' fill='#c83d68' rx='6'/><text x='297' y='158' text-anchor='middle' font-size='12' fill='#4a5878'>إنجليزي</text><text x='297' y='79' text-anchor='middle' font-size='12' fill='#3358b8'>٤٠</text></svg>",
+   "q": "من الرسم البياني، أي مادة عدد أسئلتها أكبر؟",
+   "o": [
+    "الرياضيات",
+    "العلوم",
+    "العربي",
+    "الإنجليزي"
+   ],
+   "a": 0,
+   "e": "أطول عمود في الرسم هو الرياضيات (٩٠ سؤال)، وباقي المواد ٦٠ أو ٤٠. العمود الأطول = أكبر عدد.",
+   "s": "math",
+   "u": 6,
+   "l": "m6",
+   "id": "math-6-12"
   },
   {
    "t": "mc",
@@ -3479,6 +3530,57 @@ window.DATA = {
    "s": "science",
    "u": null,
    "id": "science-60"
+  },
+  {
+   "t": "mc",
+   "l": "sc7",
+   "f": "<svg viewBox='0 0 340 120' width='340' height='120' role='img'><rect x='268' y='30' width='66' height='40' rx='9' fill='#159b62'/><text x='301' y='55' text-anchor='middle' font-size='13' fill='#fff'>نبات</text><rect x='184' y='30' width='66' height='40' rx='9' fill='#3b6cf6'/><text x='217' y='55' text-anchor='middle' font-size='13' fill='#fff'>جراد</text><rect x='100' y='30' width='66' height='40' rx='9' fill='#c97b12'/><text x='133' y='55' text-anchor='middle' font-size='13' fill='#fff'>ضفدع</text><rect x='16' y='30' width='66' height='40' rx='9' fill='#c83d68'/><text x='49' y='55' text-anchor='middle' font-size='13' fill='#fff'>ثعبان</text><path d='M 262 50 L 254 50' stroke='#8fa4c8' stroke-width='3' marker-end='url(#ar)'/><path d='M 178 50 L 170 50' stroke='#8fa4c8' stroke-width='3' marker-end='url(#ar)'/><path d='M 94 50 L 86 50' stroke='#8fa4c8' stroke-width='3' marker-end='url(#ar)'/><defs><marker id='ar' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#8fa4c8'/></marker></defs><text x='170' y='98' text-anchor='middle' font-size='12' fill='#4a5878'>اتجاه انتقال الطاقة</text></svg>",
+   "q": "في السلسلة الغذائية الموضحة، ما المستهلك الثاني؟",
+   "o": [
+    "الضفدع",
+    "الجراد",
+    "النبات",
+    "الثعبان"
+   ],
+   "a": 0,
+   "e": "السلسلة: نبات (منتج) ← جراد (مستهلك أول) ← ضفدع (مستهلك ثاني) ← ثعبان (مستهلك ثالث). فالمستهلك الثاني هو الضفدع.",
+   "s": "science",
+   "u": null,
+   "id": "science-61"
+  },
+  {
+   "t": "mc",
+   "l": "sc6",
+   "f": "<svg viewBox='0 0 340 210' width='340' height='210' role='img'><rect x='115' y='160' width='100' height='30' rx='6' fill='#f3e3c8'/><text x='165' y='181' text-anchor='middle' font-size='12' fill='#8a7440'>التربة</text><line x1='165' y1='160' x2='165' y2='70' stroke='#159b62' stroke-width='7'/><line x1='165' y1='160' x2='125' y2='186' stroke='#159b62' stroke-width='3'/><line x1='165' y1='160' x2='205' y2='186' stroke='#159b62' stroke-width='3'/><ellipse cx='165' cy='58' rx='62' ry='28' fill='#e8f8f2' stroke='#159b62' stroke-width='2'/><text x='165' y='63' text-anchor='middle' font-size='13' fill='#0f7a4d'>الأوراق</text><line x1='140' y1='150' x2='140' y2='90' stroke='#3b6cf6' stroke-width='3' stroke-dasharray='6 4'/><path d='M140 82 l-6 12 l12 0 z' fill='#3b6cf6'/><text x='228' y='120' text-anchor='middle' font-size='12' fill='#3358b8'>الماء</text><text x='165' y='205' text-anchor='middle' font-size='12' fill='#4a5878'>الجذور تمتص الماء</text></svg>",
+   "q": "حسب الرسم، ما المسار الصحيح لانتقال الماء في النبات؟",
+   "o": [
+    "الجذور ← الساق ← الأوراق",
+    "الأوراق ← الساق ← الجذور",
+    "الساق ← الجذور ← الأوراق",
+    "الأوراق ← الجذور ← الساق"
+   ],
+   "a": 0,
+   "e": "الجذور تمتص الماء من التربة، ويصعد في الساق إلى الأوراق، والنتح من الأوراق يساعد على سحبه لأعلى.",
+   "s": "science",
+   "u": null,
+   "id": "science-62"
+  },
+  {
+   "t": "mc",
+   "l": "sc4",
+   "f": "<svg viewBox='0 0 340 170' width='340' height='170' role='img'><path d='M170 122 C 125 90, 125 42, 170 47 C 215 42, 215 90, 170 122 Z' fill='#fdeef0' stroke='#c83d68' stroke-width='3'/><text x='170' y='86' text-anchor='middle' font-size='12' fill='#a8314d'>القلب</text><path d='M118 60 L 46 60' stroke='#e8465a' stroke-width='3' marker-end='url(#a2)'/><text x='82' y='40' text-anchor='middle' font-size='12' fill='#c93644'>شرايين → الجسم</text><path d='M222 100 L 294 100' stroke='#3b6cf6' stroke-width='3' marker-end='url(#a3)'/><text x='258' y='130' text-anchor='middle' font-size='12' fill='#3358b8'>أوردة ← من الجسم</text><defs><marker id='a2' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#e8465a'/></marker><marker id='a3' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#3b6cf6'/></marker></defs></svg>",
+   "q": "حسب الرسم، الأوعية التي تحمل الدم من القلب إلى الجسم هي:",
+   "o": [
+    "الشرايين",
+    "الأوردة",
+    "الشعيرات الدموية",
+    "الأوعية اللمفية"
+   ],
+   "a": 0,
+   "e": "السهم الخارج من القلب نحو الجسم يمثل الشرايين، والسهم الراجع إلى القلب يمثل الأوردة.",
+   "s": "science",
+   "u": null,
+   "id": "science-63"
   },
   {
    "t": "mc",
