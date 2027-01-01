@@ -276,6 +276,13 @@ button{font-family:inherit}
 .gradecard.stagecard .gnum{font-size:22px}
 .gradecard.stagecard .gnum svg{display:block}
 .subcard.off{opacity:.55}
+.tfstmt{background:#f2f6ff;border:1.5px solid #e2ebff;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:700;color:#1d2a44;margin-bottom:10px;text-align:right}
+.tfstmt b{color:#3b6cf6;font-size:17px}
+.whywrap textarea{width:100%;box-sizing:border-box;border:1.5px solid #e2ebff;border-radius:14px;padding:12px;font-family:inherit;font-size:14px;resize:vertical;text-align:right}
+.whybox{background:#f7faff;border:1.5px solid #e2ebff;border-radius:16px;padding:14px;text-align:right}
+.whyans{font-size:14.5px;color:#1d2a44;font-weight:700;line-height:1.9;margin:2px 0 10px}
+.selfrow{display:flex;gap:10px}
+.selfrow .opt{flex:1}
 .lesson.big{padding:18px 14px}
 .lesson.big .ltxt b{font-size:16.5px}
 .subjects{display:grid; grid-template-columns:1fr 1fr; gap:12px}
@@ -324,7 +331,7 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798839929"></script>
+<script src="questions.js?v=1798840033"></script>
 <script>
 (function(){
 "use strict";
@@ -523,6 +530,11 @@ function unseenFirst(list){
 }
 
 /* ---------- question prep ---------- */
+function fakeWrong(v){
+  var n = parseFloat(String(v).replace(/[^0-9.\-]/g,""));
+  if(!isNaN(n)) return String(n + 2);
+  return "قيمة مختلفة";
+}
 function prep(q){
   var c = {id:q.id,u:q.u,t:q.t,q:q.q,e:q.e,ph:q.ph||"اكتب الإجابة"};
   if(q.t==="mc"){
@@ -532,6 +544,15 @@ function prep(q){
     c.a = sh.indexOf(q.a);
   } else if(q.t==="tf"){ c.a = q.a; }
   else { c.a = String(q.a); }
+
+  c.ansText = c.t==="mc" ? c.o[c.a] : (c.t==="tf" ? (c.a?"صح":"غلط") : String(c.a));
+  var pool = c.t==="mc" ? ["mc","tf","why"] : (c.t==="tf" ? ["tf","why"] : ["type","tf","why"]);
+  c.fmt = pool[Math.floor(Math.random()*pool.length)];
+  if(c.fmt==="tf"){
+    var wrong = c.t==="mc" ? c.o[(c.a+1)%c.o.length] : (c.t==="tf" ? (c.a?"غلط":"صح") : fakeWrong(c.a));
+    c.tfTrue = Math.random() < 0.5;
+    c.cand = c.tfTrue ? c.ansText : wrong;
+  }
   return c;
 }
 function takeSpread(list,n){
@@ -856,7 +877,7 @@ function home(){
           '</div>'+
           '<h3>'+esc(s.name)+'</h3>'+
           '<p>'+esc(s.tagline)+'</p>'+
-          (has? '<button class="sbtn" data-go="'+s.id+'">الدروس 📚</button>' : '<button class="sbtn" disabled style="opacity:.6">قريبًا</button>')+
+          (has? '<button class="sbtn" data-go="'+s.id+'">امتحان ✏️</button>' : '<button class="sbtn" disabled style="opacity:.6">قريبًا</button>')+
         '</div>';
       }).join("")+
     '</div>'+
@@ -990,20 +1011,35 @@ function start(subjectId, unitId, lessonId){
 
 function renderQuiz(){
   var q=S.qs[S.i], a=S.ans[S.i];
+  var fmt = q.fmt || q.t;
   var pct = Math.round(((S.i+1)/S.qs.length)*100);
-  var badge = q.t==="mc" ? "اختر الإجابة الصحيحة" : (q.t==="tf" ? "صح أم غلط؟" : "اكتب الإجابة");
+  var badge = fmt==="mc" ? "اختر الإجابة الصحيحة" : (fmt==="tf" ? "صح أم غلط؟" : (fmt==="why" ? "علل — اشرح السبب" : "اكتب الإجابة"));
   var body="";
 
-  if(q.t==="mc"){
+  if(fmt==="mc"){
     body = '<div class="answers">'+q.o.map(function(o,i){
       var cls="opt"+(a&&a.value===i?" sel":"");
       return '<button class="'+cls+'" data-opt="'+i+'"><span class="key">'+LETTERS[i]+'</span><span>'+mathify(o)+'</span></button>';
     }).join("")+'</div>';
-  } else if(q.t==="tf"){
-    body = '<div class="tf">'+
+  } else if(fmt==="tf"){
+    body = '<div class="tfstmt">الإجابة: <b>'+mathify(q.cand)+'</b> — صح ولا غلط؟</div>'+
+    '<div class="tf">'+
       '<button class="opt'+(a&&a.value===true?" sel":"")+'" data-tf="1">صح</button>'+
       '<button class="opt'+(a&&a.value===false?" sel":"")+'" data-tf="0">غلط ✗</button>'+
     '</div>';
+  } else if(fmt==="why"){
+    if(!a){
+      body = '<div class="whywrap"><textarea id="whyIn" rows="3" placeholder="اكتب السبب بأسلوبك…"></textarea>'+
+        '<button class="btn ghost" id="whyShow" style="margin-top:10px">شوف الإجابة النموذجية</button></div>';
+    } else {
+      body = '<div class="whybox"><span class="lbl">الإجابة النموذجية</span><div class="whyans">'+mathify(q.ansText)+'</div>'+
+        '<span class="lbl">السبب</span><div class="whyans">'+mathify(q.e)+'</div>'+
+        '<div class="secttitle" style="margin:12px 0 6px">قيّم نفسك</div>'+
+        '<div class="selfrow">'+
+          '<button class="opt'+(a.value==="ok"?" sel":"")+'" data-self="1">جاوبت صح ✓</button>'+
+          '<button class="opt'+(a.value==="no"?" sel":"")+'" data-self="0">جاوبت غلط ✗</button>'+
+        '</div></div>';
+    }
   } else {
     body = '<div class="typewrap">'+
       '<input id="tin" type="text" inputmode="numeric" autocomplete="off" placeholder="'+esc(q.ph)+'" value="'+(a?esc(a.raw||""):"")+'">'+
@@ -1020,7 +1056,7 @@ function renderQuiz(){
   }
 
   var nextLabel = S.i===S.qs.length-1 ? "خلّص الامتحان 🏁" : "التالي ›";
-  var canNext = !!a;
+  var canNext = !!a && (fmt!=="why" || a.correct!==undefined);
 
   app.innerHTML = topbar("home")+
   '<div class="screen quiz">'+
@@ -1044,7 +1080,7 @@ function renderQuiz(){
   document.getElementById("backBtn").onclick=confirmExit;
   document.getElementById("soundBtn").onclick = function(){ ls("mt_sound", soundOn()?"0":"1"); renderQuiz(); };
 
-  if(q.t==="mc"){
+  if(fmt==="mc"){
     Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function(el){
       el.onclick=function(){
         var i=+el.getAttribute("data-opt");
@@ -1053,12 +1089,24 @@ function renderQuiz(){
         renderQuiz();
       };
     });
-  } else if(q.t==="tf"){
+  } else if(fmt==="tf"){
     Array.prototype.forEach.call(document.querySelectorAll("[data-tf]"), function(el){
       el.onclick=function(){
         var v=el.getAttribute("data-tf")==="1";
-        S.ans[S.i]={value:v, correct:v===q.a, raw:v?"صح":"غلط"};
-        if(S.practice){ (v===q.a?sfxOk:sfxNo)(); }
+        var ok = (v === !!q.tfTrue);
+        S.ans[S.i]={value:v, correct:ok, raw:v?"صح":"غلط"};
+        if(S.practice){ (ok?sfxOk:sfxNo)(); }
+        renderQuiz();
+      };
+    });
+  } else if(fmt==="why"){
+    var ws=document.getElementById("whyShow");
+    if(ws) ws.onclick=function(){ S.ans[S.i]={value:"seen", correct:undefined, raw:(document.getElementById("whyIn")||{}).value||""}; renderQuiz(); };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-self]"), function(el){
+      el.onclick=function(){
+        var ok = el.getAttribute("data-self")==="1";
+        S.ans[S.i]={value:ok?"ok":"no", correct:ok, raw:(a&&a.raw)||""};
+        if(S.practice){ (ok?sfxOk:sfxNo)(); }
         renderQuiz();
       };
     });
@@ -1090,6 +1138,9 @@ function renderQuiz(){
 }
 
 function correctText(q){
+  var fmt=q.fmt||q.t;
+  if(fmt==="tf") return mathify(q.ansText)+' — يعني الإجابة '+(q.tfTrue?'صح':'غلط');
+  if(fmt==="why") return mathify(q.ansText);
   if(q.t==="mc") return mathify(q.o[q.a]);
   if(q.t==="tf") return q.a?"صح":"غلط";
   return '<span class="num">'+esc(q.a)+'</span>';
