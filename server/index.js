@@ -67,6 +67,9 @@ async function initDb() {
       payload jsonb not null,
       updated_at timestamptz not null default now()
     );
+    alter table accounts add column if not exists terms_at timestamptz;
+    alter table accounts add column if not exists terms_version text;
+    alter table accounts add column if not exists device_label text;
     create table if not exists audit(
       id bigserial primary key,
       ts timestamptz not null default now(),
