@@ -281,7 +281,7 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="app"></div>
-<script src="questions.js?v=1798837172"></script>
+<script src="questions.js?v=1798837331"></script>
 <script>
 (function(){
 "use strict";
@@ -289,6 +289,13 @@ var DATA = window.DATA || {units:[],questions:[]};
 var UNITS = DATA.units, SUBJECTS = DATA.subjects, QUESTIONS = DATA.questions;
 var ARD = "٠١٢٣٤٥٦٧٨٩";
 function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+function numEq(a,b){
+  var x=toLatin(a), y=toLatin(b);
+  if(x===y) return true;
+  var nx=parseFloat(x), ny=parseFloat(y);
+  if(!isNaN(nx) && !isNaN(ny) && isFinite(nx) && isFinite(ny)) return nx===ny;
+  return false;
+}
 function toLatin(s){ return String(s).replace(/[٠-٩]/g, function(d){ return String(ARD.indexOf(d)); })
   .replace(/[−–—]/g,"-").replace(/٫/g,".").replace(/\s+/g,"").replace(/^\+/,""); }
 var UGLYPH = {1:"÷",2:"±",3:"س",4:"=",5:"↗",6:"▥",7:"★"};
@@ -889,7 +896,7 @@ function renderQuiz(){
     input.oninput=function(){
       var raw=input.value;
       if(!raw.trim()){ S.ans[S.i]=null; }
-      else S.ans[S.i]={value:raw, correct:toLatin(raw)===toLatin(q.a), raw:raw};
+      else S.ans[S.i]={value:raw, correct:numEq(raw,q.a), raw:raw};
       var btn=document.getElementById("next");
       if(btn) btn.disabled = !S.ans[S.i];
     };
