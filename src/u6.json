@@ -137,5 +137,18 @@
   ],
   "a": 0,
   "e": "أطول عمود في الرسم هو الرياضيات (٩٠ سؤال)، وباقي المواد ٦٠ أو ٤٠. العمود الأطول = أكبر عدد."
+ },
+ {
+  "t": "mc",
+  "f": "<svg viewBox='0 0 330 170' width='330' height='170' role='img'><rect x='45' y='20' width='240' height='120' rx='10' fill='#fff' stroke='#c9d6f0' stroke-width='2'/><rect x='45' y='20' width='240' height='32' rx='10' fill='#e8f0ff'/><text x='235' y='42' text-anchor='middle' font-size='13' fill='#3358b8'>عدد الأيام</text><text x='95' y='42' text-anchor='middle' font-size='13' fill='#3358b8'>الدرجة</text><line x1='165' y1='20' x2='165' y2='140' stroke='#c9d6f0' stroke-width='2'/><text x='235' y='72' text-anchor='middle' font-size='14' fill='#1d2a44'>٣</text><text x='95' y='72' text-anchor='middle' font-size='14' fill='#1d2a44'>٩</text><text x='235' y='100' text-anchor='middle' font-size='14' fill='#1d2a44'>٥</text><text x='95' y='100' text-anchor='middle' font-size='14' fill='#1d2a44'>١٠</text><text x='235' y='128' text-anchor='middle' font-size='14' fill='#1d2a44'>٢</text><text x='95' y='128' text-anchor='middle' font-size='14' fill='#1d2a44'>٨</text><text x='165' y='160' text-anchor='middle' font-size='12' fill='#4a5878'>درجات يوسف في ١٠ أيام</text></svg>",
+  "q": "من الجدول، ما الدرجة التي تكررت أكثر من غيرها (المنوال)؟",
+  "o": [
+   "١٠",
+   "٩",
+   "٨",
+   "٣"
+  ],
+  "a": 0,
+  "e": "عدد أيام الدرجة ١٠ هو ٥ أيام، وهو أكبر تكرار في الجدول، فالمنوال = ١٠."
  }
 ]

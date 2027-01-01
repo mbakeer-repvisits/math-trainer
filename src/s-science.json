@@ -820,5 +820,19 @@
   ],
   "a": 0,
   "e": "لما يذوب الملح تمامًا في الماء ويتوزع فيه بالتساوي، الناتج محلول متجانس: الماء مذيب والملح مذاب."
+ },
+ {
+  "t": "mc",
+  "l": "sc1",
+  "f": "<svg viewBox='0 0 330 200' width='330' height='200' role='img'><path d='M165 30 L 265 175 L 65 175 Z' fill='#fdeef0' stroke='#e8465a' stroke-width='3'/><text x='165' y='80' text-anchor='middle' font-size='13' fill='#a8314d'>مادة قابلة</text><text x='165' y='98' text-anchor='middle' font-size='13' fill='#a8314d'>للاحتراق</text><text x='235' y='160' text-anchor='middle' font-size='13' fill='#a8314d'>أكسجين</text><text x='95' y='160' text-anchor='middle' font-size='13' fill='#a8314d'>حرارة</text><text x='165' y='195' text-anchor='middle' font-size='12' fill='#4a5878'>مثلث الاحتراق</text></svg>",
+  "q": "حسب مثلث الاحتراق، أي مما يأتي ليس من شروط الاحتراق؟",
+  "o": [
+   "الماء",
+   "الأكسجين",
+   "الحرارة",
+   "مادة قابلة للاحتراق"
+  ],
+  "a": 0,
+  "e": "شروط الاحتراق الثلاثة هي: مادة قابلة للاحتراق + أكسجين + حرارة. الماء لا يساعد على الاحتراق بل يطفئه."
  }
 ]

@@ -999,6 +999,23 @@ window.DATA = {
   },
   {
    "t": "mc",
+   "f": "<svg viewBox='0 0 330 150' width='330' height='150' role='img'><rect x='55' y='40' width='70' height='70' rx='8' fill='#e8f0ff' stroke='#3b6cf6' stroke-width='2'/><text x='90' y='85' text-anchor='middle' font-size='22' fill='#2b52c4'>س</text><rect x='135' y='40' width='70' height='70' rx='8' fill='#e8f0ff' stroke='#3b6cf6' stroke-width='2'/><text x='170' y='85' text-anchor='middle' font-size='22' fill='#2b52c4'>س</text><circle cx='235' cy='75' r='14' fill='#e8f8f2' stroke='#159b62' stroke-width='2'/><circle cx='270' cy='75' r='14' fill='#e8f8f2' stroke='#159b62' stroke-width='2'/><circle cx='305' cy='75' r='14' fill='#e8f8f2' stroke='#159b62' stroke-width='2'/><text x='165' y='135' text-anchor='middle' font-size='12' fill='#4a5878'>مربعان مثل س + ٣ دوائر</text></svg>",
+   "q": "المربع يمثل س، والدائرة تمثل ١. ما المقدار الجبري الذي يمثله الرسم؟",
+   "o": [
+    "٢س + ٣",
+    "٣س + ٢",
+    "٢س + ٢",
+    "س + ٣"
+   ],
+   "a": 0,
+   "e": "عندنا مربعان (٢س) وثلاث دوائر (٣)، إذن المقدار هو ٢س + ٣.",
+   "s": "math",
+   "u": 3,
+   "l": "m3",
+   "id": "math-3-16"
+  },
+  {
+   "t": "mc",
    "q": "ما حل المعادلة س + ٧ = ١٢؟",
    "o": [
     "٥",
@@ -1567,6 +1584,23 @@ window.DATA = {
    "u": 6,
    "l": "m6",
    "id": "math-6-12"
+  },
+  {
+   "t": "mc",
+   "f": "<svg viewBox='0 0 330 170' width='330' height='170' role='img'><rect x='45' y='20' width='240' height='120' rx='10' fill='#fff' stroke='#c9d6f0' stroke-width='2'/><rect x='45' y='20' width='240' height='32' rx='10' fill='#e8f0ff'/><text x='235' y='42' text-anchor='middle' font-size='13' fill='#3358b8'>عدد الأيام</text><text x='95' y='42' text-anchor='middle' font-size='13' fill='#3358b8'>الدرجة</text><line x1='165' y1='20' x2='165' y2='140' stroke='#c9d6f0' stroke-width='2'/><text x='235' y='72' text-anchor='middle' font-size='14' fill='#1d2a44'>٣</text><text x='95' y='72' text-anchor='middle' font-size='14' fill='#1d2a44'>٩</text><text x='235' y='100' text-anchor='middle' font-size='14' fill='#1d2a44'>٥</text><text x='95' y='100' text-anchor='middle' font-size='14' fill='#1d2a44'>١٠</text><text x='235' y='128' text-anchor='middle' font-size='14' fill='#1d2a44'>٢</text><text x='95' y='128' text-anchor='middle' font-size='14' fill='#1d2a44'>٨</text><text x='165' y='160' text-anchor='middle' font-size='12' fill='#4a5878'>درجات يوسف في ١٠ أيام</text></svg>",
+   "q": "من الجدول، ما الدرجة التي تكررت أكثر من غيرها (المنوال)؟",
+   "o": [
+    "١٠",
+    "٩",
+    "٨",
+    "٣"
+   ],
+   "a": 0,
+   "e": "عدد أيام الدرجة ١٠ هو ٥ أيام، وهو أكبر تكرار في الجدول، فالمنوال = ١٠.",
+   "s": "math",
+   "u": 6,
+   "l": "m6",
+   "id": "math-6-13"
   },
   {
    "t": "mc",
@@ -3683,6 +3717,23 @@ window.DATA = {
    "s": "science",
    "u": null,
    "id": "science-66"
+  },
+  {
+   "t": "mc",
+   "l": "sc1",
+   "f": "<svg viewBox='0 0 330 200' width='330' height='200' role='img'><path d='M165 30 L 265 175 L 65 175 Z' fill='#fdeef0' stroke='#e8465a' stroke-width='3'/><text x='165' y='80' text-anchor='middle' font-size='13' fill='#a8314d'>مادة قابلة</text><text x='165' y='98' text-anchor='middle' font-size='13' fill='#a8314d'>للاحتراق</text><text x='235' y='160' text-anchor='middle' font-size='13' fill='#a8314d'>أكسجين</text><text x='95' y='160' text-anchor='middle' font-size='13' fill='#a8314d'>حرارة</text><text x='165' y='195' text-anchor='middle' font-size='12' fill='#4a5878'>مثلث الاحتراق</text></svg>",
+   "q": "حسب مثلث الاحتراق، أي مما يأتي ليس من شروط الاحتراق؟",
+   "o": [
+    "الماء",
+    "الأكسجين",
+    "الحرارة",
+    "مادة قابلة للاحتراق"
+   ],
+   "a": 0,
+   "e": "شروط الاحتراق الثلاثة هي: مادة قابلة للاحتراق + أكسجين + حرارة. الماء لا يساعد على الاحتراق بل يطفئه.",
+   "s": "science",
+   "u": null,
+   "id": "science-67"
   },
   {
    "t": "mc",

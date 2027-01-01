@@ -195,6 +195,8 @@ button{font-family:inherit}
 .tag.ok{background:#e9f9f1;color:var(--green-d)}
 .tag svg{display:block}
 .tag.bad{background:#fdeef0;color:#c93644}
+.tag.none{background:#f1f3f8;color:#6b7690}
+.ring .of.pctline{display:block; font-size:12px; margin-top:2px; color:#8a93a8}
 .revitem .ansline{font-size:14.5px;margin:4px 0;color:var(--muted)}
 .revitem .ansline b{color:var(--ink)}
 .revitem .how{margin-top:10px;background:#f7f9ff;border:1px dashed #d8e2f8;border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.85}
@@ -279,7 +281,7 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="app"></div>
-<script src="questions.js?v=1798836887"></script>
+<script src="questions.js?v=1798837172"></script>
 <script>
 (function(){
 "use strict";
@@ -536,6 +538,8 @@ function makeCertificate(){
   var name=childName()||"بطل الصف السادس";
   var subject=S.res.subject?subjectName(S.res.subject):"كل المواد";
   var score=S.res.correct, total=S.res.total;
+  if(!total || !score && score!==0) return null;
+  if(!S.res.answered) return null;
   var pct=Math.round(score/total*100);
   var dateStr;
   try{ dateStr=new Date().toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}); }
@@ -585,7 +589,9 @@ function makeCertificate(){
 }
 
 function certScreen(){
+  if(!S || !S.res || !S.res.total || !S.res.answered) return renderResult();
   var c=makeCertificate();
+  if(!c) return renderResult();
   var url=c.toDataURL("image/png");
   app.innerHTML = topbar("result")+
   '<div class="screen">'+
@@ -912,59 +918,69 @@ function correctText(q){
 }
 
 function finish(){
-  var correct=0;
-  S.ans.forEach(function(a){ if(a&&a.correct) correct++; });
+  var correct=0, answered=0;
+  S.ans.forEach(function(a){ if(a){ answered++; if(a.correct) correct++; } });
   var total=S.qs.length;
   var secs=Math.round((Date.now()-S.started)/1000);
-  saveBest(S.subject, correct, total);
-  pushHistory({score:correct,total:total,s:S.subject,unit:S.unit,at:Date.now()});
-  markSeen(S.qs);
-  S.qs.forEach(function(q,i){ var a=S.ans[i]; if(a && a.correct) removeWrong(q.id); else if(a) addWrong(q.id); });
-  S.res = {correct:correct, total:total, secs:secs, subject:S.subject, unit:S.unit};
+  S.res = {correct:correct, total:total, answered:answered, secs:secs, subject:S.subject, unit:S.unit};
+  if(answered>0){
+    saveBest(S.subject, correct, total);
+    pushHistory({score:correct,total:total,s:S.subject,unit:S.unit,at:Date.now()});
+    markSeen(S.qs);
+    S.qs.forEach(function(q,i){ var a=S.ans[i]; if(a && a.correct) removeWrong(q.id); else if(a) addWrong(q.id); });
+  }
   S.msg = resultMessage(correct,total);
-  if(correct>=8) sfxWin(); else if(correct>=5) sfxOk(); else sfxNo();
+  if(answered>0){
+    if(correct>=8) sfxWin(); else if(correct>=5) sfxOk(); else sfxNo();
+  }
   renderResult();
-  if(correct>=8) confetti();
+  if(answered>0 && correct>=8) confetti();
 }
 
 function renderResult(){
   var correct=S.res.correct, total=S.res.total, secs=S.res.secs;
-  var pct=Math.round(correct/total*100);
+  var answered=(S.res.answered==null)? total : S.res.answered;
+  var pct = total>0 ? Math.round(correct/total*100) : 0;
   var kid=childName()||"يا بطل";
   var msg, sub;
-  if(correct===total){ msg="ممتاز يا "+kid+"! كل الإجابات صح"; sub="أنت جاهز للامتحان كده."; }
+  if(answered===0){ msg="لسه مجاوبتش يا "+kid; sub="ابدأ الامتحان وجاوب الأسئلة عشان تطلع نتيجتك."; }
+  else if(correct===total){ msg="ممتاز يا "+kid+"! كل الإجابات صح"; sub="أنت جاهز للامتحان كده."; }
   else if(pct>=80){ msg="عظيم يا "+kid+"!"; sub="قريب من الدرجة النهائية، راجع الغلط بس."; }
   else if(pct>=60){ msg="كويس يا "+kid+"!"; sub="كمّل تدريب وراجع طريقة الحل."; }
   else { msg="متزعلش يا "+kid+""; sub="راجع طريقة الحل وجرّب تاني."; }
-  var nStars = correct>=9?3:(correct>=6?2:(correct>=3?1:0));
+  var nStars = answered===0?0:(correct>=9?3:(correct>=6?2:(correct>=3?1:0)));
   var starHtml=""; for(var si=0; si<nStars; si++){ starHtml+=svgStar(26,"#1d2a44"); }
   var stars = nStars? ('<div class="stars">'+starHtml+'</div>') : "";
   var num=waNumber();
 
   app.innerHTML = topbar("home")+
   '<div class="screen result">'+
-    '<div class="ring" style="--p:'+pct+'%"><div class="in"><span class="big">'+ar(correct)+'</span><span class="of">من '+ar(total)+'</span></div></div>'+
+    '<div class="ring" style="--p:'+pct+'%"><div class="in"><span class="big">'+ar(correct)+'</span><span class="of">من '+ar(total)+'</span><span class="of pctline">'+ar(pct)+'٪</span></div></div>'+
     '<div class="stars">'+stars+'</div>'+
     '<div class="rmsg">'+msg+'</div>'+
     '<p class="rsub">'+sub+'</p>'+
     '<div class="chips">'+
       '<span class="chip"><span class="mark ok">'+svgCheck()+'</span> صح <b>'+ar(correct)+'</b></span>'+
-      '<span class="chip"><span class="mark bad">'+svgX()+'</span> غلط <b>'+ar(total-correct)+'</b></span>'+
+      '<span class="chip"><span class="mark bad">'+svgX()+'</span> غلط <b>'+ar(Math.max(0,answered-correct))+'</b></span>'+
+      (total>answered? '<span class="chip">مجاوبتش <b>'+ar(total-answered)+'</b></span>' : '')+
       '<span class="chip">الوقت <b>'+fmtTime(secs*1000)+'</b></span>'+
     '</div>'+
     '<div class="stack">'+
-      '<button class="btn wa" id="sendBtn">ابعت النتيجة لبابا على واتساب</button>'+
-      (num
-        ? '<p class="sendnote">هتفتح رسالة جاهزة على رقم '+esc(num)+' — <a href="#" id="changeWa">تغيير الرقم</a></p>'
-        : '<p class="sendnote">هنسألك رقم بابا مرة واحدة بس، وبعدها كل نتيجة بضغطة</p>')+
-      (pct>=80? '<button class="btn gold" id="certBtn">🎓 شهادة تفوق باسمك</button>':'')+
+      (answered>0?
+        '<button class="btn wa" id="sendBtn">ابعت النتيجة لبابا على واتساب</button>'+
+        (num
+          ? '<p class="sendnote">هتفتح رسالة جاهزة على رقم '+esc(num)+' — <a href="#" id="changeWa">تغيير الرقم</a></p>'
+          : '<p class="sendnote">هنسألك رقم بابا مرة واحدة بس، وبعدها كل نتيجة بضغطة</p>')
+        : '')+
+      ((answered>0 && total>0 && pct>=80)? '<button class="btn gold" id="certBtn">🎓 شهادة تفوق باسمك</button>':'')+
       '<button class="btn" id="reviewBtn">راجع الإجابات وطريقة الحل</button>'+
       '<button class="btn green" id="againBtn">'+(S.lesson?"امتحان جديد من نفس الدرس":(S.unit?"امتحان جديد من نفس الوحدة":"امتحان جديد"))+'</button>'+
       '<button class="btn ghost" id="homeBtn">الرئيسية</button>'+
     '</div>'+
   '</div>';
 
-  document.getElementById("sendBtn").onclick=function(){
+  var snd=document.getElementById("sendBtn");
+  if(snd) snd.onclick=function(){
     if(!waNumber()){ askNumber(function(){ openWhatsApp(S.msg, waNumber()); renderResult(); }); }
     else openWhatsApp(S.msg, waNumber());
   };
@@ -983,9 +999,11 @@ function review(){
   var items = S.qs.map(function(q,i){
     var a=S.ans[i];
     var ok=a&&a.correct;
+    var st = !a ? "none" : (ok?"ok":"bad");
+    var tag = !a ? ('<span class="tag none">مجاوبتش</span>') : ('<span class="tag '+(ok?"ok":"bad")+'">'+(ok?svgCheck()+" صح":svgX()+" غلط")+'</span>');
     var your = a ? (q.t==="mc" ? mathify(q.o[a.value]) : (q.t==="tf" ? (a.value?"صح":"غلط") : '<span class="num">'+esc(a.raw)+'</span>')) : "مش جاوبت";
     return '<div class="revitem">'+
-      '<span class="tag '+(ok?"ok":"bad")+'">'+(ok?svgCheck()+" صح":svgX()+" غلط")+'</span>'+
+      tag+
       '<div class="rq">'+ar(i+1)+'. '+mathify(q.q)+'</div>'+
       (ok?'':'<div class="ansline">إجابتك: <b>'+your+'</b></div>')+
       '<div class="ansline">الإجابة الصح: <b>'+correctText(q)+'</b></div>'+
