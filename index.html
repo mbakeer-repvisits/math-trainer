@@ -161,7 +161,7 @@ button{font-family:inherit}
 .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:700;color:var(--muted)}
 .chip b{color:var(--ink)}
 .stack{display:grid; gap:10px}
-.stars{font-size:26px; letter-spacing:3px; margin-bottom:2px}
+.stars{font-size:26px; letter-spacing:3px; margin-bottom:2px; display:flex; gap:6px; justify-content:center}
 
 /* lessons */
 .subhead,.lessonhead{display:flex;align-items:center;gap:12px;padding:4px 2px 14px}
@@ -193,6 +193,7 @@ button{font-family:inherit}
 .revitem .rq{font-size:16.5px;font-weight:700;line-height:1.7;margin:6px 0 10px}
 .revitem .tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px}
 .tag.ok{background:#e9f9f1;color:var(--green-d)}
+.tag svg{display:block}
 .tag.bad{background:#fdeef0;color:#c93644}
 .revitem .ansline{font-size:14.5px;margin:4px 0;color:var(--muted)}
 .revitem .ansline b{color:var(--ink)}
@@ -278,7 +279,7 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="app"></div>
-<script src="questions.js?v=1798836694"></script>
+<script src="questions.js?v=1798836887"></script>
 <script>
 (function(){
 "use strict";
@@ -518,6 +519,16 @@ function confirmExit(){
 }
 
 /* ---------- certificate ---------- */
+function drawStar(x, cx, cy, r, color){
+  x.beginPath();
+  for(var i=0;i<10;i++){
+    var ang = -Math.PI/2 + i*Math.PI/5;
+    var rad = (i%2===0)? r : r*0.45;
+    var px = cx + Math.cos(ang)*rad, py = cy + Math.sin(ang)*rad;
+    if(i===0) x.moveTo(px,py); else x.lineTo(px,py);
+  }
+  x.closePath(); x.fillStyle=color; x.fill();
+}
 function makeCertificate(){
   var W=1080, H=1400;
   var c=document.createElement("canvas"); c.width=W; c.height=H;
@@ -540,8 +551,7 @@ function makeCertificate(){
   x.strokeStyle="#e6d3a1"; x.lineWidth=4; x.strokeRect(64,64,W-128,H-128);
   // top medal
   x.fillStyle="#3b6cf6"; x.beginPath(); x.arc(W/2,215,86,0,Math.PI*2); x.fill();
-  x.fillStyle="#fff"; x.font="800 84px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
-  x.fillText("★", W/2, 245);
+  drawStar(x, W/2, 215, 46, "#ffffff");
   // titles
   x.fillStyle="#1d2a44"; x.font="800 68px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
   x.fillText("شهادة تفوق", W/2, 400);
@@ -558,8 +568,7 @@ function makeCertificate(){
   x.fillStyle="#159b62"; x.font="800 64px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
   x.fillText(ar(score)+" من "+ar(total)+"  ("+ar(pct)+"٪)", W/2, 840);
   // stars
-  x.fillStyle="#f0b429"; x.font="700 56px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
-  x.fillText("★ ★ ★", W/2, 940);
+  drawStar(x, W/2-90, 930, 26, "#f0b429"); drawStar(x, W/2, 930, 30, "#f0b429"); drawStar(x, W/2+90, 930, 26, "#f0b429");
   // message
   x.fillStyle="#4a5878"; x.font="600 34px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
   x.fillText("استمر يا بطل، كل خطوة بتقرّبك من الامتحان.", W/2, 1020);
@@ -621,6 +630,9 @@ function certScreen(){
 /* ---------- views ---------- */
 
 /* ---------- inline icons (no font glyphs, so they render on every phone) ---------- */
+function svgStar(size,color){ return '<svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'" fill="'+(color||'#1d2a44')+'" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>'; }
+function svgCheck(){ return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>'; }
+function svgX(){ return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; }
 function svgBack(){ return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; }
 function svgChev(){ return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; }
 function svgSound(on){
@@ -718,7 +730,7 @@ function lessonsScreen(subjectId){
       '<div><h1>'+esc(sub.name)+'</h1><p>'+esc(sub.tagline)+' • '+ar(total)+' سؤال</p></div>'+
     '</div>'+
     '<button class="lesson all" style="--c:'+sub.color+';--bg:'+sub.bg+'" data-l="">'+
-      '<span class="lnum">✓</span>'+
+      '<span class="lnum">'+svgCheck()+'</span>'+
       '<span class="ltxt"><b>كل المادة</b><span>'+ar(total)+' سؤال من كل الدروس</span></span>'+
       '<span class="go">'+svgChev()+'</span>'+
     '</button>'+
@@ -805,7 +817,7 @@ function renderQuiz(){
     }).join("")+'</div>';
   } else if(q.t==="tf"){
     body = '<div class="tf">'+
-      '<button class="opt'+(a&&a.value===true?" sel":"")+'" data-tf="1">صح ✓</button>'+
+      '<button class="opt'+(a&&a.value===true?" sel":"")+'" data-tf="1">صح</button>'+
       '<button class="opt'+(a&&a.value===false?" sel":"")+'" data-tf="0">غلط ✗</button>'+
     '</div>';
   } else {
@@ -818,7 +830,7 @@ function renderQuiz(){
   var fb="";
   if(S.practice && a){
     fb = '<div class="feedback show '+(a.correct?"good":"bad")+'">'+
-      '<div class="hd">'+(a.correct?'<span class="mark ok">✓</span> إجابة صحيحة':'<span class="mark bad">✕</span> الإجابة الصح: '+correctText(q))+'</div>'+
+      '<div class="hd">'+(a.correct?'<span class="mark ok">'+svgCheck()+'</span> إجابة صحيحة':'<span class="mark bad">'+svgX()+'</span> الإجابة الصح: '+correctText(q))+'</div>'+
       '<span class="lbl">طريقة الحل</span>'+mathify(q.e)+
     '</div>';
   }
@@ -924,7 +936,9 @@ function renderResult(){
   else if(pct>=80){ msg="عظيم يا "+kid+"!"; sub="قريب من الدرجة النهائية، راجع الغلط بس."; }
   else if(pct>=60){ msg="كويس يا "+kid+"!"; sub="كمّل تدريب وراجع طريقة الحل."; }
   else { msg="متزعلش يا "+kid+""; sub="راجع طريقة الحل وجرّب تاني."; }
-  var stars = correct>=9?"★★★":(correct>=6?"★★":(correct>=3?"★":""));
+  var nStars = correct>=9?3:(correct>=6?2:(correct>=3?1:0));
+  var starHtml=""; for(var si=0; si<nStars; si++){ starHtml+=svgStar(26,"#1d2a44"); }
+  var stars = nStars? ('<div class="stars">'+starHtml+'</div>') : "";
   var num=waNumber();
 
   app.innerHTML = topbar("home")+
@@ -934,8 +948,8 @@ function renderResult(){
     '<div class="rmsg">'+msg+'</div>'+
     '<p class="rsub">'+sub+'</p>'+
     '<div class="chips">'+
-      '<span class="chip"><span class="mark ok">✓</span> صح <b>'+ar(correct)+'</b></span>'+
-      '<span class="chip"><span class="mark bad">✕</span> غلط <b>'+ar(total-correct)+'</b></span>'+
+      '<span class="chip"><span class="mark ok">'+svgCheck()+'</span> صح <b>'+ar(correct)+'</b></span>'+
+      '<span class="chip"><span class="mark bad">'+svgX()+'</span> غلط <b>'+ar(total-correct)+'</b></span>'+
       '<span class="chip">الوقت <b>'+fmtTime(secs*1000)+'</b></span>'+
     '</div>'+
     '<div class="stack">'+
@@ -971,7 +985,7 @@ function review(){
     var ok=a&&a.correct;
     var your = a ? (q.t==="mc" ? mathify(q.o[a.value]) : (q.t==="tf" ? (a.value?"صح":"غلط") : '<span class="num">'+esc(a.raw)+'</span>')) : "مش جاوبت";
     return '<div class="revitem">'+
-      '<span class="tag '+(ok?"ok":"bad")+'">'+(ok?"✅ صح":"❌ غلط")+'</span>'+
+      '<span class="tag '+(ok?"ok":"bad")+'">'+(ok?svgCheck()+" صح":svgX()+" غلط")+'</span>'+
       '<div class="rq">'+ar(i+1)+'. '+mathify(q.q)+'</div>'+
       (ok?'':'<div class="ansline">إجابتك: <b>'+your+'</b></div>')+
       '<div class="ansline">الإجابة الصح: <b>'+correctText(q)+'</b></div>'+
