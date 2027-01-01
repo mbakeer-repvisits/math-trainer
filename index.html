@@ -331,7 +331,7 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798840033"></script>
+<script src="questions.js?v=1798840179"></script>
 <script>
 (function(){
 "use strict";
@@ -535,6 +535,28 @@ function fakeWrong(v){
   if(!isNaN(n)) return String(n + 2);
   return "قيمة مختلفة";
 }
+function tfStatement(qtext, cand, native){
+  var q = String(qtext||"").trim();
+  if(native) return q || null;
+  var ans = String(cand||"").trim();
+  if(!q || !ans) return null;
+  if(ans.replace(/[\u064B-\u0652]/g,"").split(/\s+/).length > 6) return null;
+  var core = q.replace(/[؟?\s]+$/,"");
+  var m = core.match(/^(.*(?:هو|هي|هما|معناه|معناها|معناهم|معنى|مصطلح|مفهوم|كلمة|جمعها|جمع|مفردها|مثناها|عكسها|ضدها|مرادفها|ناتجها|قيمتها|يساوي|تساوي|الناتج|المكان|الزمن))\s*(?:\.{2,}|…+)\s*$/);
+  if(m) return m[1].replace(/\s+$/,"") + " " + ans + ".";
+  m = core.match(/^ما\s+(?:معنى|مصطلح|مفهوم)\s+(.+)$/);
+  if(m) return "معنى " + m[1].replace(/[؟?\s]+$/,"") + " هو " + ans + ".";
+  m = core.match(/^(?:ما|ماذا|من)\s+(هو|هي|هما)\s+(.+)$/);
+  if(m) return m[2].replace(/[؟?\s]+$/,"") + " " + m[1] + " " + ans + ".";
+  m = core.match(/^كم\s+عدد\s+(.+)$/);
+  if(m) return "عدد " + m[1].replace(/[؟?\s]+$/,"") + " هو " + ans + ".";
+  m = core.match(/^(?:ما|ماذا)\s+(ناتج|مجموع|حاصل|الفرق|قيمة|اسم|عاصمة|عدد|وحدة)\s+(.+)$/);
+  if(m){
+    var cop = (m[1]==="قيمة"||m[1]==="عاصمة"||m[1]==="وحدة") ? "هي" : "هو";
+    return m[1] + " " + m[2].replace(/[؟?\s]+$/,"") + " " + cop + " " + ans + ".";
+  }
+  return null;
+}
 function prep(q){
   var c = {id:q.id,u:q.u,t:q.t,q:q.q,e:q.e,ph:q.ph||"اكتب الإجابة"};
   if(q.t==="mc"){
@@ -549,9 +571,17 @@ function prep(q){
   var pool = c.t==="mc" ? ["mc","tf","why"] : (c.t==="tf" ? ["tf","why"] : ["type","tf","why"]);
   c.fmt = pool[Math.floor(Math.random()*pool.length)];
   if(c.fmt==="tf"){
-    var wrong = c.t==="mc" ? c.o[(c.a+1)%c.o.length] : (c.t==="tf" ? (c.a?"غلط":"صح") : fakeWrong(c.a));
-    c.tfTrue = Math.random() < 0.5;
-    c.cand = c.tfTrue ? c.ansText : wrong;
+    if(c.t==="tf"){
+      c.tfTrue = !!q.a;
+      c.tfStmt = tfStatement(c.q, "", true);
+    } else {
+      var wrong = c.t==="mc" ? c.o[(c.a+1)%c.o.length] : fakeWrong(c.a);
+      c.tfTrue = Math.random() < 0.5;
+      c.cand = c.tfTrue ? c.ansText : wrong;
+      var st = tfStatement(c.q, c.cand, false);
+      if(st){ c.tfStmt = st; }
+      else { c.fmt = (c.t==="mc" ? "mc" : "type"); }
+    }
   }
   return c;
 }
@@ -1013,7 +1043,7 @@ function renderQuiz(){
   var q=S.qs[S.i], a=S.ans[S.i];
   var fmt = q.fmt || q.t;
   var pct = Math.round(((S.i+1)/S.qs.length)*100);
-  var badge = fmt==="mc" ? "اختر الإجابة الصحيحة" : (fmt==="tf" ? "صح أم غلط؟" : (fmt==="why" ? "علل — اشرح السبب" : "اكتب الإجابة"));
+  var badge = fmt==="mc" ? "اختر الإجابة الصحيحة" : (fmt==="tf" ? "الجملة دي صح ولا غلط؟" : (fmt==="why" ? "علل — اشرح السبب" : "اكتب الإجابة"));
   var body="";
 
   if(fmt==="mc"){
@@ -1022,7 +1052,7 @@ function renderQuiz(){
       return '<button class="'+cls+'" data-opt="'+i+'"><span class="key">'+LETTERS[i]+'</span><span>'+mathify(o)+'</span></button>';
     }).join("")+'</div>';
   } else if(fmt==="tf"){
-    body = '<div class="tfstmt">الإجابة: <b>'+mathify(q.cand)+'</b> — صح ولا غلط؟</div>'+
+    body = '<div class="tfstmt">'+mathify(q.tfStmt)+'</div>'+
     '<div class="tf">'+
       '<button class="opt'+(a&&a.value===true?" sel":"")+'" data-tf="1">صح</button>'+
       '<button class="opt'+(a&&a.value===false?" sel":"")+'" data-tf="0">غلط ✗</button>'+
@@ -1066,7 +1096,7 @@ function renderQuiz(){
     '</div>'+
     '<div class="card qcard">'+
       '<div class="qbadge">'+(S.wrong?"أسئلتي الغلط":(S.unit?esc(unitShort(S.unit)):esc(subjectName(S.subject))))+" • "+badge+'</div>'+
-      '<p class="qtext">'+mathify(q.q)+'</p>'+
+      (fmt==="tf" ? '' : '<p class="qtext">'+mathify(q.q)+'</p>')+
       (q.f? '<div class="fig">'+q.f+'</div>' : '')+
       body+
       fb+
@@ -1139,7 +1169,7 @@ function renderQuiz(){
 
 function correctText(q){
   var fmt=q.fmt||q.t;
-  if(fmt==="tf") return mathify(q.ansText)+' — يعني الإجابة '+(q.tfTrue?'صح':'غلط');
+  if(fmt==="tf") return mathify(q.tfStmt)+' — الجملة '+(q.tfTrue?'صح ✔':'غلط ✗');
   if(fmt==="why") return mathify(q.ansText);
   if(q.t==="mc") return mathify(q.o[q.a]);
   if(q.t==="tf") return q.a?"صح":"غلط";
