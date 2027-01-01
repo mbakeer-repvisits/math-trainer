@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أبطال الصف السادس — الترم الأول</title>
+<title>المتفوق — تدريب على منهج الوزارة</title>
 <meta name="description" content="تدريب وامتحانات قصيرة على منهج الرياضيات للصف السادس الابتدائي، الترم الأول.">
 <meta name="theme-color" content="#3b6cf6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="أبطال الصف السادس">
+<meta name="apple-mobile-web-app-title" content="المتفوق">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -163,6 +164,23 @@ button{font-family:inherit}
 .stack{display:grid; gap:10px}
 .stars{font-size:26px; letter-spacing:3px; margin-bottom:2px; display:flex; gap:6px; justify-content:center}
 
+/* splash */
+.splash{position:fixed; inset:0; z-index:999; display:grid; place-items:center;
+  background:radial-gradient(circle at 50% 35%, #ffffff 0%, #eef3ff 55%, #e3ebfb 100%);
+  transition:opacity .35s ease, visibility .35s}
+.splash.hide{opacity:0; visibility:hidden}
+.splash-in{display:flex; flex-direction:column; align-items:center; gap:10px; transform:translateY(-6px)}
+.splash-logo{width:92px; height:92px; border-radius:24px; box-shadow:0 16px 34px rgba(43,82,196,.22);
+  animation:spIn .75s cubic-bezier(.2,.9,.25,1.05) both}
+.splash-name{font-size:30px; font-weight:800; color:#1d2a44; letter-spacing:.5px; opacity:0;
+  animation:spName .6s ease .38s both}
+.splash-sub{font-size:13px; color:#7b8db5; font-weight:700; opacity:0; animation:spName .5s ease .62s both}
+@keyframes spIn{0%{opacity:0; transform:scale(.55) rotate(-8deg)} 60%{opacity:1; transform:scale(1.06) rotate(2deg)} 100%{opacity:1; transform:scale(1) rotate(0)}}
+@keyframes spName{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
+.splash.fast .splash-logo{animation-duration:.28s}
+.splash.fast .splash-name{animation-delay:.1s; animation-duration:.25s}
+.splash.fast .splash-sub{animation-delay:.16s; animation-duration:.2s}
+
 /* lessons */
 .subhead,.lessonhead{display:flex;align-items:center;gap:12px;padding:4px 2px 14px}
 .subhead .semoji,.lessonhead .semoji{width:52px;height:52px;font-size:26px;border-radius:16px;background:var(--bg);flex:none}
@@ -280,8 +298,15 @@ button{font-family:inherit}
 </style>
 </head>
 <body>
+<div id="splash" class="splash">
+  <div class="splash-in">
+    <img class="splash-logo" src="logo.svg" alt="">
+    <div class="splash-name">المتفوق</div>
+    <div class="splash-sub">تدريب على منهج الوزارة</div>
+  </div>
+</div>
 <div id="app"></div>
-<script src="questions.js?v=1798837331"></script>
+<script src="questions.js?v=1798838615"></script>
 <script>
 (function(){
 "use strict";
@@ -299,11 +324,26 @@ function numEq(a,b){
 function toLatin(s){ return String(s).replace(/[٠-٩]/g, function(d){ return String(ARD.indexOf(d)); })
   .replace(/[−–—]/g,"-").replace(/٫/g,".").replace(/\s+/g,"").replace(/^\+/,""); }
 var UGLYPH = {1:"÷",2:"±",3:"س",4:"=",5:"↗",6:"▥",7:"★"};
+var LOGO_SMALL = '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path d="M22 7 C 23.6 16.4, 27.6 20.4, 37 22 C 27.6 23.6, 23.6 27.6, 22 37 C 20.4 27.6, 16.4 23.6, 7 22 C 16.4 20.4, 20.4 16.4, 22 7 Z" fill="#ffffff"/><path d="M35 27.5 C 35.8 31.2, 37.3 32.7, 41 33.5 C 37.3 34.3, 35.8 35.8, 35 39.5 C 34.2 35.8, 32.7 34.3, 29 33.5 C 32.7 32.7, 34.2 31.2, 35 27.5 Z" fill="#f2cf7a"/></svg>';
 var DOM = {1:"N",2:"N",3:"A",4:"A",5:"A",6:"S",7:"S"};
 var DOMNAME = {N:"أعداد وعمليات", A:"جبر", S:"إحصاء وبيانات"};
 var BLUEPRINT = {N:3, A:4, S:3};
 var LETTERS = ["أ","ب","ج","د"];
 var app = document.getElementById("app");
+
+/* ---------- splash ---------- */
+(function(){
+  var el=document.getElementById('splash');
+  if(!el) return;
+  var seen=ls('mt_splash_seen');
+  var dur = seen ? 430 : 1720;
+  if(seen) el.classList.add('fast');
+  ls('mt_splash_seen','1');
+  setTimeout(function(){
+    el.classList.add('hide');
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 420);
+  }, dur);
+})();
 
 /* ---------- storage ---------- */
 function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
@@ -379,7 +419,7 @@ function resultMessage(correct,total){
     "الدرجة: "+ar(correct)+" من "+ar(total)+"\n"+
     where+"\n"+
     "التاريخ: "+dateStr+"\n"+
-    "من تطبيق أبطال الصف السادس: "+location.origin+location.pathname;
+    "من تطبيق المتفوق: "+location.origin+location.pathname;
 }
 function openWhatsApp(text,num){
   var url = num ? ("https://wa.me/"+num+"?text="+encodeURIComponent(text))
@@ -588,7 +628,7 @@ function makeCertificate(){
   x.fillText(dateStr, W/2, 1110);
   x.strokeStyle="#e6d3a1"; x.lineWidth=3; x.beginPath(); x.moveTo(W/2-180,1150); x.lineTo(W/2+180,1150); x.stroke();
   x.fillStyle="#1d2a44"; x.font="800 36px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
-  x.fillText("أبطال الصف السادس", W/2, 1215);
+  x.fillText("المتفوق", W/2, 1215);
   x.fillStyle="#7b8db5"; x.font="600 26px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
   x.fillText("الصف السادس الابتدائي • الترم الأول", W/2, 1268);
   x.fillText("منهج وزارة التربية والتعليم ٢٠٢٦/٢٠٢٧", W/2, 1312);
@@ -659,7 +699,7 @@ function topbar(back){
   var sound = soundOn();
   return '<div class="topbar">'+
     (back? '<button class="iconbtn backbtn" id="backBtn" aria-label="رجوع">'+svgBack()+'</button>':'')+
-    '<div class="brand"><span class="dot">٦</span><span>الترم الأول</span></div>'+
+    '<div class="brand"><span class="dot brandmark">'+LOGO_SMALL+'</span><span>المتفوق</span></div>'+
     '<div class="spacer"></div>'+
     '<button class="iconbtn'+(sound?"":" muted")+'" id="soundBtn" aria-label="الصوت">'+svgSound(sound)+'</button>'+
   '</div>';

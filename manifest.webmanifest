@@ -1,7 +1,7 @@
 {
-  "name": "أبطال الصف السادس — الترم الأول",
-  "short_name": "أبطال الصف السادس",
-  "description": "امتحانات وتدريب على منهج الرياضيات للصف السادس الابتدائي، الترم الأول.",
+  "name": "المتفوق — تدريب على منهج الوزارة",
+  "short_name": "المتفوق",
+  "description": "تدريب وامتحانات على منهج الوزارة، من أولى ابتدائي لتالتة إعدادي.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -12,7 +12,7 @@
   "theme_color": "#3b6cf6",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -28,6 +28,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
