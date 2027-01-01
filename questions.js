@@ -340,6 +340,143 @@ window.DATA = {
    }
   ]
  },
+ "grades": [
+  {
+   "id": "g1",
+   "name": "الأول الابتدائي",
+   "short": "١ ابتدائي",
+   "stage": "primary",
+   "subjects": [
+    "arabic",
+    "english",
+    "math",
+    "islamic",
+    "christian"
+   ]
+  },
+  {
+   "id": "g2",
+   "name": "الثاني الابتدائي",
+   "short": "٢ ابتدائي",
+   "stage": "primary",
+   "subjects": [
+    "arabic",
+    "english",
+    "math",
+    "islamic",
+    "christian"
+   ]
+  },
+  {
+   "id": "g3",
+   "name": "الثالث الابتدائي",
+   "short": "٣ ابتدائي",
+   "stage": "primary",
+   "subjects": [
+    "arabic",
+    "english",
+    "math",
+    "islamic",
+    "christian"
+   ]
+  },
+  {
+   "id": "g4",
+   "name": "الرابع الابتدائي",
+   "short": "٤ ابتدائي",
+   "stage": "primary",
+   "subjects": [
+    "arabic",
+    "english",
+    "math",
+    "science",
+    "social",
+    "ict",
+    "islamic",
+    "christian"
+   ]
+  },
+  {
+   "id": "g5",
+   "name": "الخامس الابتدائي",
+   "short": "٥ ابتدائي",
+   "stage": "primary",
+   "subjects": [
+    "arabic",
+    "english",
+    "math",
+    "science",
+    "social",
+    "ict",
+    "islamic",
+    "christian"
+   ]
+  },
+  {
+   "id": "g6",
+   "name": "السادس الابتدائي",
+   "short": "٦ ابتدائي",
+   "stage": "primary",
+   "subjects": [
+    "arabic",
+    "english",
+    "math",
+    "science",
+    "social",
+    "ict",
+    "islamic",
+    "christian"
+   ]
+  },
+  {
+   "id": "g7",
+   "name": "الأول الإعدادي",
+   "short": "١ إعدادي",
+   "stage": "prep",
+   "subjects": [
+    "arabic",
+    "english",
+    "math",
+    "science",
+    "social",
+    "ict",
+    "islamic",
+    "christian"
+   ]
+  },
+  {
+   "id": "g8",
+   "name": "الثاني الإعدادي",
+   "short": "٢ إعدادي",
+   "stage": "prep",
+   "subjects": [
+    "arabic",
+    "english",
+    "math",
+    "science",
+    "social",
+    "ict",
+    "islamic",
+    "christian"
+   ]
+  },
+  {
+   "id": "g9",
+   "name": "الثالث الإعدادي",
+   "short": "٣ إعدادي",
+   "stage": "prep",
+   "subjects": [
+    "arabic",
+    "english",
+    "math",
+    "science",
+    "social",
+    "ict",
+    "islamic",
+    "christian"
+   ]
+  }
+ ],
  "questions": [
   {
    "t": "mc",
@@ -355,7 +492,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-1"
+   "id": "math-1-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -371,7 +509,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-2"
+   "id": "math-1-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -387,7 +526,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-3"
+   "id": "math-1-3",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -397,7 +537,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-4"
+   "id": "math-1-4",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -408,7 +549,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-5"
+   "id": "math-1-5",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -424,7 +566,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-6"
+   "id": "math-1-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -440,7 +583,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-7"
+   "id": "math-1-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -456,7 +600,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-8"
+   "id": "math-1-8",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -467,7 +612,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-9"
+   "id": "math-1-9",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -483,7 +629,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-10"
+   "id": "math-1-10",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -493,7 +640,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-11"
+   "id": "math-1-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -509,7 +657,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-12"
+   "id": "math-1-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -525,7 +674,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-13"
+   "id": "math-1-13",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -541,7 +691,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-14"
+   "id": "math-1-14",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -558,7 +709,8 @@ window.DATA = {
    "s": "math",
    "u": 1,
    "l": "m1",
-   "id": "math-1-15"
+   "id": "math-1-15",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -574,7 +726,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-1"
+   "id": "math-2-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -590,7 +743,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-2"
+   "id": "math-2-2",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -600,7 +754,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-3"
+   "id": "math-2-3",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -616,7 +771,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-4"
+   "id": "math-2-4",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -627,7 +783,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-5"
+   "id": "math-2-5",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -643,7 +800,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-6"
+   "id": "math-2-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -659,7 +817,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-7"
+   "id": "math-2-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -675,7 +834,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-8"
+   "id": "math-2-8",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -686,7 +846,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-9"
+   "id": "math-2-9",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -696,7 +857,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-10"
+   "id": "math-2-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -712,7 +874,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-11"
+   "id": "math-2-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -728,7 +891,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-12"
+   "id": "math-2-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -744,7 +908,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-13"
+   "id": "math-2-13",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -754,7 +919,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-14"
+   "id": "math-2-14",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -771,7 +937,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-15"
+   "id": "math-2-15",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -781,7 +948,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-16"
+   "id": "math-2-16",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -791,7 +959,8 @@ window.DATA = {
    "s": "math",
    "u": 2,
    "l": "m2",
-   "id": "math-2-17"
+   "id": "math-2-17",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -807,7 +976,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-1"
+   "id": "math-3-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -823,7 +993,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-2"
+   "id": "math-3-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -839,7 +1010,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-3"
+   "id": "math-3-3",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -855,7 +1027,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-4"
+   "id": "math-3-4",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -866,7 +1039,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-5"
+   "id": "math-3-5",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -882,7 +1056,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-6"
+   "id": "math-3-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -898,7 +1073,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-7"
+   "id": "math-3-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -914,7 +1090,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-8"
+   "id": "math-3-8",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -930,7 +1107,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-9"
+   "id": "math-3-9",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -946,7 +1124,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-10"
+   "id": "math-3-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -962,7 +1141,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-11"
+   "id": "math-3-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -978,7 +1158,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-12"
+   "id": "math-3-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -994,7 +1175,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-13"
+   "id": "math-3-13",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -1004,7 +1186,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-14"
+   "id": "math-3-14",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -1015,7 +1198,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-15"
+   "id": "math-3-15",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1032,7 +1216,8 @@ window.DATA = {
    "s": "math",
    "u": 3,
    "l": "m3",
-   "id": "math-3-16"
+   "id": "math-3-16",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1048,7 +1233,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-1"
+   "id": "math-4-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1064,7 +1250,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-2"
+   "id": "math-4-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1080,7 +1267,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-3"
+   "id": "math-4-3",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1096,7 +1284,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-4"
+   "id": "math-4-4",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1112,7 +1301,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-5"
+   "id": "math-4-5",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -1122,7 +1312,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-6"
+   "id": "math-4-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1138,7 +1329,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-7"
+   "id": "math-4-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1154,7 +1346,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-8"
+   "id": "math-4-8",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1170,7 +1363,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-9"
+   "id": "math-4-9",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1186,7 +1380,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-10"
+   "id": "math-4-10",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -1197,7 +1392,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-11"
+   "id": "math-4-11",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -1207,7 +1403,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-12"
+   "id": "math-4-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1223,7 +1420,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-13"
+   "id": "math-4-13",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1240,7 +1438,8 @@ window.DATA = {
    "s": "math",
    "u": 4,
    "l": "m4",
-   "id": "math-4-14"
+   "id": "math-4-14",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1256,7 +1455,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-1"
+   "id": "math-5-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1272,7 +1472,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-2"
+   "id": "math-5-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1288,7 +1489,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-3"
+   "id": "math-5-3",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -1298,7 +1500,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-4"
+   "id": "math-5-4",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -1309,7 +1512,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-5"
+   "id": "math-5-5",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1325,7 +1529,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-6"
+   "id": "math-5-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1341,7 +1546,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-7"
+   "id": "math-5-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1357,7 +1563,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-8"
+   "id": "math-5-8",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -1367,7 +1574,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-9"
+   "id": "math-5-9",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1383,7 +1591,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-10"
+   "id": "math-5-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1399,7 +1608,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-11"
+   "id": "math-5-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1416,7 +1626,8 @@ window.DATA = {
    "s": "math",
    "u": 5,
    "l": "m5",
-   "id": "math-5-12"
+   "id": "math-5-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1432,7 +1643,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-1"
+   "id": "math-6-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1448,7 +1660,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-2"
+   "id": "math-6-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1464,7 +1677,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-3"
+   "id": "math-6-3",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1480,7 +1694,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-4"
+   "id": "math-6-4",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1496,7 +1711,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-5"
+   "id": "math-6-5",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1512,7 +1728,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-6"
+   "id": "math-6-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1528,7 +1745,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-7"
+   "id": "math-6-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1544,7 +1762,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-8"
+   "id": "math-6-8",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -1554,7 +1773,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-9"
+   "id": "math-6-9",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1570,7 +1790,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-10"
+   "id": "math-6-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1586,7 +1807,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-11"
+   "id": "math-6-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1603,7 +1825,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-12"
+   "id": "math-6-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1620,7 +1843,8 @@ window.DATA = {
    "s": "math",
    "u": 6,
    "l": "m6",
-   "id": "math-6-13"
+   "id": "math-6-13",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1636,7 +1860,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-1"
+   "id": "math-7-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1652,7 +1877,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-2"
+   "id": "math-7-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1668,7 +1894,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-3"
+   "id": "math-7-3",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1684,7 +1911,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-4"
+   "id": "math-7-4",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1700,7 +1928,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-5"
+   "id": "math-7-5",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -1710,7 +1939,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-6"
+   "id": "math-7-6",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -1721,7 +1951,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-7"
+   "id": "math-7-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1737,7 +1968,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-8"
+   "id": "math-7-8",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1753,7 +1985,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-9"
+   "id": "math-7-9",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1769,7 +2002,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-10"
+   "id": "math-7-10",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -1779,7 +2013,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-11"
+   "id": "math-7-11",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -1790,7 +2025,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-12"
+   "id": "math-7-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1807,7 +2043,8 @@ window.DATA = {
    "s": "math",
    "u": 7,
    "l": "m7",
-   "id": "math-7-13"
+   "id": "math-7-13",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1823,7 +2060,8 @@ window.DATA = {
    "l": "ar1",
    "s": "arabic",
    "u": null,
-   "id": "arabic-1"
+   "id": "arabic-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1839,7 +2077,8 @@ window.DATA = {
    "l": "ar1",
    "s": "arabic",
    "u": null,
-   "id": "arabic-2"
+   "id": "arabic-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1855,7 +2094,8 @@ window.DATA = {
    "l": "ar1",
    "s": "arabic",
    "u": null,
-   "id": "arabic-3"
+   "id": "arabic-3",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -1866,7 +2106,8 @@ window.DATA = {
    "l": "ar1",
    "s": "arabic",
    "u": null,
-   "id": "arabic-4"
+   "id": "arabic-4",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1882,7 +2123,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-5"
+   "id": "arabic-5",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1898,7 +2140,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-6"
+   "id": "arabic-6",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -1908,7 +2151,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-7"
+   "id": "arabic-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1924,7 +2168,8 @@ window.DATA = {
    "l": "ar3",
    "s": "arabic",
    "u": null,
-   "id": "arabic-8"
+   "id": "arabic-8",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1940,7 +2185,8 @@ window.DATA = {
    "l": "ar3",
    "s": "arabic",
    "u": null,
-   "id": "arabic-9"
+   "id": "arabic-9",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -1950,7 +2196,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-10"
+   "id": "arabic-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1966,7 +2213,8 @@ window.DATA = {
    "l": "ar1",
    "s": "arabic",
    "u": null,
-   "id": "arabic-11"
+   "id": "arabic-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1982,7 +2230,8 @@ window.DATA = {
    "l": "ar3",
    "s": "arabic",
    "u": null,
-   "id": "arabic-12"
+   "id": "arabic-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -1998,7 +2247,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-13"
+   "id": "arabic-13",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -2008,7 +2258,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-14"
+   "id": "arabic-14",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2024,7 +2275,8 @@ window.DATA = {
    "l": "ar3",
    "s": "arabic",
    "u": null,
-   "id": "arabic-15"
+   "id": "arabic-15",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -2035,7 +2287,8 @@ window.DATA = {
    "l": "ar1",
    "s": "arabic",
    "u": null,
-   "id": "arabic-16"
+   "id": "arabic-16",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2051,7 +2304,8 @@ window.DATA = {
    "l": "ar4",
    "s": "arabic",
    "u": null,
-   "id": "arabic-17"
+   "id": "arabic-17",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2067,7 +2321,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-18"
+   "id": "arabic-18",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -2077,7 +2332,8 @@ window.DATA = {
    "l": "ar3",
    "s": "arabic",
    "u": null,
-   "id": "arabic-19"
+   "id": "arabic-19",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2093,7 +2349,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-20"
+   "id": "arabic-20",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2109,7 +2366,8 @@ window.DATA = {
    "l": "ar4",
    "s": "arabic",
    "u": null,
-   "id": "arabic-21"
+   "id": "arabic-21",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2125,7 +2383,8 @@ window.DATA = {
    "l": "ar1",
    "s": "arabic",
    "u": null,
-   "id": "arabic-22"
+   "id": "arabic-22",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -2135,7 +2394,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-23"
+   "id": "arabic-23",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2151,7 +2411,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-24"
+   "id": "arabic-24",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2167,7 +2428,8 @@ window.DATA = {
    "l": "ar3",
    "s": "arabic",
    "u": null,
-   "id": "arabic-25"
+   "id": "arabic-25",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -2178,7 +2440,8 @@ window.DATA = {
    "l": "ar1",
    "s": "arabic",
    "u": null,
-   "id": "arabic-26"
+   "id": "arabic-26",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2194,7 +2457,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-27"
+   "id": "arabic-27",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -2204,7 +2468,8 @@ window.DATA = {
    "l": "ar2",
    "s": "arabic",
    "u": null,
-   "id": "arabic-28"
+   "id": "arabic-28",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2220,7 +2485,8 @@ window.DATA = {
    "l": "ar1",
    "s": "arabic",
    "u": null,
-   "id": "arabic-29"
+   "id": "arabic-29",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2236,7 +2502,8 @@ window.DATA = {
    "l": "ar3",
    "s": "arabic",
    "u": null,
-   "id": "arabic-30"
+   "id": "arabic-30",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2252,7 +2519,8 @@ window.DATA = {
    "e": "المرادف هو الكلمة التي لها نفس المعنى. «سعيد» و«فرحان» لهما نفس المعنى، أما حزين وغاضب فمعانيهما مختلفة.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-31"
+   "id": "arabic-31",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2268,7 +2536,8 @@ window.DATA = {
    "e": "المضاد هو الكلمة التي تعطي المعنى العكس. عكس «كبير» هو «صغير».",
    "s": "arabic",
    "u": null,
-   "id": "arabic-32"
+   "id": "arabic-32",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2284,7 +2553,8 @@ window.DATA = {
    "e": "جمع «كتاب» هو «كتب» (جمع تكسير). أما «كاتب» فاسم فاعل، و«مكتبة» اسم مكان.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-33"
+   "id": "arabic-33",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2300,7 +2570,8 @@ window.DATA = {
    "e": "مفرد «تلاميذ» هو «تلميذ»، وهو جمع تكسير.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-34"
+   "id": "arabic-34",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2316,7 +2587,8 @@ window.DATA = {
    "e": "«يجيد» تعني يتقن ويحسن فعل الشيء، فالتلميذ يتقن القراءة.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-35"
+   "id": "arabic-35",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2332,7 +2604,8 @@ window.DATA = {
    "e": "«مدرسة» اسم مكان، وجمعها «مدارس» (جمع تكسير).",
    "s": "arabic",
    "u": null,
-   "id": "arabic-36"
+   "id": "arabic-36",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2348,7 +2621,8 @@ window.DATA = {
    "e": "عكس «قوي» هو «ضعيف».",
    "s": "arabic",
    "u": null,
-   "id": "arabic-37"
+   "id": "arabic-37",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2364,7 +2638,8 @@ window.DATA = {
    "e": "المثابرة هي الاستمرار في العمل بجد دون يأس، فـ«يثابر» يعني يستمر بجد.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-38"
+   "id": "arabic-38",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2380,7 +2655,8 @@ window.DATA = {
    "e": "الفاعل هو «الطفل» (من قام بالفعل)، والمفعول به هو «التفاحة» (من وقع عليه الفعل).",
    "s": "arabic",
    "u": null,
-   "id": "arabic-39"
+   "id": "arabic-39",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2396,7 +2672,8 @@ window.DATA = {
    "e": "الجملة اسمية تبدأ باسم، فـ«المدرسة» مبتدأ مرفوع، و«جميلة» خبر مرفوع.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-40"
+   "id": "arabic-40",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2412,7 +2689,8 @@ window.DATA = {
    "e": "«العلم» مبتدأ، و«نور» خبر مرفوع، والجملة اسمية.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-41"
+   "id": "arabic-41",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2428,7 +2706,8 @@ window.DATA = {
    "e": "الجملة الاسمية تبدأ باسم. «الشمس مشرقة» تبدأ باسم (الشمس)، وباقي الجمل تبدأ بفعل.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-42"
+   "id": "arabic-42",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2444,7 +2723,8 @@ window.DATA = {
    "e": "جمع المؤنث السالم يُنصب بالكسرة نيابة عن الفتحة (رأيت المعلماتِ)، ويُرفع بالضمة.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-43"
+   "id": "arabic-43",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2460,7 +2740,8 @@ window.DATA = {
    "e": "«الطالبان» مثنى (ألف ونون في حالة الرفع)، والمثنى يُرفع بالألف.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-44"
+   "id": "arabic-44",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2476,7 +2757,8 @@ window.DATA = {
    "e": "«اكتب» فعل أمر يدل على طلب فعل الشيء، و«كتب» ماضٍ، و«يكتب» مضارع، و«كاتب» اسم فاعل.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-45"
+   "id": "arabic-45",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2492,7 +2774,8 @@ window.DATA = {
    "e": "«المعلمون» فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-46"
+   "id": "arabic-46",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2508,7 +2791,8 @@ window.DATA = {
    "e": "«أنا» للمتكلم المفرد، و«هو» للغائب المفرد، و«أنت» للمخاطب، و«هم» لجمع الغائبين.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-47"
+   "id": "arabic-47",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2524,7 +2808,8 @@ window.DATA = {
    "e": "«القلم» معرفة لأن به «ال» التعريف، والنكرة هي التي تقبل «ال» مثل «قلم».",
    "s": "arabic",
    "u": null,
-   "id": "arabic-48"
+   "id": "arabic-48",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2540,7 +2825,8 @@ window.DATA = {
    "e": "«باب» اسم، و«يجري» فعل، و«في» و«ثم» حرفان.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-49"
+   "id": "arabic-49",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2556,7 +2842,8 @@ window.DATA = {
    "e": "همزة الوصل تُنطق في أول الكلام وتُحذف في الوصل، مثل «استمع» و«انطلق» و«ال» التعريف.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-50"
+   "id": "arabic-50",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2572,7 +2859,8 @@ window.DATA = {
    "e": "أسلوب التعجب يكون بـ«ما أجملَ» أو «أجملْ بـ»، ويعبّر عن الانبهار بشيء.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-51"
+   "id": "arabic-51",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2588,7 +2876,8 @@ window.DATA = {
    "e": "أسلوب النداء يبدأ بـ«يا» ويُطلب به إقبال المنادى، وهنا «يا أحمد».",
    "s": "arabic",
    "u": null,
-   "id": "arabic-52"
+   "id": "arabic-52",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2604,7 +2893,8 @@ window.DATA = {
    "e": "«لن» تنفي المضارع وتنصبه (لن يهملَ)، و«لم» تنفي المضارع وتجزمه، و«قد» و«سوف» لا تنصبان.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-53"
+   "id": "arabic-53",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2620,7 +2910,8 @@ window.DATA = {
    "e": "«لم» تجزم الفعل المضارع، وعلامة الجزم السكون.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-54"
+   "id": "arabic-54",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2636,7 +2927,8 @@ window.DATA = {
    "e": "تُكتب «إنشاء» بهمزة قطع في أولها وألف في آخرها، وهي كلمة اسمية تدل على الإنشاء والبناء.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-55"
+   "id": "arabic-55",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2652,7 +2944,8 @@ window.DATA = {
    "e": "الدرس يدور حول أن الاجتهاد وتطوير المهارات هما طريق النجاح وتحقيق الحلم.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-56"
+   "id": "arabic-56",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2668,7 +2961,8 @@ window.DATA = {
    "e": "«لا يقدر بثمن» تعني أن قيمته أكبر من أي مال، أي عظيمة جدًا (والمراد غالبًا العلم).",
    "s": "arabic",
    "u": null,
-   "id": "arabic-57"
+   "id": "arabic-57",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2684,7 +2978,8 @@ window.DATA = {
    "e": "النص يدعو الشباب إلى العمل والاجتهاد والاعتماد على أنفسهم لبناء المستقبل.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-58"
+   "id": "arabic-58",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2700,7 +2995,8 @@ window.DATA = {
    "e": "المبتدأ هو الاسم الذي نبدأ به الجملة الاسمية، وهنا «الحديقة»، و«أزهارها جميلة» جملة في محل رفع خبر.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-59"
+   "id": "arabic-59",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2716,7 +3012,8 @@ window.DATA = {
    "e": "الصحيح «استمع» بهمزة وصل لا تُكتب على ألف، لأنها من الفعل الخماسي.",
    "s": "arabic",
    "u": null,
-   "id": "arabic-60"
+   "id": "arabic-60",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2732,7 +3029,8 @@ window.DATA = {
    "l": "sc1",
    "s": "science",
    "u": null,
-   "id": "science-1"
+   "id": "science-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2748,7 +3046,8 @@ window.DATA = {
    "l": "sc1",
    "s": "science",
    "u": null,
-   "id": "science-2"
+   "id": "science-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2764,7 +3063,8 @@ window.DATA = {
    "l": "sc2",
    "s": "science",
    "u": null,
-   "id": "science-3"
+   "id": "science-3",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2780,7 +3080,8 @@ window.DATA = {
    "l": "sc3",
    "s": "science",
    "u": null,
-   "id": "science-4"
+   "id": "science-4",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2796,7 +3097,8 @@ window.DATA = {
    "l": "sc5",
    "s": "science",
    "u": null,
-   "id": "science-5"
+   "id": "science-5",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -2806,7 +3108,8 @@ window.DATA = {
    "l": "sc5",
    "s": "science",
    "u": null,
-   "id": "science-6"
+   "id": "science-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2822,7 +3125,8 @@ window.DATA = {
    "l": "sc6",
    "s": "science",
    "u": null,
-   "id": "science-7"
+   "id": "science-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2838,7 +3142,8 @@ window.DATA = {
    "l": "sc7",
    "s": "science",
    "u": null,
-   "id": "science-8"
+   "id": "science-8",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2854,7 +3159,8 @@ window.DATA = {
    "l": "sc9",
    "s": "science",
    "u": null,
-   "id": "science-9"
+   "id": "science-9",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -2864,7 +3170,8 @@ window.DATA = {
    "l": "sc10",
    "s": "science",
    "u": null,
-   "id": "science-10"
+   "id": "science-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2880,7 +3187,8 @@ window.DATA = {
    "l": "sc1",
    "s": "science",
    "u": null,
-   "id": "science-11"
+   "id": "science-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2896,7 +3204,8 @@ window.DATA = {
    "l": "sc4",
    "s": "science",
    "u": null,
-   "id": "science-12"
+   "id": "science-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2912,7 +3221,8 @@ window.DATA = {
    "l": "sc4",
    "s": "science",
    "u": null,
-   "id": "science-13"
+   "id": "science-13",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -2922,7 +3232,8 @@ window.DATA = {
    "l": "sc2",
    "s": "science",
    "u": null,
-   "id": "science-14"
+   "id": "science-14",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2938,7 +3249,8 @@ window.DATA = {
    "l": "sc3",
    "s": "science",
    "u": null,
-   "id": "science-15"
+   "id": "science-15",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2954,7 +3266,8 @@ window.DATA = {
    "l": "sc5",
    "s": "science",
    "u": null,
-   "id": "science-16"
+   "id": "science-16",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2970,7 +3283,8 @@ window.DATA = {
    "l": "sc6",
    "s": "science",
    "u": null,
-   "id": "science-17"
+   "id": "science-17",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -2980,7 +3294,8 @@ window.DATA = {
    "l": "sc7",
    "s": "science",
    "u": null,
-   "id": "science-18"
+   "id": "science-18",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -2996,7 +3311,8 @@ window.DATA = {
    "l": "sc9",
    "s": "science",
    "u": null,
-   "id": "science-19"
+   "id": "science-19",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3012,7 +3328,8 @@ window.DATA = {
    "l": "sc9",
    "s": "science",
    "u": null,
-   "id": "science-20"
+   "id": "science-20",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3028,7 +3345,8 @@ window.DATA = {
    "l": "sc1",
    "s": "science",
    "u": null,
-   "id": "science-21"
+   "id": "science-21",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -3038,7 +3356,8 @@ window.DATA = {
    "l": "sc1",
    "s": "science",
    "u": null,
-   "id": "science-22"
+   "id": "science-22",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3054,7 +3373,8 @@ window.DATA = {
    "l": "sc2",
    "s": "science",
    "u": null,
-   "id": "science-23"
+   "id": "science-23",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3070,7 +3390,8 @@ window.DATA = {
    "l": "sc3",
    "s": "science",
    "u": null,
-   "id": "science-24"
+   "id": "science-24",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3086,7 +3407,8 @@ window.DATA = {
    "l": "sc4",
    "s": "science",
    "u": null,
-   "id": "science-25"
+   "id": "science-25",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -3096,7 +3418,8 @@ window.DATA = {
    "l": "sc3",
    "s": "science",
    "u": null,
-   "id": "science-26"
+   "id": "science-26",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3112,7 +3435,8 @@ window.DATA = {
    "l": "sc6",
    "s": "science",
    "u": null,
-   "id": "science-27"
+   "id": "science-27",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3128,7 +3452,8 @@ window.DATA = {
    "l": "sc7",
    "s": "science",
    "u": null,
-   "id": "science-28"
+   "id": "science-28",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3144,7 +3469,8 @@ window.DATA = {
    "l": "sc9",
    "s": "science",
    "u": null,
-   "id": "science-29"
+   "id": "science-29",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3160,7 +3486,8 @@ window.DATA = {
    "l": "sc10",
    "s": "science",
    "u": null,
-   "id": "science-30"
+   "id": "science-30",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3176,7 +3503,8 @@ window.DATA = {
    "e": "احتراق الوقود ينتج ثاني أكسيد الكربون، وهو الغاز الذي يعكّر ماء الجير (ماء الجير الرائق) فيتجلى وجوده.",
    "s": "science",
    "u": null,
-   "id": "science-31"
+   "id": "science-31",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3192,7 +3520,8 @@ window.DATA = {
    "e": "الكوب يحبس الهواء، فيستهلك اللهب الأكسجين الموجود ويقل حتى ينطفئ لنقص الأكسجين.",
    "s": "science",
    "u": null,
-   "id": "science-32"
+   "id": "science-32",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3208,7 +3537,8 @@ window.DATA = {
    "e": "الأكسجين من المواد الداخلة في الاحتراق (المتفاعلات) وليس من النواتج. النواتج: ثاني أكسيد الكربون وبخار الماء والحرارة والضوء.",
    "s": "science",
    "u": null,
-   "id": "science-33"
+   "id": "science-33",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3224,7 +3554,8 @@ window.DATA = {
    "e": "الحويصلات الهوائية أكياس صغيرة جدرها رقيقة محاطة بشعيرات دموية، وفيها يأخذ الدم الأكسجين ويطرد ثاني أكسيد الكربون.",
    "s": "science",
    "u": null,
-   "id": "science-34"
+   "id": "science-34",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3240,7 +3571,8 @@ window.DATA = {
    "e": "في الشهيق ترتفع الأضلاع ويتسع القفص الصدري وينخفض الحجاب الحاجز، فيدخل الهواء إلى الرئتين.",
    "s": "science",
    "u": null,
-   "id": "science-35"
+   "id": "science-35",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3256,7 +3588,8 @@ window.DATA = {
    "e": "التنفس الخلوي يحتاج أكسجين وجلوكوز، وينتج طاقة وماء وثاني أكسيد كربون.",
    "s": "science",
    "u": null,
-   "id": "science-36"
+   "id": "science-36",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3272,7 +3605,8 @@ window.DATA = {
    "e": "لعاب الفم يحتوي إنزيمًا يحول النشا إلى سكر أبسط، وده بداية الهضم الكيميائي في الفم.",
    "s": "science",
    "u": null,
-   "id": "science-37"
+   "id": "science-37",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3288,7 +3622,8 @@ window.DATA = {
    "e": "الأمعاء الدقيقة طويلة وجدرها بها خملات تمتص الغذاء المهضوم إلى الدم.",
    "s": "science",
    "u": null,
-   "id": "science-38"
+   "id": "science-38",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3304,7 +3639,8 @@ window.DATA = {
    "e": "الصفراء تُفرز من الكبد وتُخزن في الحوصلة الصفراوية، وتساعد في هضم الدهون.",
    "s": "science",
    "u": null,
-   "id": "science-39"
+   "id": "science-39",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3320,7 +3656,8 @@ window.DATA = {
    "e": "الشرايين تحمل الدم من القلب إلى الجسم، والأوردة تعيده من الجسم إلى القلب.",
    "s": "science",
    "u": null,
-   "id": "science-40"
+   "id": "science-40",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3336,7 +3673,8 @@ window.DATA = {
    "e": "الكليتان تنقيان الدم من الفضلات السائلة والأملاح الزائدة وتخرجاها في صورة بول.",
    "s": "science",
    "u": null,
-   "id": "science-41"
+   "id": "science-41",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3352,7 +3690,8 @@ window.DATA = {
    "e": "القلب له أربع حجرات: أذينان وبطينان، وكل جانب منفصل بحاجز.",
    "s": "science",
    "u": null,
-   "id": "science-42"
+   "id": "science-42",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3368,7 +3707,8 @@ window.DATA = {
    "e": "الكلوروفيل موجود في البلاستيدات الخضراء داخل خلايا الورقة، وهو الذي يلتقط ضوء الشمس.",
    "s": "science",
    "u": null,
-   "id": "science-43"
+   "id": "science-43",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3384,7 +3724,8 @@ window.DATA = {
    "e": "البناء الضوئي يحتاج ماء من الجذور + ثاني أكسيد كربون من الهواء + ضوء الشمس الذي يلتقطه الكلوروفيل.",
    "s": "science",
    "u": null,
-   "id": "science-44"
+   "id": "science-44",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3400,7 +3741,8 @@ window.DATA = {
    "e": "النبات يستخدم ثاني أكسيد الكربون والماء لصناعة الغذاء (سكر)، وينتج الأكسجين ويطرده.",
    "s": "science",
    "u": null,
-   "id": "science-45"
+   "id": "science-45",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3416,7 +3758,8 @@ window.DATA = {
    "e": "النتح هو خروج بخار الماء من فتحات الثغور الموجودة في الأوراق.",
    "s": "science",
    "u": null,
-   "id": "science-46"
+   "id": "science-46",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3432,7 +3775,8 @@ window.DATA = {
    "e": "الحرارة والجو الجاف والرياح تزيد من خروج بخار الماء من الأوراق، فيزداد النتح.",
    "s": "science",
    "u": null,
-   "id": "science-47"
+   "id": "science-47",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3448,7 +3792,8 @@ window.DATA = {
    "e": "الجذور تمتص الماء من التربة، وينتقل لأعلى خلال ساق النبات إلى الأوراق، والنتح يساعد على سحبه.",
    "s": "science",
    "u": null,
-   "id": "science-48"
+   "id": "science-48",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3464,7 +3809,8 @@ window.DATA = {
    "e": "السلسلة الغذائية تبدأ دائمًا بالمنتج (النبات الأخضر) لأنه يصنع غذاءه بنفسه.",
    "s": "science",
    "u": null,
-   "id": "science-49"
+   "id": "science-49",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3480,7 +3826,8 @@ window.DATA = {
    "e": "المحللات كالفطريات والبكتيريا تحلل بقايا الكائنات الميتة وتعيد العناصر للتربة.",
    "s": "science",
    "u": null,
-   "id": "science-50"
+   "id": "science-50",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3496,7 +3843,8 @@ window.DATA = {
    "e": "النبات منتج، والجراد مستهلك أول، والضفدع مستهلك ثاني لأنه يتغذى على مستهلك أول، والثعبان مستهلك ثالث.",
    "s": "science",
    "u": null,
-   "id": "science-51"
+   "id": "science-51",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3512,7 +3860,8 @@ window.DATA = {
    "e": "الطحالب منتج، والسمك الصغير يتغذى عليها فهو المستهلك الأول، والسمك الكبير مستهلك ثاني.",
    "s": "science",
    "u": null,
-   "id": "science-52"
+   "id": "science-52",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3528,7 +3877,8 @@ window.DATA = {
    "e": "في الصحراء: النبات الصحراوي منتج، والأرنب البري مستهلك أول، والثعلب مستهلك ثاني يفترسه.",
    "s": "science",
    "u": null,
-   "id": "science-53"
+   "id": "science-53",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3544,7 +3894,8 @@ window.DATA = {
    "e": "النخيل نبات أخضر يصنع غذاءه بنفسه بالبناء الضوئي، فهو منتج تبدأ به السلسلة الغذائية في الواحة.",
    "s": "science",
    "u": null,
-   "id": "science-54"
+   "id": "science-54",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -3554,7 +3905,8 @@ window.DATA = {
    "e": "النباتات (الطحالب) هي بداية السلسلة الغذائية، فلو اختفت قلّ غذاء الأسماك الصغيرة وتأثرت السلسلة كلها.",
    "s": "science",
    "u": null,
-   "id": "science-55"
+   "id": "science-55",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3570,7 +3922,8 @@ window.DATA = {
    "e": "المذيب هو السائل الذي يذوب فيه غيره، وهنا الماء هو المذيب والسكر هو المذاب.",
    "s": "science",
    "u": null,
-   "id": "science-56"
+   "id": "science-56",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3586,7 +3939,8 @@ window.DATA = {
    "e": "المحلول المشبع هو الذي أذاب أقصى كمية ممكنة من المادة، وأي إضافة جديدة لن تذوب.",
    "s": "science",
    "u": null,
-   "id": "science-57"
+   "id": "science-57",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3602,7 +3956,8 @@ window.DATA = {
    "e": "الزيت لا يمتزج بالماء ولا يذوب فيه، ويطفو على السطح.",
    "s": "science",
    "u": null,
-   "id": "science-58"
+   "id": "science-58",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3618,7 +3973,8 @@ window.DATA = {
    "e": "الفلزات النشطة زي الزنك تتفاعل مع الأحماض المخففة وينتج غاز الهيدروجين (وبيظهر فقاعات).",
    "s": "science",
    "u": null,
-   "id": "science-59"
+   "id": "science-59",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3634,7 +3990,8 @@ window.DATA = {
    "e": "الصدأ تفاعل الحديد مع الأكسجين في وجود الرطوبة (الماء)، وده اللي بيخلي الحديد يتآكل.",
    "s": "science",
    "u": null,
-   "id": "science-60"
+   "id": "science-60",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3651,7 +4008,8 @@ window.DATA = {
    "e": "السلسلة: نبات (منتج) ← جراد (مستهلك أول) ← ضفدع (مستهلك ثاني) ← ثعبان (مستهلك ثالث). فالمستهلك الثاني هو الضفدع.",
    "s": "science",
    "u": null,
-   "id": "science-61"
+   "id": "science-61",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3668,7 +4026,8 @@ window.DATA = {
    "e": "الجذور تمتص الماء من التربة، ويصعد في الساق إلى الأوراق، والنتح من الأوراق يساعد على سحبه لأعلى.",
    "s": "science",
    "u": null,
-   "id": "science-62"
+   "id": "science-62",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3685,7 +4044,8 @@ window.DATA = {
    "e": "السهم الخارج من القلب نحو الجسم يمثل الشرايين، والسهم الراجع إلى القلب يمثل الأوردة.",
    "s": "science",
    "u": null,
-   "id": "science-63"
+   "id": "science-63",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3702,7 +4062,8 @@ window.DATA = {
    "e": "حرارة الشمس تبخر ماء البحر فيصعد بخارًا، ثم يتكاثف في السماء مكونًا السحاب وينزل مطرًا.",
    "s": "science",
    "u": null,
-   "id": "science-64"
+   "id": "science-64",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3719,7 +4080,8 @@ window.DATA = {
    "e": "العرق الوسطي (والعروق) أنابيب تنقل الماء والأملاح من الساق إلى كل أجزاء الورقة.",
    "s": "science",
    "u": null,
-   "id": "science-65"
+   "id": "science-65",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3736,7 +4098,8 @@ window.DATA = {
    "e": "لما يذوب الملح تمامًا في الماء ويتوزع فيه بالتساوي، الناتج محلول متجانس: الماء مذيب والملح مذاب.",
    "s": "science",
    "u": null,
-   "id": "science-66"
+   "id": "science-66",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3753,7 +4116,8 @@ window.DATA = {
    "e": "شروط الاحتراق الثلاثة هي: مادة قابلة للاحتراق + أكسجين + حرارة. الماء لا يساعد على الاحتراق بل يطفئه.",
    "s": "science",
    "u": null,
-   "id": "science-67"
+   "id": "science-67",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3769,7 +4133,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-1"
+   "id": "social-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3785,7 +4150,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-2"
+   "id": "social-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3801,7 +4167,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-3"
+   "id": "social-3",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -3811,7 +4178,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-4"
+   "id": "social-4",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3827,7 +4195,8 @@ window.DATA = {
    "l": "so2",
    "s": "social",
    "u": null,
-   "id": "social-5"
+   "id": "social-5",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3843,7 +4212,8 @@ window.DATA = {
    "l": "so2",
    "s": "social",
    "u": null,
-   "id": "social-6"
+   "id": "social-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3859,7 +4229,8 @@ window.DATA = {
    "l": "so3",
    "s": "social",
    "u": null,
-   "id": "social-7"
+   "id": "social-7",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -3869,7 +4240,8 @@ window.DATA = {
    "l": "so3",
    "s": "social",
    "u": null,
-   "id": "social-8"
+   "id": "social-8",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3885,7 +4257,8 @@ window.DATA = {
    "l": "so3",
    "s": "social",
    "u": null,
-   "id": "social-9"
+   "id": "social-9",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3901,7 +4274,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-10"
+   "id": "social-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3917,7 +4291,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-11"
+   "id": "social-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3933,7 +4308,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-12"
+   "id": "social-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3949,7 +4325,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-13"
+   "id": "social-13",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -3959,7 +4336,8 @@ window.DATA = {
    "l": "so3",
    "s": "social",
    "u": null,
-   "id": "social-14"
+   "id": "social-14",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3975,7 +4353,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-15"
+   "id": "social-15",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -3991,7 +4370,8 @@ window.DATA = {
    "l": "so2",
    "s": "social",
    "u": null,
-   "id": "social-16"
+   "id": "social-16",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -4001,7 +4381,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-17"
+   "id": "social-17",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4017,7 +4398,8 @@ window.DATA = {
    "l": "so3",
    "s": "social",
    "u": null,
-   "id": "social-18"
+   "id": "social-18",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4033,7 +4415,8 @@ window.DATA = {
    "l": "so3",
    "s": "social",
    "u": null,
-   "id": "social-19"
+   "id": "social-19",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -4043,7 +4426,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-20"
+   "id": "social-20",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4059,7 +4443,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-21"
+   "id": "social-21",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4075,7 +4460,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-22"
+   "id": "social-22",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -4085,7 +4471,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-23"
+   "id": "social-23",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4101,7 +4488,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-24"
+   "id": "social-24",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4117,7 +4505,8 @@ window.DATA = {
    "l": "so3",
    "s": "social",
    "u": null,
-   "id": "social-25"
+   "id": "social-25",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4133,7 +4522,8 @@ window.DATA = {
    "l": "so2",
    "s": "social",
    "u": null,
-   "id": "social-26"
+   "id": "social-26",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -4143,7 +4533,8 @@ window.DATA = {
    "l": "so3",
    "s": "social",
    "u": null,
-   "id": "social-27"
+   "id": "social-27",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4159,7 +4550,8 @@ window.DATA = {
    "l": "so1",
    "s": "social",
    "u": null,
-   "id": "social-28"
+   "id": "social-28",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4175,7 +4567,8 @@ window.DATA = {
    "l": "so3",
    "s": "social",
    "u": null,
-   "id": "social-29"
+   "id": "social-29",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4191,7 +4584,8 @@ window.DATA = {
    "l": "so2",
    "s": "social",
    "u": null,
-   "id": "social-30"
+   "id": "social-30",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4207,7 +4601,8 @@ window.DATA = {
    "e": "مضيق باب المندب يقع بين اليمن وجيبوتي ويربط البحر الأحمر بخليج عدن ثم المحيط الهندي.",
    "s": "social",
    "u": null,
-   "id": "social-31"
+   "id": "social-31",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4223,7 +4618,8 @@ window.DATA = {
    "e": "الوطن العربي يمتد في قارتين: أفريقيا (مصر والسودان ودول المغرب العربي) وآسيا (شبه الجزيرة العربية والهلال الخصيب).",
    "s": "social",
    "u": null,
-   "id": "social-32"
+   "id": "social-32",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4239,7 +4635,8 @@ window.DATA = {
    "e": "السعودية في شبه الجزيرة العربية بقارة آسيا، أما المغرب والجزائر وتونس ففي أفريقيا.",
    "s": "social",
    "u": null,
-   "id": "social-33"
+   "id": "social-33",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4255,7 +4652,8 @@ window.DATA = {
    "e": "الموقع الفلكي (خطوط العرض) والقرب أو البعد عن المسطحات المائية وارتفاع السطح عوامل تحدد مناخ كل منطقة.",
    "s": "social",
    "u": null,
-   "id": "social-34"
+   "id": "social-34",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4271,7 +4669,8 @@ window.DATA = {
    "e": "التصحر هو تدهور الأراضي الخصبة وتحولها لأرض صحراوية بسبب الجفاف والرعي الجائر وقطع الأشجار.",
    "s": "social",
    "u": null,
-   "id": "social-35"
+   "id": "social-35",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4287,7 +4686,8 @@ window.DATA = {
    "e": "الرعي الجائر وقطع الأشجار والجفاف وسوء استخدام الأرض من أهم أسباب التصحر.",
    "s": "social",
    "u": null,
-   "id": "social-36"
+   "id": "social-36",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4303,7 +4703,8 @@ window.DATA = {
    "e": "السيول تدفق مفاجئ لمياه الأمطار الغزيرة في الوديان، وقد تسبب أضرارًا في المدن والطرق.",
    "s": "social",
    "u": null,
-   "id": "social-37"
+   "id": "social-37",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4319,7 +4720,8 @@ window.DATA = {
    "e": "البحر المتوسط يحد مصر وليبيا وتونس والجزائر والمغرب من الشمال.",
    "s": "social",
    "u": null,
-   "id": "social-38"
+   "id": "social-38",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4335,7 +4737,8 @@ window.DATA = {
    "e": "المغرب وموريتانيا على المحيط الأطلسي، بينما مصر والسعودية والعراق لا تطل عليه.",
    "s": "social",
    "u": null,
-   "id": "social-39"
+   "id": "social-39",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4351,7 +4754,8 @@ window.DATA = {
    "e": "جبل توبقال في المغرب هو أعلى قمة في الوطن العربي (يبلغ ارتفاعه نحو ٤١٦٧ مترًا).",
    "s": "social",
    "u": null,
-   "id": "social-40"
+   "id": "social-40",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4367,7 +4771,8 @@ window.DATA = {
    "e": "قناة السويس تربط البحر المتوسط بالبحر الأحمر، وهي أهم ممر ملاحي في مصر والعالم.",
    "s": "social",
    "u": null,
-   "id": "social-41"
+   "id": "social-41",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -4377,7 +4782,8 @@ window.DATA = {
    "e": "كل دول الوطن العربي تقع شمال خط الاستواء، أي في نصف الكرة الشمالي.",
    "s": "social",
    "u": null,
-   "id": "social-42"
+   "id": "social-42",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4393,7 +4799,8 @@ window.DATA = {
    "e": "نزل الوحي في غار حراء بجبل النور قرب مكة، وأول ما نزل «اقرأ باسم ربك الذي خلق».",
    "s": "social",
    "u": null,
-   "id": "social-43"
+   "id": "social-43",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4409,7 +4816,8 @@ window.DATA = {
    "e": "أبو بكر الصديق أول من أسلم من الرجال الأحرار، وعلي أول من أسلم من الصبيان، وخديجة أول من أسلم من النساء.",
    "s": "social",
    "u": null,
-   "id": "social-44"
+   "id": "social-44",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4425,7 +4833,8 @@ window.DATA = {
    "e": "خلافة الخلفاء الراشدين استمرت نحو ثلاثين سنة، من أبي بكر إلى علي بن أبي طالب رضي الله عنهم.",
    "s": "social",
    "u": null,
-   "id": "social-45"
+   "id": "social-45",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4441,7 +4850,8 @@ window.DATA = {
    "e": "الأمويون اتخذوا دمشق عاصمة لهم، أما بغداد فبناها العباسيون.",
    "s": "social",
    "u": null,
-   "id": "social-46"
+   "id": "social-46",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4457,7 +4867,8 @@ window.DATA = {
    "e": "الخليفة العباسي أبو جعفر المنصور بنى بغداد، وأصبحت مركز العلم والثقافة في العالم.",
    "s": "social",
    "u": null,
-   "id": "social-47"
+   "id": "social-47",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4473,7 +4884,8 @@ window.DATA = {
    "e": "مصر فُتحت في عهد عمر بن الخطاب بقيادة عمرو بن العاص سنة ٢٠ هجرية.",
    "s": "social",
    "u": null,
-   "id": "social-48"
+   "id": "social-48",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4489,7 +4901,8 @@ window.DATA = {
    "e": "القمح أهم محاصيل الحبوب في مصر، وتزرع أيضًا الأرز والذرة.",
    "s": "social",
    "u": null,
-   "id": "social-49"
+   "id": "social-49",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4505,7 +4918,8 @@ window.DATA = {
    "e": "القطن المصري طويل التيلة مشهور عالميًا بجودته ويسمى «الذهب الأبيض».",
    "s": "social",
    "u": null,
-   "id": "social-50"
+   "id": "social-50",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4521,7 +4935,8 @@ window.DATA = {
    "e": "الثروة السمكية في مصر تعتمد على البحر المتوسط والبحر الأحمر والبحيرات (زي قارون والمنزلة) والمزارع السمكية.",
    "s": "social",
    "u": null,
-   "id": "social-51"
+   "id": "social-51",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4537,7 +4952,8 @@ window.DATA = {
    "e": "البترول والغاز الطبيعي من أهم مصادر الطاقة في الوطن العربي، بالإضافة للطاقة الشمسية وطاقة الرياح.",
    "s": "social",
    "u": null,
-   "id": "social-52"
+   "id": "social-52",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4553,7 +4969,8 @@ window.DATA = {
    "e": "مصر فيها آثار فرعونية وإسلامية وقبطية، ومناخ معتدل، وشواطئ على البحرين، وكلها تجذب السياح.",
    "s": "social",
    "u": null,
-   "id": "social-53"
+   "id": "social-53",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4569,7 +4986,8 @@ window.DATA = {
    "e": "الأقصر وأسوان فيهما معابد ومقابر فرعونية زي الكرنك وأبو سمبل، وهما من أهم مراكز السياحة الثقافية.",
    "s": "social",
    "u": null,
-   "id": "social-54"
+   "id": "social-54",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4585,7 +5003,8 @@ window.DATA = {
    "e": "التنمية الاقتصادية تعني زيادة الإنتاج في الزراعة والصناعة والخدمات مع تحسين مستوى معيشة الناس.",
    "s": "social",
    "u": null,
-   "id": "social-55"
+   "id": "social-55",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4601,7 +5020,8 @@ window.DATA = {
    "e": "البتروكيماويات تُصنع من مشتقات البترول، أما الغزل والنسيج فتقوم على القطن.",
    "s": "social",
    "u": null,
-   "id": "social-56"
+   "id": "social-56",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4617,7 +5037,8 @@ window.DATA = {
    "e": "النيل المصدر الرئيسي للمياه العذبة في مصر، ويعتمد عليه نحو ٩٥٪ من الزراعة والشرب والملاحة النهرية.",
    "s": "social",
    "u": null,
-   "id": "social-57"
+   "id": "social-57",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4633,7 +5054,8 @@ window.DATA = {
    "e": "المدن الساحلية تعتمد على صيد الأسماك والملاحة البحرية والموانئ والتجارة.",
    "s": "social",
    "u": null,
-   "id": "social-58"
+   "id": "social-58",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -4643,7 +5065,8 @@ window.DATA = {
    "e": "تربية الأغنام والأبقار والإبل من الأنشطة الاقتصادية المهمة في الوطن العربي، وتوفر اللحوم والألبان والجلود.",
    "s": "social",
    "u": null,
-   "id": "social-59"
+   "id": "social-59",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4659,7 +5082,8 @@ window.DATA = {
    "e": "تونس وسوريا وفلسطين والأردن من أشهر الدول العربية في زراعة الزيتون وإنتاج زيت الزيتون.",
    "s": "social",
    "u": null,
-   "id": "social-60"
+   "id": "social-60",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4675,7 +5099,8 @@ window.DATA = {
    "l": "en1",
    "s": "english",
    "u": null,
-   "id": "english-1"
+   "id": "english-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4691,7 +5116,8 @@ window.DATA = {
    "l": "en1",
    "s": "english",
    "u": null,
-   "id": "english-2"
+   "id": "english-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4707,7 +5133,8 @@ window.DATA = {
    "l": "en3",
    "s": "english",
    "u": null,
-   "id": "english-3"
+   "id": "english-3",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4723,7 +5150,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-4"
+   "id": "english-4",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4739,7 +5167,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-5"
+   "id": "english-5",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4755,7 +5184,8 @@ window.DATA = {
    "l": "en5",
    "s": "english",
    "u": null,
-   "id": "english-6"
+   "id": "english-6",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -4765,7 +5195,8 @@ window.DATA = {
    "l": "en2",
    "s": "english",
    "u": null,
-   "id": "english-7"
+   "id": "english-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4781,7 +5212,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-8"
+   "id": "english-8",
+   "g": "g6"
   },
   {
    "t": "type",
@@ -4792,7 +5224,8 @@ window.DATA = {
    "l": "en1",
    "s": "english",
    "u": null,
-   "id": "english-9"
+   "id": "english-9",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4808,7 +5241,8 @@ window.DATA = {
    "l": "en5",
    "s": "english",
    "u": null,
-   "id": "english-10"
+   "id": "english-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4824,7 +5258,8 @@ window.DATA = {
    "l": "en2",
    "s": "english",
    "u": null,
-   "id": "english-11"
+   "id": "english-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4840,7 +5275,8 @@ window.DATA = {
    "l": "en5",
    "s": "english",
    "u": null,
-   "id": "english-12"
+   "id": "english-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4856,7 +5292,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-13"
+   "id": "english-13",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -4866,7 +5303,8 @@ window.DATA = {
    "l": "en3",
    "s": "english",
    "u": null,
-   "id": "english-14"
+   "id": "english-14",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4882,7 +5320,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-15"
+   "id": "english-15",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4898,7 +5337,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-16"
+   "id": "english-16",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4914,7 +5354,8 @@ window.DATA = {
    "l": "en5",
    "s": "english",
    "u": null,
-   "id": "english-17"
+   "id": "english-17",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -4924,7 +5365,8 @@ window.DATA = {
    "l": "en1",
    "s": "english",
    "u": null,
-   "id": "english-18"
+   "id": "english-18",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4940,7 +5382,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-19"
+   "id": "english-19",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4956,7 +5399,8 @@ window.DATA = {
    "l": "en2",
    "s": "english",
    "u": null,
-   "id": "english-20"
+   "id": "english-20",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4972,7 +5416,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-21"
+   "id": "english-21",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -4988,7 +5433,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-22"
+   "id": "english-22",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -4998,7 +5444,8 @@ window.DATA = {
    "l": "en3",
    "s": "english",
    "u": null,
-   "id": "english-23"
+   "id": "english-23",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5014,7 +5461,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-24"
+   "id": "english-24",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5030,7 +5478,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-25"
+   "id": "english-25",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5046,7 +5495,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-26"
+   "id": "english-26",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -5056,7 +5506,8 @@ window.DATA = {
    "l": "en1",
    "s": "english",
    "u": null,
-   "id": "english-27"
+   "id": "english-27",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5072,7 +5523,8 @@ window.DATA = {
    "l": "en5",
    "s": "english",
    "u": null,
-   "id": "english-28"
+   "id": "english-28",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5088,7 +5540,8 @@ window.DATA = {
    "l": "en1",
    "s": "english",
    "u": null,
-   "id": "english-29"
+   "id": "english-29",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5104,7 +5557,8 @@ window.DATA = {
    "l": "en4",
    "s": "english",
    "u": null,
-   "id": "english-30"
+   "id": "english-30",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5120,7 +5574,8 @@ window.DATA = {
    "e": "Ras Mohamed National Park is in South Sinai on the Red Sea coast, famous for its coral reefs.",
    "s": "english",
    "u": null,
-   "id": "english-31"
+   "id": "english-31",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5136,7 +5591,8 @@ window.DATA = {
    "e": "«Hot» means very warm; its opposite is «cold».",
    "s": "english",
    "u": null,
-   "id": "english-32"
+   "id": "english-32",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5152,7 +5608,8 @@ window.DATA = {
    "e": "A desert is a dry place with little rain — like the Western Desert in Egypt.",
    "s": "english",
    "u": null,
-   "id": "english-33"
+   "id": "english-33",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5168,7 +5625,8 @@ window.DATA = {
    "e": "A tree is a tall plant. Palm trees grow in Egypt and give dates.",
    "s": "english",
    "u": null,
-   "id": "english-34"
+   "id": "english-34",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5184,7 +5642,8 @@ window.DATA = {
    "e": "Animals that live in the sea are marine animals, like fish, dolphins and turtles.",
    "s": "english",
    "u": null,
-   "id": "english-35"
+   "id": "english-35",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5200,7 +5659,8 @@ window.DATA = {
    "e": "The Red Sea is famous for coral reefs and colourful fish, which attract divers from all over the world.",
    "s": "english",
    "u": null,
-   "id": "english-36"
+   "id": "english-36",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5216,7 +5676,8 @@ window.DATA = {
    "e": "A community builder helps the people around him and makes his town a better place — like a doctor, a teacher or a volunteer.",
    "s": "english",
    "u": null,
-   "id": "english-37"
+   "id": "english-37",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5232,7 +5693,8 @@ window.DATA = {
    "e": "«Save» means not to waste. We save water and electricity to protect our resources.",
    "s": "english",
    "u": null,
-   "id": "english-38"
+   "id": "english-38",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5248,7 +5710,8 @@ window.DATA = {
    "e": "Water, air, sunlight and soil are natural resources. Phones, cars and books are made by people.",
    "s": "english",
    "u": null,
-   "id": "english-39"
+   "id": "english-39",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5264,7 +5727,8 @@ window.DATA = {
    "e": "Solar power comes from the sun (solar = relating to the sun).",
    "s": "english",
    "u": null,
-   "id": "english-40"
+   "id": "english-40",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5280,7 +5744,8 @@ window.DATA = {
    "e": "Keeping the street clean is community work — work that helps everyone in the neighbourhood.",
    "s": "english",
    "u": null,
-   "id": "english-41"
+   "id": "english-41",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5296,7 +5761,8 @@ window.DATA = {
    "e": "Wind is renewable: it comes again and again. Oil, coal and petrol are not renewable.",
    "s": "english",
    "u": null,
-   "id": "english-42"
+   "id": "english-42",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5312,7 +5778,8 @@ window.DATA = {
    "e": "«Made in Egypt» tells us the product was manufactured (made) in Egypt.",
    "s": "english",
    "u": null,
-   "id": "english-43"
+   "id": "english-43",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5328,7 +5795,8 @@ window.DATA = {
    "e": "Egyptian cotton is famous for its high quality and long fibres.",
    "s": "english",
    "u": null,
-   "id": "english-44"
+   "id": "english-44",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5344,7 +5812,8 @@ window.DATA = {
    "e": "A water saver uses water carefully and does not waste it.",
    "s": "english",
    "u": null,
-   "id": "english-45"
+   "id": "english-45",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5360,7 +5829,8 @@ window.DATA = {
    "e": "Taking shorter showers and closing the tap while brushing your teeth are good ways to save water.",
    "s": "english",
    "u": null,
-   "id": "english-46"
+   "id": "english-46",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5376,7 +5846,8 @@ window.DATA = {
    "e": "Kilim, pottery, glass and copper work are traditional Egyptian handcrafts made by skilled workers.",
    "s": "english",
    "u": null,
-   "id": "english-47"
+   "id": "english-47",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5392,7 +5863,8 @@ window.DATA = {
    "e": "Drip irrigation sends water straight to the plant's roots, so it saves a lot of water.",
    "s": "english",
    "u": null,
-   "id": "english-48"
+   "id": "english-48",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5408,7 +5880,8 @@ window.DATA = {
    "e": "With he/she/it in the present simple we add «s» to the verb: she goes.",
    "s": "english",
    "u": null,
-   "id": "english-49"
+   "id": "english-49",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5424,7 +5897,8 @@ window.DATA = {
    "e": "«Yesterday» means past, so we use the past simple: played.",
    "s": "english",
    "u": null,
-   "id": "english-50"
+   "id": "english-50",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5440,7 +5914,8 @@ window.DATA = {
    "e": "We use «since» with a point in time (٢٠١٩) and «for» with a period (for five years).",
    "s": "english",
    "u": null,
-   "id": "english-51"
+   "id": "english-51",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5456,7 +5931,8 @@ window.DATA = {
    "e": "«Books» is plural, so we use «are»: there are many books.",
    "s": "english",
    "u": null,
-   "id": "english-52"
+   "id": "english-52",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5472,7 +5948,8 @@ window.DATA = {
    "e": "An action in progress in the past interrupted by another action uses the past continuous: were watching.",
    "s": "english",
    "u": null,
-   "id": "english-53"
+   "id": "english-53",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5488,7 +5965,8 @@ window.DATA = {
    "e": "Words ending in s, x, ch or sh take «es»: box → boxes.",
    "s": "english",
    "u": null,
-   "id": "english-54"
+   "id": "english-54",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5504,7 +5982,8 @@ window.DATA = {
    "e": "Some words ending in «f» change to «ves»: leaf → leaves, knife → knives.",
    "s": "english",
    "u": null,
-   "id": "english-55"
+   "id": "english-55",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5520,7 +5999,8 @@ window.DATA = {
    "e": "«Ancient» means very old; its opposite is «modern».",
    "s": "english",
    "u": null,
-   "id": "english-56"
+   "id": "english-56",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5536,7 +6016,8 @@ window.DATA = {
    "e": "«He» takes «was» in the past continuous: he was playing.",
    "s": "english",
    "u": null,
-   "id": "english-57"
+   "id": "english-57",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5552,7 +6033,8 @@ window.DATA = {
    "e": "We use «on» with days: on Sunday. We use «in» with months/years and «at» with times.",
    "s": "english",
    "u": null,
-   "id": "english-58"
+   "id": "english-58",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5568,7 +6050,8 @@ window.DATA = {
    "e": "«Child» has an irregular plural: children.",
    "s": "english",
    "u": null,
-   "id": "english-59"
+   "id": "english-59",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5584,7 +6067,8 @@ window.DATA = {
    "e": "With he/she/it in the negative present we use doesn't + base verb: she doesn't like.",
    "s": "english",
    "u": null,
-   "id": "english-60"
+   "id": "english-60",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5600,7 +6084,8 @@ window.DATA = {
    "l": "ic1",
    "s": "ict",
    "u": null,
-   "id": "ict-1"
+   "id": "ict-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5616,7 +6101,8 @@ window.DATA = {
    "l": "ic1",
    "s": "ict",
    "u": null,
-   "id": "ict-2"
+   "id": "ict-2",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -5626,7 +6112,8 @@ window.DATA = {
    "l": "ic4",
    "s": "ict",
    "u": null,
-   "id": "ict-3"
+   "id": "ict-3",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5642,7 +6129,8 @@ window.DATA = {
    "l": "ic3",
    "s": "ict",
    "u": null,
-   "id": "ict-4"
+   "id": "ict-4",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5658,7 +6146,8 @@ window.DATA = {
    "l": "ic2",
    "s": "ict",
    "u": null,
-   "id": "ict-5"
+   "id": "ict-5",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -5668,7 +6157,8 @@ window.DATA = {
    "l": "ic4",
    "s": "ict",
    "u": null,
-   "id": "ict-6"
+   "id": "ict-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5684,7 +6174,8 @@ window.DATA = {
    "l": "ic3",
    "s": "ict",
    "u": null,
-   "id": "ict-7"
+   "id": "ict-7",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5700,7 +6191,8 @@ window.DATA = {
    "l": "ic4",
    "s": "ict",
    "u": null,
-   "id": "ict-8"
+   "id": "ict-8",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -5710,7 +6202,8 @@ window.DATA = {
    "l": "ic6",
    "s": "ict",
    "u": null,
-   "id": "ict-9"
+   "id": "ict-9",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5726,7 +6219,8 @@ window.DATA = {
    "l": "ic1",
    "s": "ict",
    "u": null,
-   "id": "ict-10"
+   "id": "ict-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5742,7 +6236,8 @@ window.DATA = {
    "l": "ic1",
    "s": "ict",
    "u": null,
-   "id": "ict-11"
+   "id": "ict-11",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -5752,7 +6247,8 @@ window.DATA = {
    "l": "ic4",
    "s": "ict",
    "u": null,
-   "id": "ict-12"
+   "id": "ict-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5768,7 +6264,8 @@ window.DATA = {
    "l": "ic4",
    "s": "ict",
    "u": null,
-   "id": "ict-13"
+   "id": "ict-13",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5784,7 +6281,8 @@ window.DATA = {
    "l": "ic6",
    "s": "ict",
    "u": null,
-   "id": "ict-14"
+   "id": "ict-14",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5800,7 +6298,8 @@ window.DATA = {
    "l": "ic1",
    "s": "ict",
    "u": null,
-   "id": "ict-15"
+   "id": "ict-15",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -5810,7 +6309,8 @@ window.DATA = {
    "l": "ic1",
    "s": "ict",
    "u": null,
-   "id": "ict-16"
+   "id": "ict-16",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5826,7 +6326,8 @@ window.DATA = {
    "l": "ic4",
    "s": "ict",
    "u": null,
-   "id": "ict-17"
+   "id": "ict-17",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5842,7 +6343,8 @@ window.DATA = {
    "l": "ic6",
    "s": "ict",
    "u": null,
-   "id": "ict-18"
+   "id": "ict-18",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -5852,7 +6354,8 @@ window.DATA = {
    "l": "ic2",
    "s": "ict",
    "u": null,
-   "id": "ict-19"
+   "id": "ict-19",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5868,7 +6371,8 @@ window.DATA = {
    "l": "ic2",
    "s": "ict",
    "u": null,
-   "id": "ict-20"
+   "id": "ict-20",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5884,7 +6388,8 @@ window.DATA = {
    "l": "ic1",
    "s": "ict",
    "u": null,
-   "id": "ict-21"
+   "id": "ict-21",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5900,7 +6405,8 @@ window.DATA = {
    "l": "ic1",
    "s": "ict",
    "u": null,
-   "id": "ict-22"
+   "id": "ict-22",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -5910,7 +6416,8 @@ window.DATA = {
    "l": "ic4",
    "s": "ict",
    "u": null,
-   "id": "ict-23"
+   "id": "ict-23",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5926,7 +6433,8 @@ window.DATA = {
    "l": "ic5",
    "s": "ict",
    "u": null,
-   "id": "ict-24"
+   "id": "ict-24",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5942,7 +6450,8 @@ window.DATA = {
    "l": "ic4",
    "s": "ict",
    "u": null,
-   "id": "ict-25"
+   "id": "ict-25",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -5952,7 +6461,8 @@ window.DATA = {
    "l": "ic3",
    "s": "ict",
    "u": null,
-   "id": "ict-26"
+   "id": "ict-26",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5968,7 +6478,8 @@ window.DATA = {
    "l": "ic2",
    "s": "ict",
    "u": null,
-   "id": "ict-27"
+   "id": "ict-27",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -5984,7 +6495,8 @@ window.DATA = {
    "l": "ic2",
    "s": "ict",
    "u": null,
-   "id": "ict-28"
+   "id": "ict-28",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -5994,7 +6506,8 @@ window.DATA = {
    "l": "ic6",
    "s": "ict",
    "u": null,
-   "id": "ict-29"
+   "id": "ict-29",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6010,7 +6523,8 @@ window.DATA = {
    "l": "ic3",
    "s": "ict",
    "u": null,
-   "id": "ict-30"
+   "id": "ict-30",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6026,7 +6540,8 @@ window.DATA = {
    "e": "الشبكة المحلية (LAN) تربط الأجهزة في مكان محدود زي مبنى أو مدرسة، أما WAN فتربط بين مدن ودول.",
    "s": "ict",
    "u": null,
-   "id": "ict-31"
+   "id": "ict-31",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6042,7 +6557,8 @@ window.DATA = {
    "e": "الراوتر يستقبل الإنترنت من مزود الخدمة ويوزعه على الأجهزة بالكابل أو الواي فاي.",
    "s": "ict",
    "u": null,
-   "id": "ict-32"
+   "id": "ict-32",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6058,7 +6574,8 @@ window.DATA = {
    "e": "الواي فاي ينقل البيانات لاسلكيًا عبر موجات راديو، لكنه محتاج راوتر وكهرباء وإنترنت.",
    "s": "ict",
    "u": null,
-   "id": "ict-33"
+   "id": "ict-33",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6074,7 +6591,8 @@ window.DATA = {
    "e": "عنوان البريد يتكون من اسم المستخدم ثم @ ثم اسم الموقع ثم .com أو غيره.",
    "s": "ict",
    "u": null,
-   "id": "ict-34"
+   "id": "ict-34",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6090,7 +6608,8 @@ window.DATA = {
    "e": "jpg وpng من امتدادات الصور، وtxt نصوص، وdocx مستندات، وmp٣ صوت.",
    "s": "ict",
    "u": null,
-   "id": "ict-35"
+   "id": "ict-35",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6106,7 +6625,8 @@ window.DATA = {
    "e": "التحديثات تسد ثغرات الأمان وتصلح الأخطاء وتحسّن أداء البرامج.",
    "s": "ict",
    "u": null,
-   "id": "ict-36"
+   "id": "ict-36",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6122,7 +6642,8 @@ window.DATA = {
    "e": "الفلاشة والقرص الصلب من وحدات التخزين التي تحفظ البيانات بشكل دائم.",
    "s": "ict",
    "u": null,
-   "id": "ict-37"
+   "id": "ict-37",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6138,7 +6659,8 @@ window.DATA = {
    "e": "محركات البحث زي Google وBing من أدوات البحث الرقمي التي تساعدنا نلاقي المعلومات على الإنترنت.",
    "s": "ict",
    "u": null,
-   "id": "ict-38"
+   "id": "ict-38",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6154,7 +6676,8 @@ window.DATA = {
    "e": "التحقق من المعلومة يكون بمقارنتها بأكثر من مصدر موثوق، ويفضل مصادر رسمية أو تعليمية.",
    "s": "ict",
    "u": null,
-   "id": "ict-39"
+   "id": "ict-39",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6170,7 +6693,8 @@ window.DATA = {
    "e": "HTML لغة بناء هيكل صفحات الويب، وتُستخدم مع CSS للتنسيق وJavaScript للتفاعل.",
    "s": "ict",
    "u": null,
-   "id": "ict-40"
+   "id": "ict-40",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6186,7 +6710,8 @@ window.DATA = {
    "e": "محرك البحث برنامج يفهرس صفحات الإنترنت ويساعدك تلاقي المعلومة بكلمة بحث.",
    "s": "ict",
    "u": null,
-   "id": "ict-41"
+   "id": "ict-41",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6202,7 +6727,8 @@ window.DATA = {
    "e": "كلمة المرور القوية طويلة وفيها حروف كبيرة وصغيرة وأرقام ورموز، ومش كلمة شائعة.",
    "s": "ict",
    "u": null,
-   "id": "ict-42"
+   "id": "ict-42",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6218,7 +6744,8 @@ window.DATA = {
    "e": "النسخ الاحتياطي هو حفظ نسخة من الملفات في مكان آخر، عشان لو ضاعت أو تلفت نقدر نرجّعها.",
    "s": "ict",
    "u": null,
-   "id": "ict-43"
+   "id": "ict-43",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6234,7 +6761,8 @@ window.DATA = {
    "e": "استخدام كلمة واحدة لكل الحسابات خطر: لو تسربت في موقع واحد، تصبح كل حساباتك مكشوفة.",
    "s": "ict",
    "u": null,
-   "id": "ict-44"
+   "id": "ict-44",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6250,7 +6778,8 @@ window.DATA = {
    "e": "لا تشارك كلمة المرور مع أحد، والرسائل اللي بتطلب بياناتك غالبًا محاولة تصيد، فلازم نحذر ونخبر مسؤولًا.",
    "s": "ict",
    "u": null,
-   "id": "ict-45"
+   "id": "ict-45",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6266,7 +6795,8 @@ window.DATA = {
    "e": "الجلوس الطويل أمام الشاشات يسبب إجهاد العين وقلة التركيز والحركة، ويؤثر على النوم والدراسة.",
    "s": "ict",
    "u": null,
-   "id": "ict-46"
+   "id": "ict-46",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6282,7 +6812,8 @@ window.DATA = {
    "e": "تنظيم الوقت وعدم مشاركة البيانات الشخصية أو معلومات الدفع مع لاعبين مجهولين يحمي الطفل.",
    "s": "ict",
    "u": null,
-   "id": "ict-47"
+   "id": "ict-47",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6298,7 +6829,8 @@ window.DATA = {
    "e": "السيارات ذاتية القيادة والطائرات بدون طيار والروبوتات أمثلة على تكنولوجيا مستقبلية.",
    "s": "ict",
    "u": null,
-   "id": "ict-48"
+   "id": "ict-48",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6314,7 +6846,8 @@ window.DATA = {
    "e": "أجهزة النطق والكراسي المتحركة الذكية وقارئات الشاشة تساعد ذوي الاحتياجات الخاصة على التعلم والتواصل.",
    "s": "ict",
    "u": null,
-   "id": "ict-49"
+   "id": "ict-49",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6330,7 +6863,8 @@ window.DATA = {
    "e": "الحوسبة السحابية تعني استخدام خدمات وتخزين على سيرفرات بعيدة عبر الإنترنت، زي Google Drive وiCloud.",
    "s": "ict",
    "u": null,
-   "id": "ict-50"
+   "id": "ict-50",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6346,7 +6880,8 @@ window.DATA = {
    "e": "التخزين السحابي يتيح لك فتح ملفاتك من أي جهاز، ويعمل نسخة احتياطية تلقائية.",
    "s": "ict",
    "u": null,
-   "id": "ict-51"
+   "id": "ict-51",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6362,7 +6897,8 @@ window.DATA = {
    "e": "البريد الإلكتروني ومحركات البحث والترجمة والخرائط من خدمات الإنترنت التي نستخدمها كل يوم.",
    "s": "ict",
    "u": null,
-   "id": "ict-52"
+   "id": "ict-52",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6378,7 +6914,8 @@ window.DATA = {
    "e": "الطابعة والشاشة والسماعة وحدات إخراج تُظهر نتيجة العمل، أما الماسح ولوحة المفاتيح والفأرة فوحدات إدخال.",
    "s": "ict",
    "u": null,
-   "id": "ict-53"
+   "id": "ict-53",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6394,7 +6931,8 @@ window.DATA = {
    "e": "الكلمات المفتاحية المحددة تجيب نتائج أدق من الجمل الطويلة أو الحروف العشوائية.",
    "s": "ict",
    "u": null,
-   "id": "ict-54"
+   "id": "ict-54",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6410,7 +6948,8 @@ window.DATA = {
    "e": "الملفات المرفقة من مصادر مجهولة قد تحمل فيروسات، فلازم نتأكد من المرسل ونفحص الملف قبل الفتح.",
    "s": "ict",
    "u": null,
-   "id": "ict-55"
+   "id": "ict-55",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6426,7 +6965,8 @@ window.DATA = {
    "e": "التداول المالي الإلكتروني هو إتمام عمليات الشراء والبيع والدفع عبر الإنترنت، ويحتاج وعيًا بأمان البيانات.",
    "s": "ict",
    "u": null,
-   "id": "ict-56"
+   "id": "ict-56",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6442,7 +6982,8 @@ window.DATA = {
    "e": "الذكاء الاصطناعي فرع من علوم الحاسب يجعل الآلة تتعلم وتحلل وتقرر، زي المساعدات الصوتية والترجمة الآلية.",
    "s": "ict",
    "u": null,
-   "id": "ict-57"
+   "id": "ict-57",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6458,7 +6999,8 @@ window.DATA = {
    "e": "سلة المحذوفات تحفظ الملف مؤقتًا قبل الحذف النهائي، وبعد تفريغها يصعب استرجاع الملف.",
    "s": "ict",
    "u": null,
-   "id": "ict-58"
+   "id": "ict-58",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6474,7 +7016,8 @@ window.DATA = {
    "e": "التصميم الواضح يسهّل القراءة والتنقل، خصوصًا للأطفال وكبار السن وذوي الاحتياجات الخاصة.",
    "s": "ict",
    "u": null,
-   "id": "ict-59"
+   "id": "ict-59",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6490,7 +7033,8 @@ window.DATA = {
    "e": "الشبكة هي اتصال جهازين أو أكثر لتبادل البيانات والموارد مثل الطابعة والملفات.",
    "s": "ict",
    "u": null,
-   "id": "ict-60"
+   "id": "ict-60",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6506,7 +7050,8 @@ window.DATA = {
    "l": "is2",
    "s": "islamic",
    "u": null,
-   "id": "islamic-1"
+   "id": "islamic-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6522,7 +7067,8 @@ window.DATA = {
    "l": "is1",
    "s": "islamic",
    "u": null,
-   "id": "islamic-2"
+   "id": "islamic-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6538,7 +7084,8 @@ window.DATA = {
    "l": "is3",
    "s": "islamic",
    "u": null,
-   "id": "islamic-3"
+   "id": "islamic-3",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6554,7 +7101,8 @@ window.DATA = {
    "l": "is3",
    "s": "islamic",
    "u": null,
-   "id": "islamic-4"
+   "id": "islamic-4",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6570,7 +7118,8 @@ window.DATA = {
    "l": "is2",
    "s": "islamic",
    "u": null,
-   "id": "islamic-5"
+   "id": "islamic-5",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6586,7 +7135,8 @@ window.DATA = {
    "l": "is1",
    "s": "islamic",
    "u": null,
-   "id": "islamic-6"
+   "id": "islamic-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6602,7 +7152,8 @@ window.DATA = {
    "l": "is3",
    "s": "islamic",
    "u": null,
-   "id": "islamic-7"
+   "id": "islamic-7",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -6612,7 +7163,8 @@ window.DATA = {
    "l": "is4",
    "s": "islamic",
    "u": null,
-   "id": "islamic-8"
+   "id": "islamic-8",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6628,7 +7180,8 @@ window.DATA = {
    "l": "is3",
    "s": "islamic",
    "u": null,
-   "id": "islamic-9"
+   "id": "islamic-9",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -6638,7 +7191,8 @@ window.DATA = {
    "l": "is2",
    "s": "islamic",
    "u": null,
-   "id": "islamic-10"
+   "id": "islamic-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6654,7 +7208,8 @@ window.DATA = {
    "l": "is1",
    "s": "islamic",
    "u": null,
-   "id": "islamic-11"
+   "id": "islamic-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6670,7 +7225,8 @@ window.DATA = {
    "l": "is1",
    "s": "islamic",
    "u": null,
-   "id": "islamic-12"
+   "id": "islamic-12",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6686,7 +7242,8 @@ window.DATA = {
    "l": "is1",
    "s": "islamic",
    "u": null,
-   "id": "islamic-13"
+   "id": "islamic-13",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -6696,7 +7253,8 @@ window.DATA = {
    "l": "is4",
    "s": "islamic",
    "u": null,
-   "id": "islamic-14"
+   "id": "islamic-14",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6712,7 +7270,8 @@ window.DATA = {
    "l": "is4",
    "s": "islamic",
    "u": null,
-   "id": "islamic-15"
+   "id": "islamic-15",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6728,7 +7287,8 @@ window.DATA = {
    "l": "is2",
    "s": "islamic",
    "u": null,
-   "id": "islamic-16"
+   "id": "islamic-16",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -6738,7 +7298,8 @@ window.DATA = {
    "l": "is2",
    "s": "islamic",
    "u": null,
-   "id": "islamic-17"
+   "id": "islamic-17",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6754,7 +7315,8 @@ window.DATA = {
    "l": "is3",
    "s": "islamic",
    "u": null,
-   "id": "islamic-18"
+   "id": "islamic-18",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6770,7 +7332,8 @@ window.DATA = {
    "l": "is1",
    "s": "islamic",
    "u": null,
-   "id": "islamic-19"
+   "id": "islamic-19",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -6780,7 +7343,8 @@ window.DATA = {
    "l": "is3",
    "s": "islamic",
    "u": null,
-   "id": "islamic-20"
+   "id": "islamic-20",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6796,7 +7360,8 @@ window.DATA = {
    "l": "is3",
    "s": "islamic",
    "u": null,
-   "id": "islamic-21"
+   "id": "islamic-21",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6812,7 +7377,8 @@ window.DATA = {
    "l": "is1",
    "s": "islamic",
    "u": null,
-   "id": "islamic-22"
+   "id": "islamic-22",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -6822,7 +7388,8 @@ window.DATA = {
    "l": "is4",
    "s": "islamic",
    "u": null,
-   "id": "islamic-23"
+   "id": "islamic-23",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6838,7 +7405,8 @@ window.DATA = {
    "l": "is2",
    "s": "islamic",
    "u": null,
-   "id": "islamic-24"
+   "id": "islamic-24",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6854,7 +7422,8 @@ window.DATA = {
    "l": "is1",
    "s": "islamic",
    "u": null,
-   "id": "islamic-25"
+   "id": "islamic-25",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -6864,7 +7433,8 @@ window.DATA = {
    "l": "is4",
    "s": "islamic",
    "u": null,
-   "id": "islamic-26"
+   "id": "islamic-26",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6880,7 +7450,8 @@ window.DATA = {
    "l": "is1",
    "s": "islamic",
    "u": null,
-   "id": "islamic-27"
+   "id": "islamic-27",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -6890,7 +7461,8 @@ window.DATA = {
    "l": "is4",
    "s": "islamic",
    "u": null,
-   "id": "islamic-28"
+   "id": "islamic-28",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6906,7 +7478,8 @@ window.DATA = {
    "l": "is4",
    "s": "islamic",
    "u": null,
-   "id": "islamic-29"
+   "id": "islamic-29",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6922,7 +7495,8 @@ window.DATA = {
    "l": "is1",
    "s": "islamic",
    "u": null,
-   "id": "islamic-30"
+   "id": "islamic-30",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6938,7 +7512,8 @@ window.DATA = {
    "e": "أركان الإسلام خمسة، وأولها الشهادتان: شهادة أن لا إله إلا الله وأن محمدًا رسول الله.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-31"
+   "id": "islamic-31",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6954,7 +7529,8 @@ window.DATA = {
    "e": "نؤمن بالملائكة جميعًا كعالم غيبي خلقهم الله من نور، ولا نعلم عددهم إلا ما أخبرنا به.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-32"
+   "id": "islamic-32",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6970,7 +7546,8 @@ window.DATA = {
    "e": "نؤمن بجميع الكتب السماوية (القرآن، التوراة، الإنجيل، الزبور، الصحف)، ونعمل بما في القرآن لأنه خاتمها.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-33"
+   "id": "islamic-33",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -6986,7 +7563,8 @@ window.DATA = {
    "e": "«السميع» معناه أنه سبحانه يسمع كل الأصوات، خفيّها وظاهرها، لا يخفى عليه شيء.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-34"
+   "id": "islamic-34",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7002,7 +7580,8 @@ window.DATA = {
    "e": "الإيمان بالرسل تصديق بأن الله أرسل رسلًا لتبليغ رسالته، ونؤمن بهم جميعًا.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-35"
+   "id": "islamic-35",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7018,7 +7597,8 @@ window.DATA = {
    "e": "الإيمان بالقدر هو الإيمان بعلم الله الشامل وإرادته، مع الأخذ بالأسباب والعمل.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-36"
+   "id": "islamic-36",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7034,7 +7614,8 @@ window.DATA = {
    "e": "سورة الفاتحة تُسمى «أم الكتاب» لأنها تُقرأ في كل صلاة وتجمع معاني التوحيد والدعاء.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-37"
+   "id": "islamic-37",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7050,7 +7631,8 @@ window.DATA = {
    "e": "معناها إفراد الله بالعبادة: لا معبود بحق إلا الله وحده.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-38"
+   "id": "islamic-38",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7066,7 +7648,8 @@ window.DATA = {
    "e": "الفجر ركعتان، والظهر والعصر والعشاء أربع، والمغرب ثلاث.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-39"
+   "id": "islamic-39",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7082,7 +7665,8 @@ window.DATA = {
    "e": "الصوم في شهر رمضان، وهو الركن الرابع من أركان الإسلام.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-40"
+   "id": "islamic-40",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7098,7 +7682,8 @@ window.DATA = {
    "e": "الحج يُؤدى في شهر ذي الحجة، ويقف الحاج بعرفة في اليوم التاسع منه.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-41"
+   "id": "islamic-41",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7114,7 +7699,8 @@ window.DATA = {
    "e": "زكاة المال ربع العشر، أي ٢.٥٪ من المال الذي بلغ النصاب وحال عليه الحول.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-42"
+   "id": "islamic-42",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7130,7 +7716,8 @@ window.DATA = {
    "e": "يبدأ الحاج بالطواف حول الكعبة (طواف القدوم)، ثم السعي، ويوم عرفة يقف بعرفة.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-43"
+   "id": "islamic-43",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7146,7 +7733,8 @@ window.DATA = {
    "e": "المغرب ثلاث ركعات، وهي الصلاة الجهرية التي تُصلى بعد غروب الشمس.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-44"
+   "id": "islamic-44",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7162,7 +7750,8 @@ window.DATA = {
    "e": "صلاة الجمعة تُصلى ركعتين جماعة بعد خطبة الجمعة بدلًا من الظهر.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-45"
+   "id": "islamic-45",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7178,7 +7767,8 @@ window.DATA = {
    "e": "وُلد النبي ﷺ في عام الفيل (نحو ٥٧١ م) في مكة.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-46"
+   "id": "islamic-46",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7194,7 +7784,8 @@ window.DATA = {
    "e": "بعد وفاة جده عبد المطلب كفله عمه أبو طالب، وظل معه يحميه حتى بعثته.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-47"
+   "id": "islamic-47",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7210,7 +7801,8 @@ window.DATA = {
    "e": "بُعث النبي ﷺ وهو في سن الأربعين، ونزل عليه الوحي في غار حراء.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-48"
+   "id": "islamic-48",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7226,7 +7818,8 @@ window.DATA = {
    "e": "أول مسجد بُني في الإسلام هو مسجد قباء عند وصول النبي ﷺ إلى المدينة مهاجرًا.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-49"
+   "id": "islamic-49",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7242,7 +7835,8 @@ window.DATA = {
    "e": "في غزوة بدر (٢ هـ) انتصر نحو ٣١٣ مسلمًا على نحو ألف من المشركين.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-50"
+   "id": "islamic-50",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7258,7 +7852,8 @@ window.DATA = {
    "e": "خالد بن الوليد رضي الله عنه لقّبه النبي ﷺ بسيف الله المسلول لحسن بلائه في القتال.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-51"
+   "id": "islamic-51",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7274,7 +7869,8 @@ window.DATA = {
    "e": "بدأ جمع القرآن في مصحف في عهد أبي بكر بمشورة عمر، ثم نُسخت المصاحف في عهد عثمان.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-52"
+   "id": "islamic-52",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7290,7 +7886,8 @@ window.DATA = {
    "e": "هاجر النبي ﷺ من مكة إلى يثرب، وسُميت بعد ذلك «المدينة المنورة».",
    "s": "islamic",
    "u": null,
-   "id": "islamic-53"
+   "id": "islamic-53",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7306,7 +7903,8 @@ window.DATA = {
    "e": "الأمانة هي حفظ الحقوق والودائع وأداء الواجبات، وضدها الخيانة.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-54"
+   "id": "islamic-54",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7322,7 +7920,8 @@ window.DATA = {
    "e": "الرفق وحسن الخلق والابتسامة من آداب الإسلام في التعامل مع الناس.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-55"
+   "id": "islamic-55",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7338,7 +7937,8 @@ window.DATA = {
    "e": "صلة الرحم من الأعمال التي تُبارك في العمر والرزق، وأمر الله بها وحث عليها النبي ﷺ.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-56"
+   "id": "islamic-56",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7354,7 +7954,8 @@ window.DATA = {
    "e": "الإسلام يدعو إلى العفو والصفح والنصيحة بالرفق: «وَلْيَعْفُوا وَلْيَصْفَحُوا».",
    "s": "islamic",
    "u": null,
-   "id": "islamic-57"
+   "id": "islamic-57",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7370,7 +7971,8 @@ window.DATA = {
    "e": "الحياء خُلق يمنع صاحبه من فعل القبيح والخلق السيئ، وهو من الإيمان.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-58"
+   "id": "islamic-58",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7386,7 +7988,8 @@ window.DATA = {
    "e": "إكرام الجار يكون بالزيارة والسلام والمساعدة وكف الأذى وحفظ السر.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-59"
+   "id": "islamic-59",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7402,7 +8005,8 @@ window.DATA = {
    "e": "الصلاة صلة بين العبد وربه، تُطمئن القلب وتنهى عن الفحشاء والمنكر، وهي الركن الثاني من أركان الإسلام.",
    "s": "islamic",
    "u": null,
-   "id": "islamic-60"
+   "id": "islamic-60",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7418,7 +8022,8 @@ window.DATA = {
    "l": "ch1",
    "s": "christian",
    "u": null,
-   "id": "christian-1"
+   "id": "christian-1",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7434,7 +8039,8 @@ window.DATA = {
    "l": "ch3",
    "s": "christian",
    "u": null,
-   "id": "christian-2"
+   "id": "christian-2",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7450,7 +8056,8 @@ window.DATA = {
    "l": "ch2",
    "s": "christian",
    "u": null,
-   "id": "christian-3"
+   "id": "christian-3",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7466,7 +8073,8 @@ window.DATA = {
    "l": "ch1",
    "s": "christian",
    "u": null,
-   "id": "christian-4"
+   "id": "christian-4",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7482,7 +8090,8 @@ window.DATA = {
    "l": "ch3",
    "s": "christian",
    "u": null,
-   "id": "christian-5"
+   "id": "christian-5",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -7492,7 +8101,8 @@ window.DATA = {
    "l": "ch1",
    "s": "christian",
    "u": null,
-   "id": "christian-6"
+   "id": "christian-6",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7508,7 +8118,8 @@ window.DATA = {
    "l": "ch4",
    "s": "christian",
    "u": null,
-   "id": "christian-7"
+   "id": "christian-7",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -7518,7 +8129,8 @@ window.DATA = {
    "l": "ch4",
    "s": "christian",
    "u": null,
-   "id": "christian-8"
+   "id": "christian-8",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7534,7 +8146,8 @@ window.DATA = {
    "l": "ch2",
    "s": "christian",
    "u": null,
-   "id": "christian-9"
+   "id": "christian-9",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7550,7 +8163,8 @@ window.DATA = {
    "l": "ch5",
    "s": "christian",
    "u": null,
-   "id": "christian-10"
+   "id": "christian-10",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7566,7 +8180,8 @@ window.DATA = {
    "l": "ch3",
    "s": "christian",
    "u": null,
-   "id": "christian-11"
+   "id": "christian-11",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7582,7 +8197,8 @@ window.DATA = {
    "l": "ch4",
    "s": "christian",
    "u": null,
-   "id": "christian-12"
+   "id": "christian-12",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -7592,7 +8208,8 @@ window.DATA = {
    "l": "ch3",
    "s": "christian",
    "u": null,
-   "id": "christian-13"
+   "id": "christian-13",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7608,7 +8225,8 @@ window.DATA = {
    "l": "ch3",
    "s": "christian",
    "u": null,
-   "id": "christian-14"
+   "id": "christian-14",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7624,7 +8242,8 @@ window.DATA = {
    "l": "ch4",
    "s": "christian",
    "u": null,
-   "id": "christian-15"
+   "id": "christian-15",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -7634,7 +8253,8 @@ window.DATA = {
    "l": "ch5",
    "s": "christian",
    "u": null,
-   "id": "christian-16"
+   "id": "christian-16",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7650,7 +8270,8 @@ window.DATA = {
    "l": "ch2",
    "s": "christian",
    "u": null,
-   "id": "christian-17"
+   "id": "christian-17",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7666,7 +8287,8 @@ window.DATA = {
    "l": "ch4",
    "s": "christian",
    "u": null,
-   "id": "christian-18"
+   "id": "christian-18",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -7676,7 +8298,8 @@ window.DATA = {
    "l": "ch3",
    "s": "christian",
    "u": null,
-   "id": "christian-19"
+   "id": "christian-19",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7692,7 +8315,8 @@ window.DATA = {
    "l": "ch2",
    "s": "christian",
    "u": null,
-   "id": "christian-20"
+   "id": "christian-20",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7708,7 +8332,8 @@ window.DATA = {
    "l": "ch1",
    "s": "christian",
    "u": null,
-   "id": "christian-21"
+   "id": "christian-21",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7724,7 +8349,8 @@ window.DATA = {
    "l": "ch3",
    "s": "christian",
    "u": null,
-   "id": "christian-22"
+   "id": "christian-22",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -7734,7 +8360,8 @@ window.DATA = {
    "l": "ch4",
    "s": "christian",
    "u": null,
-   "id": "christian-23"
+   "id": "christian-23",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7750,7 +8377,8 @@ window.DATA = {
    "l": "ch5",
    "s": "christian",
    "u": null,
-   "id": "christian-24"
+   "id": "christian-24",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7766,7 +8394,8 @@ window.DATA = {
    "l": "ch1",
    "s": "christian",
    "u": null,
-   "id": "christian-25"
+   "id": "christian-25",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -7776,7 +8405,8 @@ window.DATA = {
    "l": "ch3",
    "s": "christian",
    "u": null,
-   "id": "christian-26"
+   "id": "christian-26",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7792,7 +8422,8 @@ window.DATA = {
    "l": "ch2",
    "s": "christian",
    "u": null,
-   "id": "christian-27"
+   "id": "christian-27",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7808,7 +8439,8 @@ window.DATA = {
    "l": "ch4",
    "s": "christian",
    "u": null,
-   "id": "christian-28"
+   "id": "christian-28",
+   "g": "g6"
   },
   {
    "t": "tf",
@@ -7818,7 +8450,8 @@ window.DATA = {
    "l": "ch4",
    "s": "christian",
    "u": null,
-   "id": "christian-29"
+   "id": "christian-29",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7834,7 +8467,8 @@ window.DATA = {
    "l": "ch5",
    "s": "christian",
    "u": null,
-   "id": "christian-30"
+   "id": "christian-30",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7850,7 +8484,8 @@ window.DATA = {
    "e": "نؤمن بإله واحد في ثلاثة أقانيم: الآب والابن والروح القدس، إله واحد لا شريك له.",
    "s": "christian",
    "u": null,
-   "id": "christian-31"
+   "id": "christian-31",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7866,7 +8501,8 @@ window.DATA = {
    "e": "خلق الله آدم أول إنسان من تراب الأرض ونفخ فيه نسمة حياة، وخلق من ضلعه حواء.",
    "s": "christian",
    "u": null,
-   "id": "christian-32"
+   "id": "christian-32",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7882,7 +8518,8 @@ window.DATA = {
    "e": "أمر الله نوحًا ببناء الفلك، فركب معه من آمن، ونجّاهم الله من طوفان الماء.",
    "s": "christian",
    "u": null,
-   "id": "christian-33"
+   "id": "christian-33",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7898,7 +8535,8 @@ window.DATA = {
    "e": "الإيمان بأن الله خالق كل شيء: السماوات والأرض والملائكة والإنسان والحيوان.",
    "s": "christian",
    "u": null,
-   "id": "christian-34"
+   "id": "christian-34",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7914,7 +8552,8 @@ window.DATA = {
    "e": "أرسل الله موسى لفرعون، وأخرج موسى الشعب من مصر بعجائب الله.",
    "s": "christian",
    "u": null,
-   "id": "christian-35"
+   "id": "christian-35",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7930,7 +8569,8 @@ window.DATA = {
    "e": "داود النبي رعى الغنم ثم صار ملكًا، ونُسبت إليه المزامير.",
    "s": "christian",
    "u": null,
-   "id": "christian-36"
+   "id": "christian-36",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7946,7 +8586,8 @@ window.DATA = {
    "e": "هذه أول معجزة، حيث حوّل الماء إلى خمر في عرس قانا الجليل، فآمن به تلاميذه.",
    "s": "christian",
    "u": null,
-   "id": "christian-37"
+   "id": "christian-37",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7962,7 +8603,8 @@ window.DATA = {
    "e": "المثل يعلّمنا أن الله يفرح برجوع التائب ويغفر له، كما فرح الأب برجوع ابنه.",
    "s": "christian",
    "u": null,
-   "id": "christian-38"
+   "id": "christian-38",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7978,7 +8620,8 @@ window.DATA = {
    "e": "الرب يسوع قال إن جارنا هو كل إنسان نحتاج إليه ونصنع معه الرحمة، حتى لو كان غريبًا.",
    "s": "christian",
    "u": null,
-   "id": "christian-39"
+   "id": "christian-39",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -7994,7 +8637,8 @@ window.DATA = {
    "e": "الراعي ترك التسعة والتسعين وبحث عن الخروف الضائع، وفرح به؛ وهكذا يفرح الله بتوبة الخطاة.",
    "s": "christian",
    "u": null,
-   "id": "christian-40"
+   "id": "christian-40",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8010,7 +8654,8 @@ window.DATA = {
    "e": "غسل الرب أقدام تلاميذه ليعلّمهم التواضع وخدمة بعضهم بعضًا.",
    "s": "christian",
    "u": null,
-   "id": "christian-41"
+   "id": "christian-41",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8026,7 +8671,8 @@ window.DATA = {
    "e": "المعجزة عمل خارق للطبيعة يصنعه الله لهدف، مثل شفاء المرضى وإقامة الموتى.",
    "s": "christian",
    "u": null,
-   "id": "christian-42"
+   "id": "christian-42",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8042,7 +8688,8 @@ window.DATA = {
    "e": "وصل مارمرقس إلى الإسكندرية وأسس كنيسة الإسكندرية وبشّر فيها.",
    "s": "christian",
    "u": null,
-   "id": "christian-43"
+   "id": "christian-43",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8058,7 +8705,8 @@ window.DATA = {
    "e": "الأنبا أنطونيوس هو أب الرهبنة ومؤسسها، واتجه إلى الصحراء الشرقية للعبادة.",
    "s": "christian",
    "u": null,
-   "id": "christian-44"
+   "id": "christian-44",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8074,7 +8722,8 @@ window.DATA = {
    "e": "مارجرجس الشهيد من أشهر شهداء مصر، وصورته وهو يضرب التنين رمز لانتصاره على الشر.",
    "s": "christian",
    "u": null,
-   "id": "christian-45"
+   "id": "christian-45",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8090,7 +8739,8 @@ window.DATA = {
    "e": "القديسة دميانة من الشهيدات اللواتي ثبتن على الإيمان مع أربعين من رفيقاتها.",
    "s": "christian",
    "u": null,
-   "id": "christian-46"
+   "id": "christian-46",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8106,7 +8756,8 @@ window.DATA = {
    "e": "أرسل الله يونان إلى أهل نينوى، وبعد ابتلاع الحوت له ذهب وبشّرهم فتابوا.",
    "s": "christian",
    "u": null,
-   "id": "christian-47"
+   "id": "christian-47",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8122,7 +8773,8 @@ window.DATA = {
    "e": "سمعان الشيخ حمله وقال: «الآن أطلق عبدك بسلام لأن عيني قد أبصرتا خلاصك».",
    "s": "christian",
    "u": null,
-   "id": "christian-48"
+   "id": "christian-48",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8138,7 +8790,8 @@ window.DATA = {
    "e": "مريم العذراء هي والدة الرب يسوع، وحملت به بقوة الروح القدس.",
    "s": "christian",
    "u": null,
-   "id": "christian-49"
+   "id": "christian-49",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8154,7 +8807,8 @@ window.DATA = {
    "e": "الوصية الأولى: «لا يكن لك آلهة أخرى أمامي»، وهي أساس عبادة الله وحده.",
    "s": "christian",
    "u": null,
-   "id": "christian-50"
+   "id": "christian-50",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8170,7 +8824,8 @@ window.DATA = {
    "e": "الرب يسوع علّم تلاميذه الصلاة الربانية: «أبانا الذي في السماوات…».",
    "s": "christian",
    "u": null,
-   "id": "christian-51"
+   "id": "christian-51",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8186,7 +8841,8 @@ window.DATA = {
    "e": "تبدأ الصلاة الربانية بـ«أبانا الذي في السماوات، ليتقدس اسمك…».",
    "s": "christian",
    "u": null,
-   "id": "christian-52"
+   "id": "christian-52",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8202,7 +8858,8 @@ window.DATA = {
    "e": "«أكرم أباك وأمك» هي أول وصية بموعد، وتعلّمنا البر والإكرام والطاعة.",
    "s": "christian",
    "u": null,
-   "id": "christian-53"
+   "id": "christian-53",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8218,7 +8875,8 @@ window.DATA = {
    "e": "محبة القريب تعني أن نعامل الآخرين كما نحب أن نُعامل: مساعدة ورحمة وأمانة.",
    "s": "christian",
    "u": null,
-   "id": "christian-54"
+   "id": "christian-54",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8234,7 +8892,8 @@ window.DATA = {
    "e": "عيد الميلاد (٢٩ كيهك / ٧ يناير) نعيد فيه بتجسد الرب يسوع وميلاده من مريم العذراء.",
    "s": "christian",
    "u": null,
-   "id": "christian-55"
+   "id": "christian-55",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8250,7 +8909,8 @@ window.DATA = {
    "e": "عيد القيامة هو أعظم الأعياد، وفيه نعيد بقيامة الرب يسوع في اليوم الثالث.",
    "s": "christian",
    "u": null,
-   "id": "christian-56"
+   "id": "christian-56",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8266,7 +8926,8 @@ window.DATA = {
    "e": "صام الرب يسوع أربعين يومًا وأربعين ليلة في البرية قبل أن يبدأ خدمته.",
    "s": "christian",
    "u": null,
-   "id": "christian-57"
+   "id": "christian-57",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8282,7 +8943,8 @@ window.DATA = {
    "e": "عيد الغطاس (١١ طوبة) يذكّرنا بعماد الرب يسوع في نهر الأردن على يد يوحنا المعمدان.",
    "s": "christian",
    "u": null,
-   "id": "christian-58"
+   "id": "christian-58",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8298,7 +8960,8 @@ window.DATA = {
    "e": "الصوم الكبير مدته نحو ٥٥ يومًا (يشمل أسبوع الآلام) ويسبق عيد القيامة.",
    "s": "christian",
    "u": null,
-   "id": "christian-59"
+   "id": "christian-59",
+   "g": "g6"
   },
   {
    "t": "mc",
@@ -8314,7 +8977,8 @@ window.DATA = {
    "e": "الصوم تدريب روحي: نضبط فيه الجسد ونصلي ونصنع الرحمة، فنقترب من الله.",
    "s": "christian",
    "u": null,
-   "id": "christian-60"
+   "id": "christian-60",
+   "g": "g6"
   }
  ]
 };

@@ -1,0 +1,22 @@
+{
+  "grades": [
+    { "id": "g1", "name": "الأول الابتدائي", "short": "١ ابتدائي", "stage": "primary",
+      "subjects": ["arabic", "english", "math", "islamic", "christian"] },
+    { "id": "g2", "name": "الثاني الابتدائي", "short": "٢ ابتدائي", "stage": "primary",
+      "subjects": ["arabic", "english", "math", "islamic", "christian"] },
+    { "id": "g3", "name": "الثالث الابتدائي", "short": "٣ ابتدائي", "stage": "primary",
+      "subjects": ["arabic", "english", "math", "islamic", "christian"] },
+    { "id": "g4", "name": "الرابع الابتدائي", "short": "٤ ابتدائي", "stage": "primary",
+      "subjects": ["arabic", "english", "math", "science", "social", "ict", "islamic", "christian"] },
+    { "id": "g5", "name": "الخامس الابتدائي", "short": "٥ ابتدائي", "stage": "primary",
+      "subjects": ["arabic", "english", "math", "science", "social", "ict", "islamic", "christian"] },
+    { "id": "g6", "name": "السادس الابتدائي", "short": "٦ ابتدائي", "stage": "primary",
+      "subjects": ["arabic", "english", "math", "science", "social", "ict", "islamic", "christian"] },
+    { "id": "g7", "name": "الأول الإعدادي", "short": "١ إعدادي", "stage": "prep",
+      "subjects": ["arabic", "english", "math", "science", "social", "ict", "islamic", "christian"] },
+    { "id": "g8", "name": "الثاني الإعدادي", "short": "٢ إعدادي", "stage": "prep",
+      "subjects": ["arabic", "english", "math", "science", "social", "ict", "islamic", "christian"] },
+    { "id": "g9", "name": "الثالث الإعدادي", "short": "٣ إعدادي", "stage": "prep",
+      "subjects": ["arabic", "english", "math", "science", "social", "ict", "islamic", "christian"] }
+  ]
+}

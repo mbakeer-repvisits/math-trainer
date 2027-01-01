@@ -260,6 +260,18 @@ button{font-family:inherit}
 .stat{flex:1; background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px 8px; box-shadow:0 6px 16px rgba(36,62,133,.06)}
 .stat b{display:block; font-size:17px}
 .stat span{font-size:11.5px; color:var(--muted); font-weight:600}
+.grades{display:flex; flex-direction:column; gap:10px; margin-bottom:14px}
+.gradecard{display:flex; align-items:center; gap:12px; width:100%; text-align:right; border:0; cursor:pointer;
+  background:#fff; border-radius:18px; padding:14px 14px; box-shadow:0 6px 18px rgba(29,42,68,.07);
+  font-family:inherit; border:1.5px solid #e6edff}
+.gradecard:active{transform:scale(.99)}
+.gradecard.off{opacity:.55; box-shadow:none; border-style:dashed}
+.gradecard .gnum{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:18px;
+  color:#fff; background:linear-gradient(145deg,#5b86ff,#3b6cf6); flex:0 0 auto}
+.gradecard .gtxt{display:flex; flex-direction:column; gap:2px; flex:1}
+.gradecard .gtxt b{font-size:16px; color:#1d2a44}
+.gradecard .gtxt span{font-size:12.5px; color:#7b8db5; font-weight:700}
+.gradecard .go{color:#b9c6e6}
 .subjects{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .subcard{background:#fff; border:1px solid var(--line); border-top:5px solid var(--c); border-radius:20px;
   padding:13px 12px 12px; box-shadow:0 8px 20px rgba(36,62,133,.07); cursor:pointer}
@@ -306,12 +318,12 @@ button{font-family:inherit}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798839014"></script>
+<script src="questions.js?v=1798839195"></script>
 <script>
 (function(){
 "use strict";
 var DATA = window.DATA || {units:[],questions:[]};
-var UNITS = DATA.units, SUBJECTS = DATA.subjects, QUESTIONS = DATA.questions;
+var UNITS = DATA.units, SUBJECTS = DATA.subjects, QUESTIONS = DATA.questions, GRADES = DATA.grades || [];
 var ARD = "٠١٢٣٤٥٦٧٨٩";
 function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
 function numEq(a,b){
@@ -391,7 +403,13 @@ function mathify(txt){
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function unitName(id){ for(var i=0;i<UNITS.length;i++) if(UNITS[i].id===id) return UNITS[i].name; return ""; }
 function unitShort(id){ for(var i=0;i<UNITS.length;i++) if(UNITS[i].id===id) return UNITS[i].short; return ""; }
-function countIn(subjectId){ return QUESTIONS.filter(function(q){ return q.s===subjectId; }).length; }
+function gradeId(){ return ls("mt_grade")||""; }
+function setGradeId(v){ ls("mt_grade", String(v||"")); }
+function gradeObj(id){ for(var i=0;i<GRADES.length;i++) if(GRADES[i].id===id) return GRADES[i]; return null; }
+function curGrade(){ return gradeObj(gradeId()) || gradeObj("g6"); }
+function gradeQuestions(id){ return QUESTIONS.filter(function(q){ return (q.g||"g6")===id; }); }
+function gradeCount(id){ return gradeQuestions(id).length; }
+function countIn(subjectId){ var g=gradeId()||"g6"; return QUESTIONS.filter(function(q){ return q.s===subjectId && (q.g||"g6")===g; }).length; }
 function countInUnit(unitId){ return QUESTIONS.filter(function(q){ return q.u===unitId; }).length; }
 function lessonsOf(subjectId){ return (DATA.lessons && DATA.lessons[subjectId]) || []; }
 function lessonById(subjectId, lid){ var a=lessonsOf(subjectId); for(var i=0;i<a.length;i++){ if(a[i].id===lid) return a[i]; } return null; }
@@ -512,7 +530,8 @@ function takeSpread(list,n){
 }
 function pickExam(subjectId, n){
   n = n || examCount();
-  var pool = QUESTIONS.filter(function(q){ return q.s===subjectId; });
+  var gid = gradeId()||"g6";
+  var pool = QUESTIONS.filter(function(q){ return q.s===subjectId && (q.g||"g6")===gid; });
   if(subjectId==="math"){
     var byDom={N:[],A:[],S:[]};
     pool.forEach(function(q){ byDom[DOM[q.u]].push(q); });
@@ -704,21 +723,52 @@ function topbar(back){
     '<button class="iconbtn'+(sound?"":" muted")+'" id="soundBtn" aria-label="الصوت">'+svgSound(sound)+'</button>'+
   '</div>';
 }
+function gradeScreen(){
+  var stages=[["primary","المرحلة الابتدائية"],["prep","المرحلة الإعدادية"]];
+  var html = topbar()+
+  '<div class="screen">'+
+    '<div class="hero" style="padding-bottom:8px">'+
+      '<h1 style="margin:0">اختار صفك</h1>'+
+      '<p>الأسئلة والامتحانات بتتغير على حسب الصف</p>'+
+    '</div>'+
+    stages.map(function(st){
+      var list=GRADES.filter(function(g){ return g.stage===st[0]; });
+      if(!list.length) return "";
+      return '<div class="secttitle">'+st[1]+'</div><div class="grades">'+
+        list.map(function(g){
+          var n=gradeCount(g.id), on=n>0;
+          return '<button class="gradecard'+(on?"":" off")+'" data-g="'+g.id+'"'+(on?"":" disabled")+'>'+
+            '<span class="gnum">'+ar(GRADES.indexOf(g)+1)+'</span>'+
+            '<span class="gtxt"><b>'+esc(g.name)+'</b><span>'+(on? ar(n)+' سؤال • '+ar(g.subjects.length)+' مواد' : 'قريبًا')+'</span></span>'+
+            (on? '<span class="go">'+svgChev()+'</span>' : '')+
+          '</button>';
+        }).join("")+'</div>';
+    }).join("")+
+    '<div class="foot">منهج الوزارة ٢٠٢٦/٢٠٢٧ • الترم الأول</div>'+
+  '</div>';
+  app.innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-g]"), function(el){
+    el.onclick=function(){ setGradeId(el.getAttribute("data-g")); home(); };
+  });
+}
 function home(){
+  if(!gradeId()) return gradeScreen();
   var b=best(), hist=getJSON("mt_history",[]);
-  var OTHERCOUNT = Math.min.apply(null, SUBJECTS.filter(function(s){ return s.id!=="math"; }).map(function(s){ return countIn(s.id); }));
+  var GR = curGrade();
+  var SUBS = SUBJECTS.filter(function(s){ return GR.subjects.indexOf(s.id)>=0; });
+  var OTHERCOUNT = Math.min.apply(null, SUBS.filter(function(s){ return s.id!=="math"; }).map(function(s){ return countIn(s.id); }));
   var done=0, totalBest=0;
-  SUBJECTS.forEach(function(s){
+  SUBS.forEach(function(s){
     if(b[s.id]){ done++; totalBest += b[s.id].score; }
   });
-  var total=SUBJECTS.length;
+  var total=SUBS.length;
 
   var html = topbar()+
   '<div class="screen">'+
     '<div class="hero">'+
-      '<div class="mascot">٦</div>'+
-      '<h1>أهلاً يا '+esc(childName()||'بطل الصف السادس')+'</h1>'+
-      '<p>الصف السادس الابتدائي • الترم الأول • <a href="#" id="editName" style="color:var(--blue);font-weight:700;text-decoration:none">تغيير الاسم</a></p>'+
+      '<div class="mascot">'+ar(GRADES.indexOf(GR)+1)+'</div>'+
+      '<h1>أهلاً يا '+esc(childName()||'يا بطل')+'</h1>'+
+      '<p>'+esc(GR.name)+' • الترم الأول • <a href="#" id="editName" style="color:var(--blue);font-weight:700;text-decoration:none">تغيير الاسم</a> • <a href="#" id="changeGrade" style="color:var(--blue);font-weight:700;text-decoration:none">تغيير الصف</a></p>'+
       '<div class="stats">'+
         '<div class="stat"><b>'+ar(done)+' من '+ar(total)+'</b><span>المواد اللي أتممتها</span></div>'+
         '<div class="stat"><b>'+ar(totalBest)+' من '+ar(total*10)+'</b><span>مجموع درجاتك الأولى</span></div>'+
@@ -732,9 +782,9 @@ function home(){
         return '<button class="segbtn'+(examCount()===c?" on":"")+'" data-cnt="'+c+'">'+ar(c)+'</button>';
       }).join("")+'</div>'+
     '</div>'+
-    '<div class="secttitle">اختر المادة <small>'+ar(QUESTIONS.filter(function(q){return q.s==="math";}).length)+' سؤال رياضيات • '+ar(OTHERCOUNT)+' لكل مادة</small></div>'+
+    '<div class="secttitle">اختر المادة <small>'+ar(countIn("math"))+' سؤال رياضيات • '+ar(OTHERCOUNT)+' لكل مادة</small></div>'+
     '<div class="subjects">'+
-      SUBJECTS.map(function(s){
+      SUBS.map(function(s){
         var sc=b[s.id];
         return '<div class="subcard" data-s="'+s.id+'" style="--c:'+s.color+';--bg:'+s.bg+'">'+
           '<div class="scardtop">'+
@@ -749,12 +799,14 @@ function home(){
     '</div>'+
 
     (hist.length? '<div class="foot">آخر محاولة: '+ar(hist[0].score)+' من '+ar(hist[0].total)+' — '+esc(subjectName(hist[0].s||"math"))+'</div>' : '')+
-    '<div class="foot">منهج الوزارة '+ar(2026)+'/'+ar(2027)+' • '+ar(total)+' مواد • '+ar(QUESTIONS.length)+' سؤال</div>'+
+    '<div class="foot">منهج الوزارة '+ar(2026)+'/'+ar(2027)+' • '+ar(total)+' مواد • '+ar(gradeCount(GR.id))+' سؤال</div>'+
   '</div>';
 
   app.innerHTML = html;
   var wb=document.getElementById("wrongBtn");
   if(wb) wb.onclick=function(){ startWrong(); };
+  var cg=document.getElementById("changeGrade");
+  if(cg) cg.onclick=function(e){ e.preventDefault(); setGradeId(""); gradeScreen(); };
   Array.prototype.forEach.call(document.querySelectorAll("[data-cnt]"), function(el){
     el.onclick=function(e){ e.stopPropagation(); setCount(+el.getAttribute("data-cnt")); home(); };
   });

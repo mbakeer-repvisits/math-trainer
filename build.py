@@ -23,7 +23,7 @@ def conv(obj):
 def convq(q):
     out = {}
     for k, v in q.items():
-        out[k] = v if k in ("id", "l", "s", "u", "t", "f") else conv(v)
+        out[k] = v if k in ("id", "l", "s", "u", "t", "f", "g") else conv(v)
     return out
 
 def load(path):
@@ -32,6 +32,7 @@ def load(path):
 
 units = load(os.path.join(SRC, "units.json"))["units"]
 subjects = load(os.path.join(SRC, "subjects.json"))["subjects"]
+grades = load(os.path.join(SRC, "grades.json"))["grades"]
 lessons = load(os.path.join(SRC, "lessons.json"))
 
 errors = []
@@ -95,6 +96,17 @@ for s in subjects:
             q["id"] = "%s-%d" % (sid, i + 1)
         questions.extend(qs)
 
+SUBIDS = {s["id"] for s in subjects}
+GIDS = {g["id"] for g in grades}
+for g in grades:
+    for sid in g["subjects"]:
+        if sid not in SUBIDS:
+            errors.append("grade %s: unknown subject %r" % (g["id"], sid))
+for q in questions:
+    q.setdefault("g", "g6")
+    if q["g"] not in GIDS:
+        errors.append("question %s: unknown grade %r" % (q.get("id"), q["g"]))
+
 if errors:
     print("VALIDATION FAILED:")
     for e in errors:
@@ -105,6 +117,7 @@ data = {
     "subjects": [dict(id=s["id"], name=s["name"], emoji=s["emoji"], color=s["color"], bg=s["bg"], tagline=s["tagline"]) for s in subjects],
     "units": [dict(id=u["id"], name=u["name"], short=u["short"]) for u in units],
     "lessons": {k: [dict(id=l["id"], name=l["name"], summary=l["summary"]) for l in v] for k, v in lessons.items()},
+    "grades": [dict(id=g["id"], name=g["name"], short=g["short"], stage=g["stage"], subjects=g["subjects"]) for g in grades],
     "questions": [convq(q) for q in questions],
 }
 
