@@ -191,6 +191,19 @@ button{font-family:inherit}
   font-family:inherit; font-weight:800; font-size:14px; color:var(--muted); cursor:pointer}
 .segbtn.on{background:var(--blue); border-color:var(--blue); color:#fff}
 
+
+.onb{text-align:center; padding-top:18px}
+.onb h1{margin:16px 0 6px; font-size:26px}
+.onb p{margin:0 0 18px; color:var(--muted); font-size:15px; line-height:1.7}
+.onb input{width:100%; border:2px solid #e6ecfb; border-radius:16px; padding:16px; font-size:22px; font-weight:700;
+  text-align:center; font-family:inherit; background:#fff; color:var(--ink); margin-bottom:14px}
+.onb input:focus{outline:none; border-color:var(--blue)}
+.certwrap{background:#fff; border-radius:18px; padding:8px; box-shadow:0 10px 26px rgba(36,62,133,.12)}
+.certwrap img{width:100%; border-radius:12px; display:block}
+.btn.gold{background:#c9a24a; box-shadow:0 5px 0 #a5852f}
+.btn.gold:active{box-shadow:0 2px 0 #a5852f}
+.backbtn{font-size:24px; font-weight:800; line-height:1}
+
 /* subjects + stats */
 .stats{display:flex; gap:10px; margin-top:14px}
 .stat{flex:1; background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px 8px; box-shadow:0 6px 16px rgba(36,62,133,.06)}
@@ -234,7 +247,7 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="app"></div>
-<script src="questions.js?v=1798834822"></script>
+<script src="questions.js?v=1798835203"></script>
 <script>
 (function(){
 "use strict";
@@ -435,10 +448,142 @@ function pickUnit(unitId,n){
 /* ---------- state ---------- */
 var S = null;
 
+/* ---------- child name ---------- */
+function childName(){ return (ls("mt_name")||"").trim(); }
+function setName(v){ ls("mt_name", String(v||"").trim().slice(0,24)); }
+
+function nameScreen(){
+  app.innerHTML = topbar()+
+  '<div class="screen onb">'+
+    '<div class="mascot">٦</div>'+
+    '<h1>اسمك إيه يا بطل؟</h1>'+
+    '<p>هنكتبه مرة واحدة بس، وهيظهر في الترحيب وفي شهادة التفوق.</p>'+
+    '<input id="nameInput" type="text" placeholder="اكتب اسمك هنا" maxlength="24" autocomplete="off">'+
+    '<button class="btn" id="nameSave">يلا نبدأ ▶</button>'+
+  '</div>';
+  var inp=document.getElementById("nameInput");
+  inp.focus();
+  function save(){
+    var v=inp.value.trim();
+    if(v.length<2){ toast("اكتب اسمك الأول"); return; }
+    setName(v); home();
+  }
+  document.getElementById("nameSave").onclick=save;
+  inp.onkeydown=function(e){ if(e.key==="Enter") save(); };
+  document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); nameScreen(); };
+}
+
+/* ---------- exit exam ---------- */
+function confirmExit(){
+  if(confirm("تخرج من الامتحان؟ إجاباتك هتضيع ومش هتتسجل نتيجة.")){
+    S=null; home();
+  }
+}
+
+/* ---------- certificate ---------- */
+function makeCertificate(){
+  var W=1080, H=1400;
+  var c=document.createElement("canvas"); c.width=W; c.height=H;
+  var x=c.getContext("2d");
+  var name=childName()||"بطل الصف السادس";
+  var subject=S.res.subject?subjectName(S.res.subject):"كل المواد";
+  var score=S.res.correct, total=S.res.total;
+  var pct=Math.round(score/total*100);
+  var dateStr;
+  try{ dateStr=new Date().toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}); }
+  catch(e){ dateStr=new Date().toLocaleDateString(); }
+
+  x.direction="rtl"; x.textAlign="center";
+  // background
+  var g=x.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,"#fffdf6"); g.addColorStop(1,"#fdf3e3");
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  // borders
+  x.strokeStyle="#c9a24a"; x.lineWidth=14; x.strokeRect(34,34,W-68,H-68);
+  x.strokeStyle="#e6d3a1"; x.lineWidth=4; x.strokeRect(64,64,W-128,H-128);
+  // top medal
+  x.fillStyle="#3b6cf6"; x.beginPath(); x.arc(W/2,215,86,0,Math.PI*2); x.fill();
+  x.fillStyle="#fff"; x.font="800 84px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText("★", W/2, 245);
+  // titles
+  x.fillStyle="#1d2a44"; x.font="800 68px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText("شهادة تفوق", W/2, 400);
+  x.fillStyle="#8a7440"; x.font="600 34px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText("تُمنح هذه الشهادة إلى", W/2, 480);
+  // name
+  x.fillStyle="#2b52c4"; x.font="800 88px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText(name, W/2, 600);
+  // underline
+  x.strokeStyle="#c9a24a"; x.lineWidth=6; x.beginPath(); x.moveTo(W/2-260,640); x.lineTo(W/2+260,640); x.stroke();
+  // body
+  x.fillStyle="#1d2a44"; x.font="600 40px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText("لتفوّقه في مادة "+subject, W/2, 740);
+  x.fillStyle="#159b62"; x.font="800 64px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText(ar(score)+" من "+ar(total)+"  ("+ar(pct)+"٪)", W/2, 840);
+  // stars
+  x.fillStyle="#f0b429"; x.font="700 56px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText("★ ★ ★", W/2, 940);
+  // message
+  x.fillStyle="#4a5878"; x.font="600 34px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText("استمر يا بطل، كل خطوة بتقرّبك من الامتحان.", W/2, 1020);
+  // date + footer
+  x.fillStyle="#8a7440"; x.font="600 30px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText(dateStr, W/2, 1140);
+  x.fillStyle="#1d2a44"; x.font="800 34px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText("أبطال الصف السادس — الصف السادس الابتدائي", W/2, 1210);
+  x.fillStyle="#7b8db5"; x.font="600 26px 'Baloo Bhaijaan 2', Tahoma, sans-serif";
+  x.fillText("الترم الأول • منهج الوزارة ٢٠٢٦/٢٠٢٧", W/2, 1258);
+  return c;
+}
+
+function certScreen(){
+  var c=makeCertificate();
+  var url=c.toDataURL("image/png");
+  app.innerHTML = topbar("result")+
+  '<div class="screen">'+
+    '<div class="revhead"><h2>شهادة تفوق</h2></div>'+
+    '<div class="certwrap"><img id="certImg" src="'+url+'" alt="شهادة تفوق"></div>'+
+    '<div class="stack" style="margin-top:14px">'+
+      '<button class="btn wa" id="certShare">ابعت الشهادة على واتساب</button>'+
+      '<button class="btn" id="certSave">حمّل الشهادة صورة</button>'+
+      '<button class="btn ghost" id="certBack">رجوع للنتيجة</button>'+
+    '</div>'+
+  '</div>';
+  window.scrollTo(0,0);
+
+  function download(){
+    var a=document.createElement("a");
+    a.href=url;
+    a.download="شهادة-تفوق-"+(childName()||"بطل")+".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("الشهادة اتحملت كصورة");
+  }
+  document.getElementById("certSave").onclick=download;
+  document.getElementById("certShare").onclick=function(){
+    var text="شهادة تفوق "+childName()+" — "+S.res.correct+" من "+S.res.total+" في "+subjectName(S.res.subject);
+    c.toBlob(function(blob){
+      if(!blob){ download(); return; }
+      var file=new File([blob], "certificate.png", {type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        navigator.share({files:[file], text:text}).catch(function(){});
+      } else if(navigator.share){
+        navigator.share({text:text}).catch(function(){ download(); });
+      } else {
+        download();
+        setTimeout(function(){ openWhatsApp(text, waNumber()); }, 600);
+      }
+    }, "image/png");
+  };
+  document.getElementById("certBack").onclick=function(){ renderResult(); };
+  document.getElementById("backBtn").onclick=function(){ renderResult(); };
+  document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); certScreen(); };
+}
+
 /* ---------- views ---------- */
-function topbar(){
+function topbar(back){
   var sound = soundOn();
   return '<div class="topbar">'+
+    (back? '<button class="iconbtn backbtn" id="backBtn" aria-label="رجوع">‹</button>':'')+
     '<div class="brand"><span class="dot">٦</span><span>الترم الأول</span></div>'+
     '<div class="spacer"></div>'+
     '<button class="iconbtn'+(sound?"":" muted")+'" id="soundBtn" aria-label="الصوت"><span class="spk">♪</span></button>'+
@@ -456,8 +601,8 @@ function home(){
   '<div class="screen">'+
     '<div class="hero">'+
       '<div class="mascot">٦</div>'+
-      '<h1>أهلاً يا بطل الصف السادس</h1>'+
-      '<p>المنهج المصري • الصف السادس الابتدائي • الترم الأول</p>'+
+      '<h1>أهلاً يا '+esc(childName()||'بطل الصف السادس')+'</h1>'+
+      '<p>الصف السادس الابتدائي • الترم الأول • <a href="#" id="editName" style="color:var(--blue);font-weight:700;text-decoration:none">تغيير الاسم</a></p>'+
       '<div class="stats">'+
         '<div class="stat"><b>'+ar(done)+' من '+ar(total)+'</b><span>المواد اللي أتممتها</span></div>'+
         '<div class="stat"><b>'+ar(totalBest)+' من '+ar(total*10)+'</b><span>مجموع درجاتك الأولى</span></div>'+
@@ -520,6 +665,8 @@ function home(){
   document.getElementById("soundBtn").onclick = function(){
     ls("mt_sound", soundOn()?"0":"1"); home();
   };
+  var en=document.getElementById("editName");
+  if(en) en.onclick=function(e){ e.preventDefault(); nameScreen(); };
 }
 
 function startWrong(){
@@ -571,10 +718,9 @@ function renderQuiz(){
   var nextLabel = S.i===S.qs.length-1 ? "خلّص الامتحان 🏁" : "التالي ›";
   var canNext = !!a;
 
-  app.innerHTML = topbar()+
+  app.innerHTML = topbar("home")+
   '<div class="screen quiz">'+
     '<div class="qtop">'+
-      '<button class="iconbtn" id="quit" aria-label="خروج">✕</button>'+
       '<div class="count">'+ar(S.i+1)+' من '+ar(S.qs.length)+'</div>'+
       '<div class="track"><i style="width:'+pct+'%"></i></div>'+
     '</div>'+
@@ -590,9 +736,7 @@ function renderQuiz(){
     '</div>'+
   '</div>';
 
-  document.getElementById("quit").onclick = function(){
-    if(confirm("تخرج من الامتحان وتفقد إجاباتك؟")){ S=null; home(); }
-  };
+  document.getElementById("backBtn").onclick=confirmExit;
   document.getElementById("soundBtn").onclick = function(){ ls("mt_sound", soundOn()?"0":"1"); renderQuiz(); };
 
   if(q.t==="mc"){
@@ -655,7 +799,7 @@ function finish(){
   pushHistory({score:correct,total:total,s:S.subject,unit:S.unit,at:Date.now()});
   markSeen(S.qs);
   S.qs.forEach(function(q,i){ var a=S.ans[i]; if(a && a.correct) removeWrong(q.id); else if(a) addWrong(q.id); });
-  S.res = {correct:correct, total:total, secs:secs};
+  S.res = {correct:correct, total:total, secs:secs, subject:S.subject, unit:S.unit};
   S.msg = resultMessage(correct,total);
   if(correct>=8) sfxWin(); else if(correct>=5) sfxOk(); else sfxNo();
   renderResult();
@@ -665,15 +809,16 @@ function finish(){
 function renderResult(){
   var correct=S.res.correct, total=S.res.total, secs=S.res.secs;
   var pct=Math.round(correct/total*100);
+  var kid=childName()||"يا بطل";
   var msg, sub;
-  if(correct===total){ msg="ممتاز! كل الإجابات صح"; sub="أنت جاهز للامتحان كده."; }
-  else if(correct>=8){ msg="عظيم جدًا!"; sub="قريب من الدرجة النهائية، راجع الغلط بس."; }
-  else if(correct>=6){ msg="كويس!"; sub="كمّل تدريب وراجع طريقة الحل."; }
-  else { msg="متزعلش، ده تدريب"; sub="راجع طريقة الحل وجرّب تاني."; }
+  if(correct===total){ msg="ممتاز يا "+kid+"! كل الإجابات صح"; sub="أنت جاهز للامتحان كده."; }
+  else if(pct>=80){ msg="عظيم يا "+kid+"!"; sub="قريب من الدرجة النهائية، راجع الغلط بس."; }
+  else if(pct>=60){ msg="كويس يا "+kid+"!"; sub="كمّل تدريب وراجع طريقة الحل."; }
+  else { msg="متزعلش يا "+kid+""; sub="راجع طريقة الحل وجرّب تاني."; }
   var stars = correct>=9?"★★★":(correct>=6?"★★":(correct>=3?"★":""));
   var num=waNumber();
 
-  app.innerHTML = topbar()+
+  app.innerHTML = topbar("home")+
   '<div class="screen result">'+
     '<div class="ring" style="--p:'+pct+'%"><div class="in"><span class="big">'+ar(correct)+'</span><span class="of">من '+ar(total)+'</span></div></div>'+
     '<div class="stars">'+stars+'</div>'+
@@ -689,6 +834,7 @@ function renderResult(){
       (num
         ? '<p class="sendnote">هتفتح رسالة جاهزة على رقم '+esc(num)+' — <a href="#" id="changeWa">تغيير الرقم</a></p>'
         : '<p class="sendnote">هنسألك رقم بابا مرة واحدة بس، وبعدها كل نتيجة بضغطة</p>')+
+      (pct>=80? '<button class="btn gold" id="certBtn">🎓 شهادة تفوق باسمك</button>':'')+
       '<button class="btn" id="reviewBtn">راجع الإجابات وطريقة الحل</button>'+
       '<button class="btn green" id="againBtn">'+(S.unit?"امتحان جديد من نفس الوحدة":"امتحان جديد")+'</button>'+
       '<button class="btn ghost" id="homeBtn">الرئيسية</button>'+
@@ -701,7 +847,11 @@ function renderResult(){
   };
   var chg=document.getElementById("changeWa");
   if(chg) chg.onclick=function(e){ e.preventDefault(); askNumber(function(){ renderResult(); }); };
+  var cb=document.getElementById("certBtn");
+  if(cb) cb.onclick=function(){ S.res.subject=S.subject; certScreen(); };
+  document.getElementById("backBtn").onclick=function(){ S=null; home(); };
   document.getElementById("reviewBtn").onclick=review;
+  document.getElementById("backBtn").onclick=function(){ renderResult(); };
   document.getElementById("againBtn").onclick=function(){ S.wrong?startWrong():start(S.subject, S.unit); };
   document.getElementById("homeBtn").onclick=function(){ S=null; home(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); renderResult(); };
@@ -721,7 +871,7 @@ function review(){
     '</div>';
   }).join("");
 
-  app.innerHTML = topbar()+
+  app.innerHTML = topbar("result")+
   '<div class="screen">'+
     '<div class="revhead"><h2>مراجعة الإجابات</h2></div>'+
     items+
@@ -731,6 +881,7 @@ function review(){
     '</div>'+
   '</div>';
   window.scrollTo(0,0);
+  document.getElementById("backBtn").onclick=function(){ renderResult(); };
   document.getElementById("againBtn").onclick=function(){ S.wrong?startWrong():start(S.subject, S.unit); };
   document.getElementById("homeBtn").onclick=function(){ S=null; home(); };
   document.getElementById("soundBtn").onclick=function(){ ls("mt_sound", soundOn()?"0":"1"); review(); };
@@ -738,21 +889,23 @@ function review(){
 
 function confetti(){
   var wrap=document.createElement("div"); wrap.className="confetti";
-  var glyphs=["🎉","⭐","✨","🎊","🥇"];
-  for(var i=0;i<16;i++){
-    var s=document.createElement("span");
-    s.textContent=glyphs[i%glyphs.length];
+  var colors=["#2f5bea","#18b26b","#f2b705","#e8465a","#7b5bea","#12b5c9"];
+  for(var i=0;i<18;i++){
+    var s=document.createElement("i");
     s.style.left=(Math.random()*96)+"%";
-    s.style.animationDelay=(Math.random()*0.6)+"s";
-    s.style.fontSize=(18+Math.random()*16)+"px";
+    s.style.background=colors[i%colors.length];
+    s.style.animationDelay=(Math.random()*0.7)+"s";
+    s.style.width=(6+Math.random()*7)+"px";
+    s.style.height=(10+Math.random()*10)+"px";
+    if(i%3===0) s.style.borderRadius="50%";
     wrap.appendChild(s);
   }
   document.body.appendChild(wrap);
-  setTimeout(function(){ wrap.remove(); },3200);
+  setTimeout(function(){ wrap.remove(); },3400);
 }
 
 /* ---------- boot ---------- */
-home();
+if(childName()) home(); else nameScreen();
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js").catch(function(){});
 }
