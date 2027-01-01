@@ -36,10 +36,8 @@ async function initDb() {
       expires_at timestamptz,
       device_id text,
       device_label text,
-      guardian_name text,
-      guardian_phone text,
-      consent_at timestamptz,
-      consent_version text,
+      terms_at timestamptz,
+      terms_version text,
       created_at timestamptz not null default now(),
       last_login timestamptz
     );
@@ -168,29 +166,25 @@ app.post('/api/signup', async (req, res, next) => {
     const email = normEmail(req.body.email);
     const password = String(req.body.password || '');
     const name = String(req.body.name || '').trim().slice(0, 60);
-    const guardianName = String(req.body.guardian_name || '').trim().slice(0, 60);
-    const guardianPhone = String(req.body.guardian_phone || '').replace(/[^0-9+]/g, '').slice(0, 20);
-    const consent = req.body.consent === true || req.body.consent === 'true';
+    const terms = req.body.terms === true || req.body.terms === 'true';
     const device = deviceOf(req);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'bad_email' });
     if (password.length < 6) return res.status(400).json({ error: 'weak_password' });
     if (!device) return res.status(400).json({ error: 'no_device' });
-    if (guardianName.length < 3) return res.status(400).json({ error: 'guardian_name_required' });
-    if (guardianPhone.replace(/\D/g, '').length < 8) return res.status(400).json({ error: 'guardian_phone_required' });
-    if (!consent) return res.status(400).json({ error: 'guardian_consent_required' });
+    if (!terms) return res.status(400).json({ error: 'terms_required' });
     const exists = await q('select 1 from accounts where email=$1', [email]);
     if (exists.rows.length) return res.status(409).json({ error: 'email_taken' });
     const { rows } = await q(
       `insert into accounts(email, pass_hash, name, status, device_id, device_label,
-                            guardian_name, guardian_phone, consent_at, consent_version, last_login)
-       values($1,$2,$3,'pending',$4,$5,$6,$7,now(),$8,now()) returning *`,
+                            terms_at, terms_version, last_login)
+       values($1,$2,$3,'pending',$4,$5,now(),$6,now()) returning *`,
       [email, hashPassword(password), name, device, String(req.body.device_label || '').slice(0, 60),
-       guardianName, guardianPhone, String(req.body.consent_version || 'v1-2027-01').slice(0, 30)]
+       String(req.body.terms_version || 'v1-2027-01').slice(0, 30)]
     );
     const acc = rows[0];
     const token = newToken();
     await q('insert into sessions(token, account_id, device_id) values($1,$2,$3)', [token, acc.id, device]);
-    await audit(email, 'signup', { device_label: acc.device_label, guardian: guardianName, consent_version: acc.consent_version });
+    await audit(email, 'signup', { device_label: acc.device_label, terms_version: acc.terms_version });
     res.json({ token, account: publicAccount(acc) });
   } catch (e) { next(e); }
 });
@@ -293,7 +287,7 @@ app.get('/api/admin/overview', adminAuth, async (req, res, next) => {
   try {
     const accounts = await q(`
       select a.id, a.email, a.name, a.status, a.plan, a.expires_at, a.device_label,
-             a.created_at, a.last_login, a.guardian_name, a.guardian_phone, a.consent_at, a.consent_version,
+             a.created_at, a.last_login, a.terms_at, a.terms_version,
              coalesce(c.codes_used, 0) as codes_used
       from accounts a
       left join (select used_by, count(*)::int as codes_used from codes group by used_by) c on c.used_by = a.id
@@ -374,7 +368,7 @@ function publicAccount(a) {
   return {
     id: a.id, email: a.email, name: a.name, status: a.status, plan: a.plan,
     expires_at: a.expires_at, device_label: a.device_label, state: subscriptionState(a),
-    guardian_name: a.guardian_name, consent_at: a.consent_at, consent_version: a.consent_version,
+    terms_at: a.terms_at, terms_version: a.terms_version,
   };
 }
 

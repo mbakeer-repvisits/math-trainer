@@ -35,15 +35,15 @@ async function main(){
 
   // 1. signup without consent -> refused
   let r = await call('POST', '/api/signup', { email: 'p1@test.com', password: 'secret123', name: 'يوسف', device_id: A,
-    guardian_name: 'محمود', guardian_phone: '01012345678', consent: false });
-  ok(r.status === 400 && r.json.error === 'guardian_consent_required', 'signup refused without guardian consent', r.json);
+    terms: false });
+  ok(r.status === 400 && r.json.error === 'terms_required', 'signup refused without accepting terms', r.json);
 
   // 2. signup with consent
   r = await call('POST', '/api/signup', { email: 'p1@test.com', password: 'secret123', name: 'يوسف', device_id: A,
-    device_label: 'iPhone', guardian_name: 'محمود', guardian_phone: '01012345678', consent: true, consent_version: 'v1-2027-01' });
+    device_label: 'iPhone', terms: true, terms_version: 'v1-2027-01' });
   ok(r.status === 200 && r.json.account.state === 'pending', 'signup with consent -> pending', r.json.account && r.json.account.state);
   const token1 = r.json.token;
-  ok(r.json.account.guardian_name === 'محمود' && !!r.json.account.consent_at, 'guardian stored on account', r.json.account.guardian_name);
+  ok(!!r.json.account.terms_at, 'terms acceptance stored on account', r.json.account.terms_at);
 
   // 3. content blocked before activation
   r = await call('GET', '/api/content', null, { authorization: 'Bearer ' + token1, 'x-device-id': A });
@@ -63,7 +63,7 @@ async function main(){
   ok(r.status === 200 && Array.isArray(r.json.questions) && r.json.questions.length > 400, 'content served after activation', r.status + ' q=' + (r.json.questions ? r.json.questions.length : '-'));
 
   // 6. same code cannot be reused
-  r = await call('POST', '/api/signup', { email: 'p2@test.com', password: 'secret123', name: 'سارة', device_id: B, guardian_name: 'أحمد', guardian_phone: '01111111111', consent: true });
+  r = await call('POST', '/api/signup', { email: 'p2@test.com', password: 'secret123', name: 'سارة', device_id: B, terms: true });
   const token2 = r.json.token;
   r = await call('POST', '/api/activate', { code }, { authorization: 'Bearer ' + token2, 'x-device-id': B });
   ok(r.status === 409 && r.json.error === 'code_used', 'code cannot be reused', r.json);
