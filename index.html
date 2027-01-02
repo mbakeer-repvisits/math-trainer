@@ -219,6 +219,8 @@ button{font-family:inherit}
 .revitem .ansline b{color:var(--ink)}
 .revitem .how{margin-top:10px;background:#f7f9ff;border:1px dashed #d8e2f8;border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.85}
 .revitem .how b{display:block;font-size:13px;color:#3358b8;margin-bottom:3px}
+.topbar .homebtn{color:#2748b8}
+.topbar .homebtn svg{display:block}
 .revitem .revopts{margin:8px 0 4px}
 .revitem .revopt{display:flex;align-items:center;gap:10px;background:#f7f9ff;border:1.5px solid #e3e9f7;
   border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:16px;font-weight:700;color:#2a3550}
@@ -415,7 +417,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798872273"></script>
+<script src="questions.js?v=1798872379"></script>
 <script>
 (function(){
 "use strict";
@@ -726,7 +728,7 @@ function childName(){ return (ls("mt_name")||"").trim(); }
 function setName(v){ ls("mt_name", String(v||"").trim().slice(0,24)); }
 
 function nameScreen(){
-  app.innerHTML = topbar(childName()?"home":"")+
+  app.innerHTML = topbar(childName()?"home":"", true)+
   '<div class="screen onb">'+
     '<div class="onbkid">'+kidSvg(0)+'</div>'+
     '<h1>اسمك إيه يا بطل؟</h1>'+
@@ -750,6 +752,9 @@ function nameScreen(){
 }
 
 /* ---------- exit exam ---------- */
+function confirmHome(){
+  if(confirm("تخرج من الامتحان وترجع للشاشة الرئيسية؟ إجاباتك هتضيع ومش هتتسجل نتيجة.")){ S=null; home(); }
+}
 function confirmExit(){
   if(confirm("تخرج من الامتحان؟ إجاباتك هتضيع ومش هتتسجل نتيجة.")){
     var sid=S.subject, lid=S.lesson; S=null;
@@ -830,7 +835,7 @@ function certScreen(){
   var c=makeCertificate();
   if(!c) return renderResult();
   var url=c.toDataURL("image/png");
-  app.innerHTML = topbar("result")+
+  app.innerHTML = topbar("result", true)+
   '<div class="screen">'+
     '<div class="revhead"><h2>شهادة تفوق</h2></div>'+
     '<div class="certwrap"><img id="certImg" src="'+url+'" alt="شهادة تفوق"></div>'+
@@ -885,10 +890,12 @@ function svgSound(on){
   else base+='<path d="M17 9l5 6"/><path d="M22 9l-5 6"/>';
   return base+'</svg>';
 }
-function topbar(back){
+function svgHome(){ return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-4.4v-6.2H9.4V21H5a1 1 0 0 1-1-1z"/></svg>'; }
+function topbar(back, home){
   var sound = soundOn();
   return '<div class="topbar">'+
     (back? '<button class="iconbtn backbtn" id="backBtn" aria-label="رجوع">'+svgBack()+'</button>':'')+
+    (home? '<button class="iconbtn homebtn" id="homeBtn2" aria-label="الشاشة الرئيسية" title="الشاشة الرئيسية">'+svgHome()+'</button>':'')+
     '<div class="brand"><span class="dot brandmark">'+LOGO_SMALL+'</span><span>المميز</span></div>'+
     '<div class="spacer"></div>'+
     '<button class="iconbtn'+(sound?"":" muted")+'" id="soundBtn" aria-label="الصوت">'+svgSound(sound)+'</button>'+
@@ -917,10 +924,13 @@ window.addEventListener("popstate", function(){
   if(typeof BACK_ACTION==="function"){ BACK_ACTION(); }
   else { try{ history.pushState({mt:CURRENT_SCREEN}, ""); }catch(e){} }
 });
-function wireBack(fn){
+function goHome(){ S=null; home(); }
+function wireBack(fn, homeFn){
   setBack(fn);
   var b=document.getElementById("backBtn");
   if(b) b.onclick=function(){ fn(); };
+  var h=document.getElementById("homeBtn2");
+  if(h) h.onclick=function(){ (homeFn||goHome)(); };
 }
 function stageScreen(){
   var html = topbar()+ doodleLayer()+
@@ -1171,7 +1181,7 @@ function lessonsScreen(subjectId){
   var sub=subjectObj(subjectId); if(!sub) return home();
   var ls_=lessonsOf(subjectId), total=countIn(subjectId);
   var withQ = ls_.filter(function(l){ return countInLesson(l.id)>0; });
-  var html = topbar("home")+
+  var html = topbar("home", true)+
   '<div class="screen">'+
     '<div class="subhead" style="--c:'+sub.color+';--bg:'+sub.bg+'">'+
       '<span class="semoji">'+subjIcon(sub)+'</span>'+
@@ -1224,7 +1234,7 @@ function lessonScreen(subjectId, lid){
   var sub=subjectObj(subjectId), L=lessonById(subjectId,lid);
   if(!sub||!L) return lessonsScreen(subjectId);
   var n=countInLesson(lid);
-  var html = topbar("lessons")+
+  var html = topbar("lessons", true)+
   '<div class="screen">'+
     '<div class="lessonhead" style="--c:'+sub.color+';--bg:'+sub.bg+'">'+
       '<span class="semoji">'+subjIcon(sub)+'</span>'+
@@ -1328,7 +1338,7 @@ function renderQuiz(){
   var nextLabel = S.i===S.qs.length-1 ? "خلّص الامتحان" : "التالي ›";
   var canNext = !!a && (fmt!=="why" || a.correct!==undefined);
 
-  app.innerHTML = topbar("home")+
+  app.innerHTML = topbar("home", true)+
   '<div class="screen quiz">'+
     '<div class="qtop">'+
       '<div class="count">'+ar(S.i+1)+' من '+ar(S.qs.length)+'</div>'+
@@ -1347,7 +1357,7 @@ function renderQuiz(){
     '</div>'+
   '</div>';
 
-  navPush("quiz"); wireBack(confirmExit);
+  navPush("quiz"); wireBack(confirmExit, confirmHome);
   document.getElementById("soundBtn").onclick = function(){ ls("mt_sound", soundOn()?"0":"1"); renderQuiz(); };
 
   if(fmt==="mc"){
@@ -1453,7 +1463,7 @@ function renderResult(){
   var stars = nStars? ('<div class="stars">'+starHtml+'</div>') : "";
   var num=waNumber();
 
-  app.innerHTML = topbar("home")+
+  app.innerHTML = topbar("home", true)+
   '<div class="screen result rscreen">'+
     '<div class="ring" style="--p:'+pct+'%"><div class="in"><span class="big">'+ar(correct)+'</span><span class="of">من '+ar(total)+'</span><span class="of pctline">'+ar(pct)+'٪</span></div></div>'+
     '<div class="stars">'+stars+'</div>'+
@@ -1537,7 +1547,7 @@ function review(){
     '</div>';
   }).join("");
 
-  app.innerHTML = topbar("result")+
+  app.innerHTML = topbar("result", true)+
   '<div class="screen">'+
     '<div class="revhead"><h2>مراجعة الإجابات</h2></div>'+
     items+
@@ -1673,7 +1683,7 @@ function similarScreen(qid){
     body='<div class="simcard"><div class="simq">مفيش أسئلة مشابهة متاحة للسؤال ده دلوقتي.</div>'+
       '<div class="how"><b>طريقة الحل</b>'+mathify(String((q&&q.e)||""))+'</div></div>';
   }
-  app.innerHTML = topbar("result")+
+  app.innerHTML = topbar("result", true)+
   '<div class="screen">'+
     '<div class="revhead simhead"><h2>أسئلة وإجابات مشابهة</h2>'+
     '<p>نفس الدرس/النوع، بإجاباتها وطريقة الحل، عشان تتدرب على الفكرة تاني.</p></div>'+
