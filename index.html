@@ -403,7 +403,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798851713"></script>
+<script src="questions.js?v=1798871721"></script>
 <script>
 (function(){
 "use strict";
@@ -629,6 +629,14 @@ function tfStatement(qtext, cand, native){
   }
   return null;
 }
+function whyFits(c){
+  var t = String(c.q||"");
+  if(/[=:]\s*[؟?]?\s*$/.test(t)) return false;           /* fill-in / ends with = or : */
+  if(t.replace(/[^\u0621-\u064A]/g,"").length < 12) return false;  /* too short or mostly symbols/latin */
+  var a = String(c.ansText||"");
+  if(/^[\d\u0660-\u0669\s.,،\/×÷+\-−%=()]+$/.test(a)) return false;  /* numeric / formula answer */
+  return true;
+}
 function prep(q){
   var c = {id:q.id,u:q.u,t:q.t,q:q.q,e:q.e,ph:q.ph||"اكتب الإجابة"};
   if(q.t==="mc"){
@@ -641,6 +649,8 @@ function prep(q){
 
   c.ansText = c.t==="mc" ? c.o[c.a] : (c.t==="tf" ? (c.a?"صح":"غلط") : String(c.a));
   var pool = c.t==="mc" ? ["mc","tf","why"] : (c.t==="tf" ? ["tf","why"] : ["type","tf","why"]);
+  if(!whyFits(c)) pool = pool.filter(function(f){ return f!=="why"; });
+  if(!pool.length) pool = [c.t==="mc"?"mc":"type"];
   c.fmt = pool[Math.floor(Math.random()*pool.length)];
   if(c.fmt==="tf"){
     if(c.t==="tf"){
@@ -1516,6 +1526,11 @@ function review(){
 var VIDEOS = null, VIDEOS_BUSY = false;
 function loadVideos(cb){
   if(VIDEOS!==null){ if(cb) cb(VIDEOS); return; }
+  if(window.AndroidApp && typeof window.AndroidApp.videos==="function"){
+    var raw=""; try{ raw=window.AndroidApp.videos()||""; }catch(e){ raw=""; }
+    var j={}; try{ j = raw ? JSON.parse(raw) : {}; }catch(e){ j={}; }
+    VIDEOS=j; if(cb) cb(VIDEOS); return;
+  }
   if(VIDEOS_BUSY){ setTimeout(function(){ loadVideos(cb); }, 180); return; }
   VIDEOS_BUSY = true;
   var done=function(j){ VIDEOS=(j&&typeof j==="object")?j:{}; VIDEOS_BUSY=false; if(cb) cb(VIDEOS); };
@@ -1836,6 +1851,7 @@ function offlineScreen(msg){
 }
 
 function boot(){
+  if(window.AndroidApp && ls("mt_mode")!=="demo"){ ls("mt_mode","demo"); }
   var mode=ls("mt_mode");
   if(mode==="demo"){ if(window.DATA && DATA.questions && DATA.questions.length){ if(childName()) home(); else nameScreen(); return; } startDemo(); return; }
   if(!apiToken()){ authScreen(); return; }
