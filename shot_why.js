@@ -19,20 +19,20 @@ const PORT=9470; const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
  console.log("format audit:", await ev(`(function(){
    var bad=0, whyTotal=0, n=0;
    DATA.questions.forEach(function(q){
-     for(var i=0;i<20;i++){ var c=prep(q); n++; if(c.fmt==='why'){ whyTotal++; if(!whyFits(c)) bad++; } }
+     for(var i=0;i<20;i++){ var c=__dbg.prep(q); n++; if(c.fmt==='why'){ whyTotal++; if(!__dbg.whyFits(c)) bad++; } }
    });
    return 'samples='+n+' why='+whyTotal+' why-on-numeric='+bad;
  })()`));
  console.log("meter q why count:", await ev(`(function(){
    var q=DATA.questions.filter(function(x){return x.id==='g5-math-29';})[0]; var c={why:0,mc:0,tf:0,type:0};
-   for(var i=0;i<50;i++){ var p=prep(q); c[p.fmt]=(c[p.fmt]||0)+1; }
+   for(var i=0;i<50;i++){ var p=__dbg.prep(q); c[p.fmt]=(c[p.fmt]||0)+1; }
    return JSON.stringify(c);
  })()`));
  await ev("var k=document.getElementById('nameSkip'); if(k) k.click();"); await sleep(500);
- await ev("start('math', null, 'g5m6')"); await sleep(800);
+ await ev("__dbg.start('math', null, 'g5m6')"); await sleep(800);
  // walk to the meter question
  for(let i=0;i<12;i++){
-   const qid = await ev("(S && S.qs[S.i]) ? S.qs[S.i].id : ''");
+   const qid = await ev("(__dbg.getS().qs[__dbg.getS().i]) ? __dbg.getS().qs[__dbg.getS().i].id : ''");
    if(qid==='g5-math-29') break;
    await ev("var o=document.querySelector('[data-opt]'); if(o) o.click(); var t=document.querySelector('[data-tf]'); if(t) t.click(); var ti=document.getElementById('tin'); if(ti){ti.value='١'; ti.dispatchEvent(new Event('input',{bubbles:true}));}");
    await sleep(250);
@@ -40,7 +40,7 @@ const PORT=9470; const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
    await ev("var n=document.getElementById('next'); if(n && !n.disabled) n.click();");
    await sleep(400);
  }
- console.log("now on:", await ev("(S && S.qs[S.i]) ? S.qs[S.i].id + ' fmt=' + S.qs[S.i].fmt : 'none'"));
+ console.log("now on:", await ev("(__dbg.getS().qs[__dbg.getS().i]) ? __dbg.getS().qs[__dbg.getS().i].id + ' fmt=' + __dbg.getS().qs[__dbg.getS().i].fmt : 'none'"));
  await shot("W1-meter-mc.png");
  ws.close();chrome.kill("SIGKILL");process.exit(0);
 })();
