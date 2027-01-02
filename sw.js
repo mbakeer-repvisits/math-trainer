@@ -1,4 +1,4 @@
-const CACHE = "mt-v4";
+const CACHE = "mt-v5";
 const ASSETS = ["./", "index.html", "questions.js", "manifest.webmanifest", "icon.svg", "icon-192.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -11,7 +11,7 @@ self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
   // network-first for pages and the question bank so updates show up immediately
-  const fresh = e.request.mode === "navigate" || /\/(index\.html|questions\.js)$/.test(u.pathname);
+  const fresh = e.request.mode === "navigate" || /\/(index\.html|questions\.js|videos\.json)$/.test(u.pathname);
   if (fresh) {
     e.respondWith(fetch(e.request).then((res) => {
       const copy = res.clone();

@@ -232,6 +232,19 @@ button{font-family:inherit}
 .simcard .simans b{display:block;font-size:12.5px;color:#2b7a52;margin-bottom:2px}
 .simcard .how{margin-top:0;background:#f7f9ff;border:1px dashed #d8e2f8;border-radius:13px;padding:10px 12px;font-size:14.5px;line-height:1.85}
 .simcard .how b{display:block;font-size:12.5px;color:#3358b8;margin-bottom:3px}
+.vbtn{display:flex;align-items:center;justify-content:center;gap:9px;background:#eaf1ff;color:#2748b8;
+  border:1.5px solid #c9d9ff;box-shadow:none;margin-bottom:10px}
+.vbtn svg{flex:0 0 auto}
+.vidwrap{position:fixed;inset:0;z-index:9999;background:rgba(10,18,36,.86);display:grid;place-items:center;padding:14px}
+.vidbox{position:relative;background:#000;border-radius:22px;overflow:hidden;height:min(78vh,660px);aspect-ratio:9/16;max-width:94vw;
+  box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.vidbox video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+.vidclose{position:absolute;top:10px;left:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.92);color:#1d2a44;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.vidclose svg{width:20px;height:20px}
+.vidcap{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.65));
+  color:#fff;font-size:14px;font-weight:700}
 .simhead{display:block}
 .simhead h2{font-size:21px}
 .simhead p{color:var(--muted);font-size:14.5px;line-height:1.8;margin:6px 0 14px}
@@ -390,7 +403,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798843981"></script>
+<script src="questions.js?v=1798851713"></script>
 <script>
 (function(){
 "use strict";
@@ -1200,6 +1213,18 @@ function lessonScreen(subjectId, lid){
   var sl=document.getElementById("startLesson");
   if(sl) sl.onclick=function(){ start(subjectId, null, lid); };
   document.getElementById("backLessons").onclick=function(){ lessonsScreen(subjectId); };
+  loadVideos(function(){
+    if(!document.getElementById("backLessons")) return;   /* screen changed */
+    var v=videoFor(lid);
+    if(!v) return;
+    var anchor=document.getElementById("startLesson") || document.getElementById("backLessons");
+    if(!anchor) return;
+    var btn=document.createElement("button");
+    btn.className="btn vbtn"; btn.id="videoBtn";
+    btn.innerHTML=svgPlay()+'<span>شوف شرح الدرس'+(v.dur? ' • '+fmtDur(v.dur) : '')+'</span>';
+    anchor.parentNode.insertBefore(btn, anchor);
+    btn.onclick=function(){ openVideo(lid); };
+  });
 }
 
 function startWrong(){
@@ -1486,6 +1511,62 @@ function review(){
   });
 }
 
+
+/* ---------- lesson videos ---------- */
+var VIDEOS = null, VIDEOS_BUSY = false;
+function loadVideos(cb){
+  if(VIDEOS!==null){ if(cb) cb(VIDEOS); return; }
+  if(VIDEOS_BUSY){ setTimeout(function(){ loadVideos(cb); }, 180); return; }
+  VIDEOS_BUSY = true;
+  var done=function(j){ VIDEOS=(j&&typeof j==="object")?j:{}; VIDEOS_BUSY=false; if(cb) cb(VIDEOS); };
+  try{
+    fetch("videos.json",{cache:"no-store"}).then(function(r){ return r.ok? r.json() : {}; })
+      .then(done).catch(function(){ done({}); });
+  }catch(e){ done({}); }
+}
+function videoFor(lid){
+  if(!VIDEOS || !lid) return null;
+  var v = VIDEOS[lid];
+  if(!v) return null;
+  if(typeof v==="string") v = {src:v};
+  if(!v.src) return null;
+  return {src:v.src, dur:v.dur||v.duration||0, title:v.title||""};
+}
+function fmtDur(sec){
+  sec = parseInt(sec,10)||0;
+  if(!sec) return "";
+  var m = Math.floor(sec/60), r = sec%60;
+  return ar(m)+":"+(r<10?"٠":"")+ar(r);
+}
+function svgPlay(){ return '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>'; }
+function openVideo(lid){
+  var v = videoFor(lid);
+  if(!v) return;
+  var prevBack = BACK_ACTION, prevScreen = CURRENT_SCREEN;
+  var wrap = document.createElement("div");
+  wrap.className = "vidwrap";
+  wrap.innerHTML = '<div class="vidbox">'+
+    '<button class="vidclose" id="vidClose" aria-label="إغلاق الفيديو">'+svgX()+'</button>'+
+    '<video id="vidPlayer" src="'+esc(v.src)+'" controls playsinline preload="none"></video>'+
+    (v.title? '<div class="vidcap">'+esc(v.title)+'</div>' : '')+
+  '</div>';
+  document.body.appendChild(wrap);
+  document.body.style.overflow = "hidden";
+  function close(restore){
+    var pl = document.getElementById("vidPlayer");
+    if(pl){ try{ pl.pause(); }catch(e){} pl.removeAttribute("src"); try{ pl.load(); }catch(e){} }
+    wrap.remove();
+    document.body.style.overflow = "";
+    CURRENT_SCREEN = prevScreen;
+    setBack(prevBack);
+    if(restore){ try{ history.pushState({mt:prevScreen}, ""); }catch(e){} }
+  }
+  setBack(function(){ close(true); });
+  document.getElementById("vidClose").onclick = function(){ close(false); };
+  wrap.addEventListener("click", function(e){ if(e.target===wrap) close(false); });
+  var pl2 = document.getElementById("vidPlayer");
+  if(pl2){ try{ pl2.play().catch(function(){}); }catch(e){} }
+}
 
 /* ---------- similar questions ---------- */
 var SIM_STOP = ["إجابة","السؤال","إيه","ايه","اللى","اللي","التي","الذي","هذا","هذه","على","فيه","فيها","منه","منها","يكون","تكون","كالتالي","الصحيحة","الصح"];
