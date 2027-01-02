@@ -403,7 +403,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798871754"></script>
+<script src="questions.js?v=1798871834"></script>
 <script>
 (function(){
 "use strict";
@@ -630,11 +630,16 @@ function tfStatement(qtext, cand, native){
   return null;
 }
 function whyFits(c){
-  var t = String(c.q||"");
-  if(/[=:]\s*[؟?]?\s*$/.test(t)) return false;           /* fill-in / ends with = or : */
-  if(t.replace(/[^\u0621-\u064A]/g,"").length < 12) return false;  /* too short or mostly symbols/latin */
-  var a = String(c.ansText||"");
-  if(/^[\d\u0660-\u0669\s.,،\/×÷+\-−%=()]+$/.test(a)) return false;  /* numeric / formula answer */
+  var t = String(c.q||"").trim();
+  if(/[=:\u2026]\s*[؟?]?\s*$/.test(t) || /\.\.\.\s*$/.test(t)) return false;  /* fill-in blank */
+  if(t.replace(/[^\u0621-\u064A]/g,"").length < 12) return false;   /* too short / mostly latin or symbols */
+  var a = String(c.ansText||"").trim();
+  if(/^[\d\u0660-\u0669\s.,،\/×÷+\-−%=()]+$/.test(a)) return false;   /* pure number or formula */
+  if(/[\d\u0660-\u0669]/.test(a) && a.split(/\s+/).length <= 3) return false;  /* short numeric answer, maybe with unit */
+  if(/^(اكتب|أكتب|اختر|أكمل|اكمل|انفي|أنفي|رتب|صل|اذكر|حدد|املأ|ضع|عبر|حول|احسب|أوجد|اوجد|قارن|صنف|اشرح|اكمل|أتم|اتم|كون|كوّن)/.test(t)) return false; /* an exercise, not a why */
+  var e = String(c.e||"");
+  if(e.replace(/[^\u0621-\u064A]/g,"").length < 12) return false;              /* no real explanation written */
+  if(c.t!=="tf" && a.split(/\s+/).length < 4) return false;                      /* a bare fact is not a "why" */
   return true;
 }
 function prep(q){
