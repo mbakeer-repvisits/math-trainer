@@ -415,7 +415,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798872202"></script>
+<script src="questions.js?v=1798872273"></script>
 <script>
 (function(){
 "use strict";
@@ -1509,8 +1509,9 @@ function review(){
     var st = !a ? "none" : (ok?"ok":"bad");
     var tag = !a ? ('<span class="tag none">مجاوبتش</span>') : ('<span class="tag '+(ok?"ok":"bad")+'">'+(ok?svgCheck()+" صح":svgX()+" غلط")+'</span>');
     var your = a ? (q.t==="mc" ? mathify(q.o[a.value]) : (q.t==="tf" ? (a.value?"صح":"غلط") : '<span class="num">'+esc(a.raw)+'</span>')) : "مش جاوبت";
-    if(q.fmt==="tf" && q.tfStmt){
-      var chosen = a ? !!a.value : null, truth = !!q.tfTrue;
+    if(q.t==="tf" || q.fmt==="tf"){
+      var stmt = q.tfStmt || q.q;
+      var chosen = a ? !!a.value : null, truth = (q.tfTrue!==undefined ? !!q.tfTrue : !!q.a);
       var rowTf=function(label, val){
         var isTruth = (val===truth), isChosen = (chosen!==null && chosen===val);
         var cls = "revopt" + (isTruth? " ok" : (isChosen? " bad" : ""));
@@ -1520,7 +1521,7 @@ function review(){
       };
       return '<div class="revitem">'+
         tag+
-        '<div class="rq">'+ar(i+1)+'. '+mathify(q.tfStmt)+'</div>'+
+        '<div class="rq">'+ar(i+1)+'. '+mathify(stmt)+'</div>'+
         '<div class="revopts">'+rowTf(LETTERS[0], true)+rowTf(LETTERS[1], false)+'</div>'+
         '<div class="how"><b>طريقة الحل</b>'+mathify(q.e)+'</div>'+
         '<button class="simbtn" data-sim="'+q.id+'">أسئلة وإجابات مشابهة</button>'+
