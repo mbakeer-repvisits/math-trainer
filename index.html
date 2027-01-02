@@ -403,7 +403,7 @@ body{background:linear-gradient(180deg,#fffdf7 0%,#f7f2e6 55%,#f3eee1 100%)}
   </div>
 </div>
 <div id="app"></div>
-<script src="questions.js?v=1798871834"></script>
+<script src="questions.js?v=1798872084"></script>
 <script>
 (function(){
 "use strict";
@@ -1280,10 +1280,10 @@ function renderQuiz(){
       return '<button class="'+cls+'" data-opt="'+i+'"><span class="key">'+LETTERS[i]+'</span><span>'+mathify(o)+'</span></button>';
     }).join("")+'</div>';
   } else if(fmt==="tf"){
-    body = '<div class="tfstmt">'+mathify(q.tfStmt)+'</div>'+
-    '<div class="tf">'+
-      '<button class="opt'+(a&&a.value===true?" sel":"")+'" data-tf="1">صح</button>'+
-      '<button class="opt'+(a&&a.value===false?" sel":"")+'" data-tf="0">غلط ✗</button>'+
+    body = '<p class="qtext">'+mathify(q.tfStmt)+'</p>'+
+    '<div class="answers">'+
+      '<button class="opt'+(a&&a.value===true?" sel":"")+'" data-tf="1"><span class="key">'+LETTERS[0]+'</span><span>صح</span></button>'+
+      '<button class="opt'+(a&&a.value===false?" sel":"")+'" data-tf="0"><span class="key">'+LETTERS[1]+'</span><span>غلط</span></button>'+
     '</div>';
   } else if(fmt==="why"){
     if(!a){
